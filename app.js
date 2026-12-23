@@ -34,7 +34,7 @@
 
       /* hero */
       'hero.eyebrow': '고령사회를 위한 실용 디지털·생활 브랜드',
-      'hero.title': '복잡함은 덜고,<br><span class="hl">시니어의 일상</span>은 더 편하게.',
+      'hero.title': '복잡함은 덜고,<br><span class="hl">시니어의 일상</span>은<br>더 편하게.',
       'hero.lead': '고령사회로 접어든 지금, 에이콘트리는 40~70대와 시니어 세대가 회원가입·복잡한 설정 없이 바로 쓸 수 있는 쉬운 앱과 믿을 수 있는 생활용품을 만듭니다.',
       'hero.ctaPrimary': '문의하기',
       'hero.ctaSecondary': '앱 미리보기',
