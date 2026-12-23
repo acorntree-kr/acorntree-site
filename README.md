@@ -54,7 +54,7 @@ python3 -m http.server 8000
 - **색상·간격 토큰**: `styles.css` 맨 위 `:root` 변수.
 - **로고**: `assets/logo.svg`, `assets/favicon.svg` 와 두 HTML 파일 안의 `<symbol id="acorn-mark">`을 함께 수정.
 - **OG 이미지**: `python3 scripts/make_images.py` 로 재생성 (Pretendard OTF `/workspace/assets/fonts` 사용).
-- **블로그 링크**: `https://acorntr2.tistory.com/` — `index.html`·`privacy.html`의 헤더/푸터/문의 섹션에 새 탭(`target="_blank" rel="noopener noreferrer"`)으로 연결되어 있음.
+- **블로그 링크**: `https://blog.acorntree.co.kr/` — `index.html`·`privacy.html`의 헤더/푸터/문의 섹션에 새 탭(`target="_blank" rel="noopener noreferrer"`)으로 연결되어 있음.
 
 ## 콘텐츠 기준
 
