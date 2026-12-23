@@ -286,7 +286,7 @@ export function buildIChingReading(reading, a) {
   const situation = `질문으로 뽑은 본괘는 제${primary.number}괘 ${primary.name}(${primary.hanja})입니다. ${primary.scene} ` +
     `윗괘는 ${primary.upper}(${TRIGRAM_KEY[primary.upper]}), 아랫괘는 ${primary.lower}(${TRIGRAM_KEY[primary.lower]})입니다. ${TRIGRAM_MEANING[primary.lower]}이 안에 있고 ${TRIGRAM_MEANING[primary.upper]}이 밖을 감쌉니다. ` +
     (n
-      ? `변효는 ${moving.map(i => LINE_NAMES[i - 1]).join('·')}로 ${n}개가 변해 지괘 ${changed.name}(${changed.hanja})로 흘러갑니다. ${changed.scene}`
+      ? `변효는 ${moving.map(i => LINE_NAMES[i - 1]).join('·')}로 ${n}개가 변해 지괘 ${changed.name}(${changed.hanja})${josaSfx(changed.name, '으로', '로')} 흘러갑니다. ${changed.scene}`
       : '변효가 없어 여섯 효가 모두 그대로입니다. 지금은 바깥의 변화보다 본괘의 주제에 머물러 안을 다스릴 때입니다.');
 
   let caution = primary.caution;
