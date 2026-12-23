@@ -10,20 +10,22 @@
   var DICT = {
     ko: {
       /* meta */
-      'meta.title': '에이콘트리 ACORNTREE | 일상에 필요한 상품과 디지털 도구를 연결합니다',
-      'meta.description': '에이콘트리는 전자상거래·무역·응용 소프트웨어 개발·광고 대행을 운영하는 경기도 고양시 기반 기업입니다.',
-      'meta.ogTitle': 'ACORNTREE 에이콘트리 — 일상에 필요한 상품과 디지털 도구',
-      'meta.privacyTitle': '개인정보처리방침 | 에이콘트리 ACORNTREE',
+      'meta.title': '에이콘트리 (ACORNTREE) — 고령사회 시니어 생활·디지털 도구',
+      'meta.description': '에이콘트리(ACORNTREE)는 고령사회를 위한 시니어 생활·디지털 브랜드입니다. 회원가입 없이 바로 쓰는 쉬운 앱과 믿을 수 있는 생활용품을 만듭니다. 국민연금 1분 계산기·견적서 1분 완성 PDF·축의금·부의금 장부 출시 준비 중.',
+      'meta.ogTitle': '에이콘트리 (ACORNTREE) — 고령사회 시니어 생활·디지털 도구',
+      'meta.ogDescription': '고령사회를 위한 시니어 생활·디지털 브랜드 — 회원가입 없이 바로 쓰는 쉬운 앱과 믿을 수 있는 생활용품. 에이콘트리(ACORNTREE).',
+      'meta.privacyTitle': '개인정보처리방침 | 에이콘트리 (ACORNTREE)',
       'meta.privacyDescription': '에이콘트리(ACORNTREE) 홈페이지 및 모바일 앱의 개인정보처리방침입니다.',
 
       /* a11y & nav */
       'a11y.skip': '본문 바로가기',
-      'brand.aria': '에이콘트리 ACORNTREE 홈',
+      'brand.aria': '에이콘트리 (ACORNTREE) 홈',
       'nav.primaryLabel': '주요 메뉴',
       'nav.footerLabel': '바닥글 메뉴',
       'nav.langGroup': '언어 선택',
       'nav.home': '홈',
       'nav.about': '회사소개',
+      'nav.apps': '앱',
       'nav.business': '사업영역',
       'nav.contact': '문의',
       'nav.blog': '블로그',
@@ -31,11 +33,11 @@
       'nav.menuClose': '메뉴 닫기',
 
       /* hero */
-      'hero.eyebrow': '고양시 일산 · 2026년 설립',
-      'hero.title': '일상에 필요한 상품과<br><span class="hl">디지털 도구</span>를 연결합니다',
-      'hero.lead': '에이콘트리는 전자상거래, 무역, 응용 소프트웨어, 광고 대행을 한 곳에서 운영하는 고양시 기반 기업입니다. 과장 없이, 실제로 쓸모 있는 것을 만듭니다.',
+      'hero.eyebrow': '고령사회를 위한 실용 디지털·생활 브랜드',
+      'hero.title': '복잡함은 덜고,<br><span class="hl">시니어의 일상</span>은 더 편하게.',
+      'hero.lead': '고령사회로 접어든 지금, 에이콘트리는 40~70대와 시니어 세대가 회원가입·복잡한 설정 없이 바로 쓸 수 있는 쉬운 앱과 믿을 수 있는 생활용품을 만듭니다.',
       'hero.ctaPrimary': '문의하기',
-      'hero.ctaSecondary': '사업영역 보기',
+      'hero.ctaSecondary': '앱 미리보기',
       'hero.note': '사업자등록번호 201-24-10640 · 일반과세자',
       'hero.chip1': '전자상거래',
       'hero.chip2': '무역',
@@ -54,15 +56,45 @@
 
       /* about */
       'about.kicker': 'ABOUT US',
-      'about.title': '일상의 작은 불편을 해결하는 회사',
-      'about.p1': '에이콘트리는 2026년 12월 23일 경기도 고양시 일산동구에서 사업을 시작했습니다. 전자상거래, 무역, 응용 소프트웨어 개발·공급, 광고 대행 — 네 가지 영역을 하나의 스튜디오처럼 운영하는 1인 기업입니다.',
-      'about.p2': '거창한 구호보다 실제로 도움이 되는 상품과 도구를 만드는 데 집중합니다. 생활·아이디어 상품은 온라인으로 유통하고, 40대 이상이 로그인 없이 바로 쓸 수 있는 간편한 모바일 앱을 직접 기획·개발하며, 콘텐츠와 광고로 판매를 돕습니다.',
-      'about.v1t': '실용',
-      'about.v1d': '실생활에서 바로 쓰이는 것만 다룹니다.',
-      'about.v2t': '투명',
-      'about.v2d': '사업자 정보와 연락처를 홈페이지에 공개합니다.',
-      'about.v3t': '신뢰',
-      'about.v3d': '작은 거래도 약속한 대로 정확하게 진행합니다.',
+      'about.title': '고령사회의 일상을 더 가볍게 만드는 회사',
+      'about.p1': '에이콘트리는 2026년 12월 23일 경기도 고양시 일산동구에서 출발했습니다. 전자상거래, 무역, 응용 소프트웨어 개발·공급, 광고 대행 — 네 가지 영역을 하나의 스튜디오처럼 운영하며, 고령사회에 꼭 필요한 생활용품과 디지털 도구를 만듭니다.',
+      'about.p2': '거창한 구호보다 실제로 손에 잡히는 편리함을 좇습니다. 40~70대와 시니어 세대가 회원가입이나 복잡한 설정 없이 바로 쓸 수 있는 모바일 앱을 직접 기획·개발하고, 생활·아이디어 상품을 온라인으로 유통하며, 콘텐츠와 광고로 판매를 돕습니다.',
+
+      /* why acorntree (principles) */
+      'why.kicker': 'WHY ACORNTREE',
+      'why.title': '에이콘트리가 지키는 세 가지',
+      'why.lead': '화려한 기능보다, 매일 쓰는 사람의 눈과 손이 편한지를 먼저 생각합니다.',
+      'why.1t': '큰 글씨 · 쉬운 화면',
+      'why.1d': '눈이 편안하고 한눈에 들어오는 설계.',
+      'why.2t': '회원가입 없이 바로',
+      'why.2d': '아이디·비밀번호를 외우는 부담을 없앤 도구.',
+      'why.3t': '정직한 기록 · 내 폰 저장',
+      'why.3d': '민감한 개인정보는 서버에 모으지 않는 안심 원칙.',
+
+      /* apps / digital tools */
+      'apps.kicker': 'APPS · DIGITAL TOOLS',
+      'apps.title': '회원가입 없이 바로 쓰는 디지털 도구',
+      'apps.lead': '직접 기획·개발한 간편한 앱 세 가지를 출시 준비 중입니다. 큰 글씨와 쉬운 화면, 회원가입 없는 사용, 기기 안에서만 남는 기록을 원칙으로 합니다.',
+      'apps.status': '출시 준비 중 · Google Play',
+      'apps.a1t': '국민연금 1분 계산기',
+      'apps.a1sub': 'National Pension Calculator',
+      'apps.a1d': '로그인 없이 무료로 바로 확인하는 3탭 도구.',
+      'apps.a1p1': '예상 연금 계산',
+      'apps.a1p2': '건강보험 피부양자 탈락 체크',
+      'apps.a1p3': '추납 손익 계산',
+      'apps.a2t': '견적서 1분 완성 PDF',
+      'apps.a2sub': 'Quick Estimate PDF Maker',
+      'apps.a2d': '소상공인·1인 사업자를 위한 간편 견적서 작성 &amp; PDF 저장 도구.',
+      'apps.a2p1': '간편한 견적서 작성',
+      'apps.a2p2': 'PDF 저장',
+      'apps.a2p3': '로그인 없이 기기 내 저장',
+      'apps.a3t': '축의금·부의금 장부',
+      'apps.a3sub': 'Gift &amp; Condolence Ledger',
+      'apps.a3d': '결혼·장례·돌·회갑, 보낸 돈과 받은 돈을 간편하게 기록합니다.',
+      'apps.a3p1': '이름·관계 실시간 검색',
+      'apps.a3p2': '한글 안 깨지는 엑셀(CSV) 백업',
+      'apps.a3p3': '100% 기기 내 저장',
+      'apps.note': '세 앱 모두 계정 로그인 없이 기기 안에서만 동작하며, 입력한 내용은 기기 밖으로 전송되지 않습니다.',
 
       /* business areas */
       'biz.kicker': 'BUSINESS AREAS',
@@ -98,8 +130,13 @@
       'contact.copiedA11y': '이메일 주소가 클립보드에 복사되었습니다.',
       'contact.newTab': '새 창에서 열림',
 
+      /* journal */
+      'journal.kicker': 'JOURNAL',
+      'journal.title': '작업 기록과 소식',
+      'journal.cta': '블로그 방문하기',
+
       /* footer */
-      'footer.tagline': '일상에 필요한 상품과 디지털 도구를 연결합니다.',
+      'footer.tagline': '복잡함은 덜고, 시니어의 일상을 더 편하게.',
       'footer.kName': '상호',
       'footer.vName': '에이콘트리 (ACORNTREE)',
       'footer.kRep': '대표',
@@ -120,10 +157,11 @@
 
     en: {
       /* meta */
-      'meta.title': 'ACORNTREE | Connecting Everyday Goods & Practical Digital Tools',
-      'meta.description': 'ACORNTREE is a Goyang-based company working across e-commerce, trade & sourcing, software & apps, and digital marketing.',
-      'meta.ogTitle': 'ACORNTREE — Everyday goods and practical digital tools',
-      'meta.privacyTitle': 'Privacy Policy | ACORNTREE',
+      'meta.title': 'ACORNTREE — Practical Digital & Everyday Tools for an Aging Society',
+      'meta.description': 'ACORNTREE is a practical digital and everyday brand for an aging society — easy apps you can use without signing up, and dependable everyday goods. National Pension Calculator, Quick Estimate PDF Maker and Gift & Condolence Ledger are coming soon to Google Play.',
+      'meta.ogTitle': 'ACORNTREE — Practical Digital & Everyday Tools for an Aging Society',
+      'meta.ogDescription': 'A practical digital and everyday brand for an aging society — easy apps without sign-up and dependable everyday goods. ACORNTREE.',
+      'meta.privacyTitle': 'Privacy Policy | ACORNTREE (에이콘트리)',
       'meta.privacyDescription': 'Privacy Policy for the ACORNTREE website and mobile apps.',
 
       /* a11y & nav */
@@ -134,6 +172,7 @@
       'nav.langGroup': 'Language',
       'nav.home': 'Home',
       'nav.about': 'About',
+      'nav.apps': 'Apps',
       'nav.business': 'Business',
       'nav.contact': 'Contact',
       'nav.blog': 'Blog',
@@ -141,11 +180,11 @@
       'nav.menuClose': 'Close menu',
 
       /* hero */
-      'hero.eyebrow': 'Goyang, Korea · Est. 2026',
-      'hero.title': 'Connecting everyday goods<br>and <span class="hl">practical digital tools</span>',
-      'hero.lead': 'ACORNTREE is a Goyang-based company running e-commerce, trade, software and digital marketing under one roof — building things that are genuinely useful, without the hype.',
+      'hero.eyebrow': 'A practical digital &amp; everyday brand for an aging society',
+      'hero.title': 'Less complexity,<br><span class="hl">more ease</span> in everyday life.',
+      'hero.lead': 'As Korea enters an aged society, ACORNTREE makes easy apps and dependable everyday goods that people in their 40s to 70s and older can use right away — no sign-up, no complicated setup.',
       'hero.ctaPrimary': 'Contact us',
-      'hero.ctaSecondary': 'Explore business',
+      'hero.ctaSecondary': 'Preview our apps',
       'hero.note': 'Business Reg. No. 201-24-10640 · General taxpayer (Korea)',
       'hero.chip1': 'E-Commerce',
       'hero.chip2': 'Trade',
@@ -164,15 +203,45 @@
 
       /* about */
       'about.kicker': 'ABOUT US',
-      'about.title': 'A company solving small everyday inconveniences',
-      'about.p1': 'ACORNTREE began on December 23, 2026 in Ilsandong-gu, Goyang-si, Gyeonggi-do. It is a one-person studio running four areas like one team: e-commerce, trade, software development, and digital marketing.',
-      'about.p2': 'Rather than big slogans, we focus on products and tools that are actually useful — everyday goods sold online, simple mobile apps that people in their 40s and older can use without signing in, and content and advertising that help products reach customers.',
-      'about.v1t': 'Practical',
-      'about.v1d': 'We take on only things that are immediately useful in daily life.',
-      'about.v2t': 'Transparent',
-      'about.v2d': 'Our business details and contact information are published right on this site.',
-      'about.v3t': 'Reliable',
-      'about.v3d': 'Small deals are handled exactly as promised.',
+      'about.title': 'A company making everyday life lighter in an aging society',
+      'about.p1': 'ACORNTREE began on December 23, 2026 in Ilsandong-gu, Goyang-si, Gyeonggi-do. We run four areas — e-commerce, trade, software development and supply, and digital marketing — like one studio, making everyday goods and digital tools that an aging society truly needs.',
+      'about.p2': 'Rather than big slogans, we pursue convenience you can feel in your hand: mobile apps that people in their 40s to 70s and older can use right away without signing up or changing settings, everyday goods sold online, and content and advertising that help products reach customers.',
+
+      /* why acorntree (principles) */
+      'why.kicker': 'WHY ACORNTREE',
+      'why.title': 'Three things we stand by',
+      'why.lead': 'Before flashy features, we ask whether the screen is kind to the eyes and hands of the people who use it every day.',
+      'why.1t': 'Big type · Clear screens',
+      'why.1d': 'Designed to be easy on the eyes and clear at a glance.',
+      'why.2t': 'No sign-up, straight in',
+      'why.2d': 'Tools that take away the burden of remembering IDs and passwords.',
+      'why.3t': 'Honest records · Stored on your phone',
+      'why.3d': 'A reassuring rule: sensitive personal information is never gathered on a server.',
+
+      /* apps / digital tools */
+      'apps.kicker': 'APPS · DIGITAL TOOLS',
+      'apps.title': 'Digital tools that work without signing up',
+      'apps.lead': 'Three simple apps we design and build ourselves are on the way. Each one is made with big type, an easy screen, no sign-up, and records that stay on your device.',
+      'apps.status': 'Coming Soon · Google Play',
+      'apps.a1t': 'National Pension Calculator',
+      'apps.a1sub': '국민연금 1분 계산기',
+      'apps.a1d': 'A free 3-tab tool you can check right away — no login.',
+      'apps.a1p1': 'Projected pension estimate',
+      'apps.a1p2': 'Health insurance dependent status check',
+      'apps.a1p3': 'Back-payment cost &amp; benefit check',
+      'apps.a2t': 'Quick Estimate PDF Maker',
+      'apps.a2sub': '견적서 1분 완성 PDF',
+      'apps.a2d': 'A simple estimate builder and PDF export tool for small businesses and solo entrepreneurs — no login, stored on your device.',
+      'apps.a2p1': 'Quick estimate builder',
+      'apps.a2p2': 'Save as PDF',
+      'apps.a2p3': 'No login · stored on your device',
+      'apps.a3t': 'Gift &amp; Condolence Ledger',
+      'apps.a3sub': '축의금·부의금 장부',
+      'apps.a3d': 'Easily record money given and received for weddings, funerals, first birthdays and 60th birthdays.',
+      'apps.a3p1': 'Instant search by name or relationship',
+      'apps.a3p2': 'Excel (CSV) backup that keeps Korean text intact',
+      'apps.a3p3': '100% stored on your device',
+      'apps.note': 'All three apps work on your device without an account, and nothing you enter is sent off your device.',
 
       /* business areas */
       'biz.kicker': 'BUSINESS AREAS',
@@ -208,8 +277,13 @@
       'contact.copiedA11y': 'Email address copied to clipboard.',
       'contact.newTab': 'opens in a new tab',
 
+      /* journal */
+      'journal.kicker': 'JOURNAL',
+      'journal.title': 'Notes &amp; updates',
+      'journal.cta': 'Visit the blog',
+
       /* footer */
-      'footer.tagline': 'Connecting everyday goods and practical digital tools.',
+      'footer.tagline': 'Less complexity, more ease in everyday life.',
       'footer.kName': 'Company',
       'footer.vName': 'ACORNTREE (에이콘트리)',
       'footer.kRep': 'Representative',
