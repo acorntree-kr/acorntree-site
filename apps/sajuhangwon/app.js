@@ -179,7 +179,7 @@ function route(moveFocus=false){
   for(const [name,on] of [['read',view!=='journal'],['journal',view==='journal']]){
     if(on)id('nav-'+name).setAttribute('aria-current','page');else id('nav-'+name).removeAttribute('aria-current');
   }
-  document.title=({reading:'명리와 주역',journal:'나의 기록',result:'나의 통합 풀이'})[view]+' · 사주한권';
+  document.title=({reading:'사주한권 · 명리와 주역',journal:'나의 기록 · 사주한권',result:'나의 통합 풀이 · 사주한권'})[view];
   if(moveFocus){window.scrollTo(0,0);id('content').focus({preventScroll:true})}
 }
 window.addEventListener('hashchange',()=>route(true));
