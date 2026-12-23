@@ -1,6 +1,7 @@
-import {calculateSaju, todayKST} from './saju.js';
+import {calculateSaju, todayKST, analyzeSaju, dayFortune, ELEMENTS} from './saju.js';
 import {castReading, readingFromLines, hexagrams} from './iching.js';
 import {lunarMonthDays, lunarToSolar} from './lunar.js';
+import {DAY_MASTER_DETAIL, buildSajuSections, buildIChingReading, yongsinReason, dayGuidance, TIERS, PURPOSE_LABELS} from './insight.js';
 
 const id = key => document.getElementById(key);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,7 +15,8 @@ const shapes = {
   layers:'<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
   casting:'<path d="M3 6h7m4 0h7M3 12h18M3 18h7m4 0h7" stroke-width="2.3"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>',
-  check:'<path d="m4 12 5 5L20 6"/>'
+  check:'<path d="m4 12 5 5L20 6"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>'
 };
 const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+shapes[name]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML=icon(el.dataset.icon));
@@ -37,12 +39,13 @@ id('close-guide').onclick=()=>id('guide').close();
 id('guide').addEventListener('click',e=>{if(e.target===id('guide'))id('guide').close()});
 
 const year=id('by'),month=id('bm'),day=id('bd'),hour=id('bh'),minute=id('bmin');
-function options(select,items,unit,placeholder,format=String){
+function fillOptions(select,items,unit,placeholder,format=String){
   const previous=select.value;
   select.replaceChildren(new Option(placeholder,''));
   items.forEach(n=>select.add(new Option(format(n)+unit,String(n))));
   if([...select.options].some(x=>x.value===previous))select.value=previous;
 }
+function options(select,items,unit,placeholder,format=String){fillOptions(select,items,unit,placeholder,format)}
 const range=(start,count,step=1)=>Array.from({length:count},(_,i)=>start+step*i);
 const topYear=Number(todayKST().slice(0,4));
 options(year,range(topYear,topYear-1899,-1),'년','연도');
@@ -90,7 +93,7 @@ function prettyDate(iso){
 function showError(message){id('error').textContent=message;id('error').hidden=false}
 id('reading-form').addEventListener('input',()=>id('error').hidden=true);
 
-const memory=new Map(),storeKey='gyeoldam.readings.v1';
+const memory=new Map(),storeKey='gyeoldam.readings.v1',profileKey='gyeoldam.profile.v1';
 function readStored(){
   const values=JSON.parse(localStorage.getItem(storeKey)||'[]');
   if(!Array.isArray(values))throw new Error('보관 형식을 확인해 주세요.');
@@ -98,6 +101,19 @@ function readStored(){
 }
 function loadJournal(){try{return {records:readStored(),problem:false}}catch{return {records:[],problem:true}}}
 function recordKey(){return crypto.randomUUID?.() ?? Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function saveProfile(profile){try{localStorage.setItem(profileKey,JSON.stringify(profile))}catch{}}
+function loadProfile(){
+  try{
+    const value=JSON.parse(localStorage.getItem(profileKey)||'null');
+    if(value && typeof value.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value.date))return value;
+  }catch{}
+  const latest=loadJournal().records[0];
+  if(latest)return profileFromRecord(latest);
+  return null;
+}
+function profileFromRecord(record){
+  return {date:record.date,time:record.time??null,birthInput:record.birthInput||record.date,lunar:!!record.lunar,leap:!!record.leap};
+}
 id('reading-form').addEventListener('submit',event=>{
   event.preventDefault();id('error').hidden=true;
   const question=id('question').value.trim();
@@ -109,6 +125,7 @@ id('reading-form').addEventListener('submit',event=>{
     const time=id('unknown-time').checked?null:pad(hour.value)+':'+pad(minute.value);
     calculateSaju(date,time);
     const record={id:recordKey(),created:new Date().toISOString(),date,time,birthInput,lunar:isLunar,leap,question,lines:castReading().lines};
+    saveProfile({date,time,birthInput,lunar:isLunar,leap});
     memory.set(record.id,record);location.hash='result/'+record.id;
   }catch(error){showError(error.message)}
 });
@@ -133,18 +150,87 @@ function birthSummary(r){
   if(r.lunar)parts.push('양력 '+prettyDate(r.date));
   return parts.join(' · ');
 }
+
+function pillarCard(analysis,i){
+  const p=analysis.saju.pillars[i], info=analysis.pillarInfo[i];
+  if(!p)return '<div class="pillar"><label>시주</label><b>―</b><small>시간 미상</small></div>';
+  return '<div class="pillar '+(i===2?'master':'')+'"><label>'+p.label+'</label><b>'+p.han+'</b><span>'+p.ko+'</span>'+
+    '<div class="pgods"><em>'+info.stemGod+'</em><em>'+info.branchGod+'</em></div>'+
+    '<small class="pstage">'+info.stage+'</small></div>';
+}
+function elementBars(analysis){
+  const counts=analysis.elementCounts;
+  const max=Math.max(1,...Object.values(counts));
+  const yong=analysis.yongsin.element, hee=analysis.yongsin.heesin;
+  const rows=ELEMENTS.map(e=>{
+    const n=counts[e], pct=Math.round(n/max*100);
+    const tag=e===yong?'<span class="eb-tag yong">보완</span>':e===hee?'<span class="eb-tag hee">희신</span>':'<span></span>';
+    return '<div class="elem-bar'+(e===yong?' is-yong':'')+'"><span class="eb-name">'+e+'</span><span class="eb-track"><i style="width:'+Math.max(5,pct)+'%;background:'+colors[e]+'"></i></span><span class="eb-count">'+n+'</span>'+tag+'</div>';
+  }).join('');
+  return '<div class="elem-bars">'+rows+'</div>';
+}
+function relationChips(analysis){
+  if(!analysis.relations.length)return '<p class="subdued">사주 안에 두드러진 합·충 관계는 없습니다.</p>';
+  const goodTypes=['육합','삼합','천간합'];
+  return '<ul class="rel-chips">'+analysis.relations.map(r=>'<li class="rel '+(goodTypes.includes(r.type)?'good':'caution')+'"><b>'+esc(r.label)+'</b><span>'+esc(r.text)+'</span></li>').join('')+'</ul>';
+}
+
 function showResult(record){
-  const s=calculateSaju(record.date,record.time), r=readingFromLines(record.lines),dm=s.dayMaster;
+  const a=analyzeSaju(record.date,record.time), s=a.saju;
+  const r=readingFromLines(record.lines),dm=s.dayMaster;
+  const detail=DAY_MASTER_DETAIL[a.dayStemIdx];
+  const ic=buildIChingReading(r,a);
+  const sections=buildSajuSections(a);
   const saved=loadJournal().records.some(v=>v.id===record.id);
-  const stems=s.pillars.map((p,i)=>p?'<div class="pillar '+(i===2?'master':'')+'"><label>'+p.label+'</label><b>'+p.han+'</b><span>'+p.ko+'</span></div>':'<div class="pillar"><label>시주</label><b>―</b><small>시간 미상</small></div>').join('');
-  const parts=Object.entries(s.counts).map(([e,n])=>'<span><i style="background:'+colors[e]+'"></i>'+e+' '+n+'</span>').join('');
   const dayName=dm.ko+dm.element;
-  id('result-view').innerHTML='<div class="page-heading"><div><h1>나의 통합 풀이</h1><p>'+esc(birthSummary(record))+'</p></div><a class="backlink" href="#read">입력 화면으로</a></div>'+
+  const counts=a.elementCounts;
+  const insText=a.insufficient.length?a.insufficient.map(e=>e+'('+counts[e]+')').join(' · '):'없음';
+  const exText=a.excessive.length?a.excessive.map(e=>e+'('+counts[e]+')').join(' · '):'없음';
+  const parts=Object.entries(counts).map(([e,n])=>'<span><i style="background:'+colors[e]+'"></i>'+e+' '+n+'</span>').join('');
+  const pillarHtml=[0,1,2,3].map(i=>pillarCard(a,i)).join('');
+  const hiddenHtml=a.pillarsBasic.map((p,i)=>p?'<li><b>'+p.slot+' '+p.ko.slice(1)+'</b> '+a.pillarInfo[i].hidden.map(h=>h.ko+'('+h.god+')').join(' · ')+'</li>':'').join('');
+  const nobleHtml=a.noble.length?'<p class="noble-line"><b>천을귀인</b> '+a.noble.map(n=>n.slot+' '+n.ko+'('+n.han+')').join(', ')+'</p>':'<p class="noble-line none"><b>천을귀인</b> 이 사주에는 천을귀인 자리가 드러나 있지 않습니다.</p>';
+  const yearsHtml=sections.years.map(y=>'<div class="year-block"><h4>'+esc(y.title)+'</h4><p>'+esc(y.text)+'</p></div>').join('');
+  const linesHtml=ic.lines.length?'<ul class="line-notes">'+ic.lines.map(l=>'<li><b>'+l.name+'</b> '+esc(l.text)+'</li>').join('')+'</ul>':'';
+
+  id('result-view').innerHTML=
+  '<div class="page-heading"><div><h1>나의 통합 풀이</h1><p>'+esc(birthSummary(record))+'</p></div><a class="backlink" href="#read">입력 화면으로</a></div>'+
   '<section class="result-hero"><p class="over">마음에 담은 질문</p><h2>'+esc(record.question)+'</h2><p>일간 '+dayName+' · 본괘 '+r.primary.name+' · '+r.primary.keyword+'</p></section>'+
-  '<section class="panel combo"><h2>명리와 주역, 함께 읽기</h2><p>'+dayName+'의 상징은 ‘'+dm.image+'’입니다. 본괘 '+r.primary.name+'의 주제인 ‘'+r.primary.keyword+'’에 일간의 관점인 ‘'+elements[dm.element]+'’을 겹쳐 보세요.</p><p class="focus-q">'+reflections[r.primary.upper][dm.element]+'</p></section>'+
-  '<section class="panel"><h2>나의 사주</h2>'+s.warnings.map(w=>'<p class="boundary">'+w+'</p>').join('')+'<div class="pillars">'+stems+'</div><h3>일간 '+dayName+' · '+dm.image+'</h3><p class="saju-note">'+dm.meaning+'</p><div class="elements">'+parts+'</div><p class="subdued">천간과 지지에 나타난 오행 '+s.total+'글자를 셌습니다.</p></section>'+
-  '<section class="panel gua-info"><h2>질문으로 뽑은 괘</h2><div class="gua-grid">'+guaBox('본괘',r.primary)+(r.moving.length?guaBox('지괘',r.changed):'')+'</div><p><b>본괘 풀이</b> '+r.primary.advice+'</p>'+(r.moving.length?'<p><b>변효</b> 아래에서 '+r.moving.map(n=>n+'효').join('·')+'가 변합니다. 지괘는 ‘'+r.changed.name+'’입니다.</p><p><b>지괘 풀이</b> '+r.changed.advice+'</p>':'<p><b>변효 없음</b> 여섯 효가 그대로여서 이번에는 본괘의 주제에 머물러 읽습니다.</p>')+'</section>'+
+  '<section class="panel combo"><h2>명리와 주역, 함께 읽기</h2><p>'+dayName+'의 상징은 ‘'+dm.image+'’입니다. 본괘 '+r.primary.name+'의 주제인 ‘'+r.primary.keyword+'’에 일간의 관점인 ‘'+elements[dm.element]+'’을 겹쳐 보세요.</p><p>'+esc(ic.lens)+'</p><p class="focus-q">'+reflections[r.primary.upper][dm.element]+'</p></section>'+
+
+  '<section class="panel saju-core"><h2>나의 사주</h2>'+s.warnings.map(w=>'<p class="boundary">'+esc(w)+'</p>').join('')+
+  '<div class="pillars">'+pillarHtml+'</div><p class="pillar-legend">각 칸 아래: 천간 십신 · 지지 십신 / 12운성</p>'+
+  '<details class="hidden-details"><summary>지장간 간단 보기</summary><ul>'+hiddenHtml+'</ul></details>'+
+  '<h3 class="dm-title">일간 '+esc(detail.title)+'</h3><p class="saju-note">'+esc(detail.text)+'</p>'+
+  '<h3 class="sub-h">오행 균형</h3>'+elementBars(a)+
+  '<div class="elements">'+parts+'</div><p class="subdued">천간과 지지에 나타난 오행 '+s.total+'글자를 셌습니다. 적은 오행: '+esc(insText)+' · 많은 오행: '+esc(exText)+'</p>'+
+  '<div class="strength-box"><div class="sb-head"><span>신강 · 신약 간이 판정</span><b>'+a.strength.level+'</b></div>'+
+  '<p>월령 '+(a.strength.monthFed?'득령':'실령')+' · 비겁·인성 '+a.strength.supportCount+'자리 / 식상·재성·관성 '+a.strength.otherCount+'자리 → 간이 '+a.strength.ratio+'% 기준으로 ‘'+a.strength.level+'’으로 봅니다.</p>'+
+  '<p>보완 오행(용신 참고) <b>'+a.yongsin.element+'</b> · 희신 참고 <b>'+a.yongsin.heesin+'</b></p><p>'+esc(yongsinReason(a))+'</p></div>'+
+  '<h3 class="sub-h">사주 안의 합 · 충</h3>'+relationChips(a)+nobleHtml+
+  '</section>'+
+
+  '<section class="panel fortune"><h2>5대 영역 풀이</h2><div class="fortune-grid">'+
+  '<article class="fortune-card"><h3>성격·기질</h3><p>'+esc(sections.personality)+'</p></article>'+
+  '<article class="fortune-card"><h3>일·사업·재물</h3><p>'+esc(sections.work)+'</p></article>'+
+  '<article class="fortune-card"><h3>인간관계·인연</h3><p>'+esc(sections.people)+'</p></article>'+
+  '<article class="fortune-card"><h3>컨디션·휴식</h3><p>'+esc(sections.health)+'</p></article>'+
+  '<article class="fortune-card wide"><h3>2026~2027 세운 흐름</h3>'+yearsHtml+'</article>'+
+  '</div></section>'+
+
+  '<section class="panel gua-info"><h2>질문으로 뽑은 주역 괘</h2><div class="gua-grid">'+guaBox('본괘',r.primary)+(r.moving.length?guaBox('지괘',r.changed):'')+'</div>'+
+  '<div class="iching-flow">'+
+  '<div class="flow-block"><h3>지금의 형세</h3><p>'+esc(ic.situation)+'</p></div>'+
+  '<div class="flow-block caution"><h3>유의할 점</h3><p>'+esc(ic.caution)+'</p></div>'+
+  '<div class="flow-block next"><h3>다음 한 걸음</h3><p>'+esc(ic.next)+'</p></div>'+
+  '</div>'+linesHtml+'</section>'+
+
+  '<section class="cal-cta"><a class="primary cal-cta-btn" href="#calendar" id="open-calendar">'+icon('calendar')+'내 좋은 날 · 나쁜 날 보기</a>'+
+  '<p>이 생년월일을 기준으로 매일의 일진을 내 사주와 비교해 ‘좋은 날 · 무난한 날 · 조심할 날’을 달력으로 보여 드립니다.</p></section>'+
+
   '<div class="actions"><button id="save-reading" class="primary" '+(saved?'disabled':'')+'>'+icon(saved?'check':'bookmark')+(saved?'기록 저장됨':'기록 저장')+'</button><a class="secondary" href="#journal">나의 기록 보기</a></div><p id="save-state" class="save-state" role="status"></p>';
+
+  id('open-calendar').onclick=()=>{saveProfile(profileFromRecord(record))};
   id('save-reading').onclick=()=>{
     try{
       const records=readStored();if(!records.some(v=>v.id===record.id)){records.unshift(record);localStorage.setItem(storeKey,JSON.stringify(records))}
@@ -152,6 +238,201 @@ function showResult(record){
     }catch{id('save-state').textContent='이 브라우저에 기록을 저장할 수 없습니다. 저장 공간과 브라우저 설정을 확인해 주세요.'}
   };
 }
+
+// ---------- 좋은 날 · 나쁜 날 달력 ----------
+const cal={ready:false,birth:null,analysis:null,y:0,m:0,selected:null,purpose:'all',lunar:false};
+const PURPOSE_THRESHOLD=70;
+
+function buildCalendarView(){
+  const now=todayKST().split('-').map(Number);
+  cal.y=now[0];cal.m=now[1];
+  id('calendar-view').innerHTML=
+  '<div class="page-heading"><div><h1>좋은 날 · 나쁜 날</h1><p>내 사주와 그날의 일진을 비교해 달마다 좋은 날과 조심할 날을 골라 드립니다.</p></div><a class="backlink" href="#read">통합 풀이로</a></div>'+
+  '<section class="panel cal-profile">'+
+  '<div class="cal-profile-head"><h2>내 사주 기준</h2><p>태어난 날을 알려주면 그날그날의 일진을 내 일간·일주와 비교합니다. 입력은 이 기기에만 저장돼요.</p></div>'+
+  '<div class="field-top"><span class="flabel" aria-hidden="true">생년월일</span><div class="seg" role="group" aria-label="달력 종류"><button type="button" id="c-solar" aria-pressed="true">양력</button><button type="button" id="c-lunar" aria-pressed="false">음력</button></div></div>'+
+  '<div class="date-fields"><select id="c-year" aria-label="태어난 연도"><option value="">연도</option></select><select id="c-month" aria-label="태어난 월"><option value="">월</option></select><select id="c-day" aria-label="태어난 일"><option value="">일</option></select></div>'+
+  '<label id="c-leap-label" class="check leap" hidden><input id="c-leap" type="checkbox">윤달이에요</label><p id="c-conversion" class="small-note" aria-live="polite" hidden></p>'+
+  '<div class="cal-time-row"><div class="time-fields"><select id="c-hour" aria-label="출생 시" disabled><option value="">시</option></select><select id="c-min" aria-label="출생 분" disabled><option value="">분</option></select></div><label class="check"><input id="c-unknown" type="checkbox" checked>시간 모름</label></div>'+
+  '<p id="c-result" class="cal-saju-line" aria-live="polite"></p>'+
+  '</section>'+
+  '<section class="panel cal-main">'+
+  '<div class="cal-top"><button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">◀ 이전 달</button><div class="cal-month" id="cal-month" aria-live="polite"></div><button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">다음 달 ▶</button></div>'+
+  '<div class="cal-tools"><button type="button" class="cal-today-btn" id="cal-today">오늘로</button></div>'+
+  '<div id="cal-summary" class="cal-summary"></div>'+
+  '<div class="cal-filters" id="cal-filters" role="group" aria-label="활동별로 보기"></div>'+
+  '<div class="cal-week" aria-hidden="true"><span class="dow-0">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="dow-6">토</span></div>'+
+  '<div id="cal-grid" class="cal-grid" role="group" aria-label="월별 달력"></div>'+
+  '<p id="cal-filter-note" class="cal-filter-note" aria-live="polite"></p>'+
+  '<p class="cal-legend"><span class="lg good">●</span> 좋은 날 <span class="lg neutral">●</span> 무난한 날 <span class="lg caution">●</span> 조심할 날 · 날짜를 누르면 자세한 이유를 볼 수 있어요.</p>'+
+  '</section>'+
+  '<section class="panel cal-detail" id="cal-detail" aria-live="polite"></section>'+
+  '<p class="cal-note">전통 명리학의 일진·합충 규칙을 간이 점수로 계산한 참고용 달력입니다. 미래의 단정이나 의학·법률·투자 조언이 아니며, 중요한 일정은 다른 조건과 함께 살펴보세요.</p>';
+
+  const cYear=id('c-year'),cMonth=id('c-month'),cDay=id('c-day'),cHour=id('c-hour'),cMin=id('c-min');
+  fillOptions(cYear,range(topYear,topYear-1899,-1),'년','연도');
+  fillOptions(cMonth,range(1,12),'월','월');
+  fillOptions(cHour,range(0,24),'시','시',pad);
+  fillOptions(cMin,range(0,60),'분','분',pad);
+
+  id('c-solar').onclick=()=>{cal.lunar=false;setCalSeg();cUpdateDate();commitCalendarBirth()};
+  id('c-lunar').onclick=()=>{cal.lunar=true;setCalSeg();cUpdateDate();commitCalendarBirth()};
+  for(const input of [cYear,cMonth,cDay,id('c-leap')])input.addEventListener('change',()=>{cUpdateDate();commitCalendarBirth()});
+  id('c-unknown').onchange=toggleCalTime;
+  for(const input of [cHour,cMin])input.addEventListener('change',commitCalendarBirth);
+  id('cal-prev').onclick=()=>shiftMonth(-1);
+  id('cal-next').onclick=()=>shiftMonth(1);
+  id('cal-today').onclick=jumpToday;
+  cal.ready=true;
+}
+function setCalSeg(){
+  id('c-solar').setAttribute('aria-pressed',String(!cal.lunar));
+  id('c-lunar').setAttribute('aria-pressed',String(cal.lunar));
+}
+function cUpdateDate(){
+  const cYear=id('c-year'),cMonth=id('c-month'),cDay=id('c-day');
+  const y=Number(cYear.value),m=Number(cMonth.value);
+  const possibleLeap=cal.lunar && y>0 && m>0 && lunarMonthDays(y,m,true)>0;
+  id('c-leap-label').hidden=!possibleLeap;
+  if(!possibleLeap)id('c-leap').checked=false;
+  const lastDay=y&&m?(cal.lunar?lunarMonthDays(y,m,id('c-leap').checked):new Date(Date.UTC(y,m,0)).getUTCDate()):(cal.lunar?30:31);
+  const prevDay=cDay.value;
+  fillOptions(cDay,range(1,lastDay),'일','일');
+  if(prevDay && Number(prevDay)<=lastDay && [...cDay.options].some(x=>x.value===prevDay))cDay.value=prevDay;
+  const show=cal.lunar && !!(y&&m&&cDay.value);
+  id('c-conversion').hidden=!show;
+  if(show)id('c-conversion').textContent='양력 '+prettyDate(lunarToSolar(y,m,Number(cDay.value),id('c-leap').checked));
+}
+function toggleCalTime(){
+  const unknown=id('c-unknown').checked;
+  id('c-hour').disabled=id('c-min').disabled=unknown;
+  if(!unknown&&!id('c-min').value)id('c-min').value='0';
+}
+function commitCalendarBirth(){
+  const y=Number(id('c-year').value),m=Number(id('c-month').value),d=Number(id('c-day').value);
+  if(!(y&&m&&d))return;
+  const birthInput=[y,pad(m),pad(d)].join('-');
+  let date;
+  try{date=cal.lunar?lunarToSolar(y,m,d,id('c-leap').checked):birthInput}catch{return}
+  const unknown=id('c-unknown').checked;
+  const time=unknown||!id('c-hour').value||!id('c-min').value?null:pad(id('c-hour').value)+':'+pad(id('c-min').value);
+  let analysis;
+  try{analysis=analyzeSaju(date,time)}catch{return}
+  cal.birth={date,time,birthInput,lunar:cal.lunar,leap:cal.lunar && id('c-leap').checked};
+  cal.analysis=analysis;
+  saveProfile(cal.birth);
+  renderCalendar();
+}
+function loadBirthIntoCalendar(birth){
+  cal.birth=birth;cal.lunar=!!birth.lunar;
+  const cYear=id('c-year'),cMonth=id('c-month'),cDay=id('c-day');
+  const source=String(birth.lunar?(birth.birthInput||birth.date):birth.date);
+  const parts=source.split('-').map(Number);
+  cYear.value=String(parts[0]);cMonth.value=String(parts[1]);
+  setCalSeg();
+  id('c-leap').checked=!!(birth.lunar && birth.leap);
+  cUpdateDate();
+  cDay.value=String(parts[2]);
+  cUpdateDate();
+  if(birth.time){
+    id('c-unknown').checked=false;
+    const [hh,mm]=birth.time.split(':');
+    id('c-hour').value=String(Number(hh));id('c-min').value=String(Number(mm));
+  }else{
+    id('c-unknown').checked=true;id('c-hour').value='';id('c-min').value='';
+  }
+  toggleCalTime();
+  try{cal.analysis=analyzeSaju(birth.date,birth.time??null)}catch{cal.analysis=null}
+  cal.selected=null;
+  renderCalendar();
+}
+function shiftMonth(delta){
+  let m=cal.m+delta,y=cal.y;
+  if(m<1){m=12;y--}else if(m>12){m=1;y++}
+  cal.y=y;cal.m=m;cal.selected=null;
+  renderCalendar();
+}
+function jumpToday(){
+  const [y,m]=todayKST().split('-').map(Number);
+  cal.y=y;cal.m=m;cal.selected=todayKST();
+  renderCalendar();
+}
+function renderCalendar(){
+  id('cal-month').textContent=cal.y+'년 '+cal.m+'월';
+  id('cal-filters').innerHTML=Object.entries(PURPOSE_LABELS).map(([k,label])=>'<button type="button" data-purpose="'+k+'" aria-pressed="'+(cal.purpose===k)+'">'+label+'</button>').join('');
+  id('cal-filters').querySelectorAll('[data-purpose]').forEach(b=>b.onclick=()=>{cal.purpose=b.dataset.purpose;renderCalendar()});
+
+  if(!cal.analysis){
+    id('cal-summary').innerHTML='<p class="cal-empty-note">생년월일을 선택하면 이 달의 좋은 날과 조심할 날이 나타납니다.</p>';
+    id('cal-grid').innerHTML='';id('cal-detail').innerHTML='';id('cal-filter-note').textContent='';
+    id('c-result').textContent='';
+    return;
+  }
+  const today=todayKST();
+  const first=new Date(Date.UTC(cal.y,cal.m-1,1));
+  const startDow=first.getUTCDay();
+  const daysInMonth=new Date(Date.UTC(cal.y,cal.m,0)).getUTCDate();
+  const days=[];
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=cal.y+'-'+pad(cal.m)+'-'+pad(d);
+    days.push({d,ds,dow:(startDow+d-1)%7,f:dayFortune(ds,cal.analysis)});
+  }
+  if(!cal.selected||!days.some(x=>x.ds===cal.selected)){
+    const sameMonthToday=today.slice(0,7)===cal.y+'-'+pad(cal.m);
+    const topGood=[...days].filter(x=>x.f.group==='good').sort((x,y)=>y.f.score-x.f.score)[0];
+    cal.selected=sameMonthToday?today:(topGood?topGood.ds:days[0].ds);
+  }
+
+  const a=cal.analysis;
+  const bp=a.pillarsBasic[2],bm=a.pillarsBasic[1],by=a.pillarsBasic[0];
+  id('c-result').textContent='기준 사주: 일주 '+bp.ko+'('+bp.han+') · 일간 '+a.dayMaster.ko+'('+a.dayMaster.element+') · 월지 '+bm.ko.slice(1)+' · 연지 '+by.ko.slice(1)+' — 보완 오행 '+a.yongsin.element;
+
+  const goodTop=days.filter(x=>x.f.group==='good').sort((x,y)=>y.f.score-x.f.score).slice(0,3);
+  const cautionTop=days.filter(x=>x.f.group==='caution').sort((x,y)=>x.f.score-y.f.score).slice(0,3);
+  const fmt=x=>x.d+'일('+'일월화수목금토'[x.dow]+')';
+  id('cal-summary').innerHTML=
+    '<div class="cal-sum good"><span class="cs-label">좋은 날</span><p>'+(goodTop.length?goodTop.map(fmt).join(' · '):'이 달에는 눈에 띄는 좋은 날이 적어요')+'</p></div>'+
+    '<div class="cal-sum caution"><span class="cs-label">조심할 날</span><p>'+(cautionTop.length?cautionTop.map(fmt).join(' · '):'이 달에는 눈에 띄는 조심할 날이 적어요')+'</p></div>';
+
+  let cells='';
+  for(let i=0;i<startDow;i++)cells+='<span class="cal-cell cal-empty" aria-hidden="true"></span>';
+  for(const x of days){
+    const f=x.f;
+    const match=cal.purpose!=='all' && f.purposes[cal.purpose]>=PURPOSE_THRESHOLD;
+    cells+='<button type="button" class="cal-cell tier-'+f.group+' dow-'+x.dow+(x.ds===today?' is-today':'')+(x.ds===cal.selected?' is-selected':'')+(match?' is-match':'')+'" data-date="'+x.ds+'" aria-pressed="'+(x.ds===cal.selected)+'" aria-label="'+cal.m+'월 '+x.d+'일, 일진 '+f.ko+', '+f.tier+'">'+
+      '<span class="cal-d">'+x.d+'</span><span class="cal-j">'+f.ko+'</span><span class="cal-badge">'+f.tier+'</span></button>';
+  }
+  id('cal-grid').innerHTML=cells;
+  id('cal-grid').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{cal.selected=b.dataset.date;renderCalendar()});
+  id('cal-filter-note').textContent=cal.purpose==='all'?'':'‘'+PURPOSE_LABELS[cal.purpose]+'’에 잘 맞는 날('+PURPOSE_THRESHOLD+'점 이상)을 테두리로 표시했습니다.';
+
+  const sel=days.find(x=>x.ds===cal.selected);
+  renderDayDetail(sel,days);
+}
+function renderDayDetail(x,days){
+  if(!x){id('cal-detail').innerHTML='';return}
+  const f=x.f,g=dayGuidance(f),t=TIERS[f.tier];
+  const dowName='일월화수목금토'[x.dow];
+  const goodList=f.good.length?'<div class="cd-block good"><h3>좋은 점</h3><ul>'+f.good.map(v=>'<li><b>'+esc(v.label)+'</b> '+esc(v.text)+'</li>').join('')+'</ul></div>':'';
+  const cauList=f.caution.length?'<div class="cd-block caution"><h3>조심할 점</h3><ul>'+f.caution.map(v=>'<li><b>'+esc(v.label)+'</b> '+esc(v.text)+'</li>').join('')+'</ul></div>':'';
+  const neither=!f.good.length&&!f.caution.length?'<p class="cd-none">이날은 두드러진 합·충이나 십신의 치우침 없이 담담한 일진입니다.</p>':'';
+  id('cal-detail').innerHTML=
+    '<div class="cal-detail-head"><div><h2>'+cal.m+'월 '+x.d+'일 ('+dowName+')</h2><p class="cal-detail-sub">일진 '+f.ko+'('+f.han+') · '+t.label+'</p></div><span class="tier-badge tier-'+f.group+'">'+f.tier+'</span></div>'+
+    '<div class="cal-detail-stats">'+
+    '<div class="cd-stat"><span>일간 기준 십신</span><b>천간 '+f.stemGod+' · 지지 '+f.branchGod+'</b></div>'+
+    '<div class="cd-stat"><span>12운성</span><b>'+f.stage+'</b></div>'+
+    '<div class="cd-stat"><span>활동 적합도</span><b>계약 '+f.purposes.contract+' · 만남 '+f.purposes.people+' · 금전 '+f.purposes.money+' · 휴식 '+f.purposes.rest+'</b></div>'+
+    '</div>'+neither+goodList+cauList+
+    '<div class="cd-block"><h3>추천 활동</h3><p>'+esc(g.acts.join(' · '))+'</p></div>'+
+    (g.avoid.length?'<div class="cd-block avoid"><h3>미루면 좋은 일</h3><p>'+esc(g.avoid.join(' · '))+'</p></div>':'');
+}
+function showCalendar(){
+  if(!cal.ready)buildCalendarView();
+  const p=loadProfile();
+  if(p && (!cal.birth || cal.birth.date!==p.date || (cal.birth.time??null)!==(p.time??null)))loadBirthIntoCalendar(p);
+  else renderCalendar();
+}
+
 function showJournal(){
   const {records,problem}=loadJournal();
   const rows=records.map(v=>'<div class="history-row"><a class="history-open" href="#result/'+encodeURIComponent(v.id)+'"><span>'+esc(new Date(Date.parse(v.created)+9*3600000).toISOString().slice(0,10))+' · '+esc(readingFromLines(v.lines).primary.name)+'</span><b>'+esc(v.question)+'</b></a><button class="danger" data-remove="'+esc(v.id)+'">삭제</button></div>').join('');
@@ -170,16 +451,17 @@ function route(moveFocus=false){
   const hash=location.hash.slice(1);
   let view='reading';
   if(hash==='journal'){showJournal();view='journal'}
+  else if(hash==='calendar'||hash.startsWith('calendar')){showCalendar();view='calendar'}
   else if(hash.startsWith('result/')){
     const key=hash.slice(7),record=memory.get(key)||loadJournal().records.find(v=>v.id===key);
     if(record){showResult(record);view='result'}
     else {location.replace('#read');id('announce').textContent='저장하지 않은 풀이는 새로고침하면 초기화됩니다.';return}
   }
-  for(const name of ['reading','journal','result'])id(name+'-view').hidden=(name!==view);
-  for(const [name,on] of [['read',view!=='journal'],['journal',view==='journal']]){
+  for(const name of ['reading','calendar','journal','result'])id(name+'-view').hidden=(name!==view);
+  for(const [name,on] of [['read',view==='reading'||view==='result'],['calendar',view==='calendar'],['journal',view==='journal']]){
     if(on)id('nav-'+name).setAttribute('aria-current','page');else id('nav-'+name).removeAttribute('aria-current');
   }
-  document.title=({reading:'운명선생 · 명리와 주역',journal:'나의 기록 · 운명선생',result:'나의 통합 풀이 · 운명선생'})[view];
+  document.title=({reading:'운명선생 · 명리와 주역',calendar:'좋은 날 · 운명선생',journal:'나의 기록 · 운명선생',result:'나의 통합 풀이 · 운명선생'})[view];
   if(moveFocus){window.scrollTo(0,0);id('content').focus({preventScroll:true})}
 }
 window.addEventListener('hashchange',()=>route(true));
