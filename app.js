@@ -121,6 +121,14 @@
       'support.p2': '아직은 시작 단계라 후원할 유기견 구조·보호 봉사단체를 선정 중입니다. 후원이 시작되면 이곳에 단체명, 날짜, 내역을 담백하게 기록하겠습니다.',
       'support.inquiry': '유기견 봉사·보호 단체 제휴 문의',
 
+      /* app ideas (senior-friendly app ideas) */
+      'ideas.kicker': 'APP IDEAS',
+      'ideas.title': '시니어분들을 위한 앱, 함께 만들어요',
+      'ideas.p1': '일상에서 "이런 앱 하나 있으면 참 편하겠다" 싶었던 아이디어가 있으신가요?',
+      'ideas.p2': '좋은 생각을 메일로 들려주시면, 에이콘트리가 직접 만들어 무료로 배포하겠습니다. 아이디어가 채택되신 분께는 소정의 감사의 선물도 전해 드립니다.',
+      'ideas.contactLabel': '아이디어 보내실 곳',
+      'ideas.mailHref': 'mailto:acorntree@kakao.com?subject=시니어%20앱%20아이디어%20제안',
+
       /* contact */
       'contact.kicker': 'CONTACT',
       'contact.title': '문의하기',
@@ -275,6 +283,14 @@
       'support.p1': 'ACORNTREE hopes to care for small lives alongside the everyday lives of seniors.',
       'support.p2': 'We are just getting started and currently selecting rescue dog volunteer groups to support. Once support begins, we will record the organization, date, and details plainly right here.',
       'support.inquiry': 'Volunteer &amp; rescue group inquiries',
+
+      /* app ideas (senior-friendly app ideas) */
+      'ideas.kicker': 'APP IDEAS',
+      'ideas.title': 'Share an Idea for a Senior-Friendly App',
+      'ideas.p1': 'Have you ever wished there were a simple app that made everyday life a little easier?',
+      'ideas.p2': 'Send us your idea by email. We will build it and release it for free, and send a small thank-you gift to anyone whose idea is selected.',
+      'ideas.contactLabel': 'Send your idea',
+      'ideas.mailHref': 'mailto:acorntree@kakao.com',
 
       /* contact */
       'contact.kicker': 'CONTACT',

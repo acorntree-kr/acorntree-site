@@ -1022,6 +1022,81 @@ svg { display: block; }
   border-bottom-color: var(--sage);
 }
 
+/* ---------- Idea callout (senior-friendly app ideas) ---------- */
+.ideas {
+  padding: clamp(72px, 8.5vw, 116px) 0 clamp(56px, 6.5vw, 92px);
+}
+
+.ideas .section-head {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.ideas-card {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 2vw, 22px);
+  max-width: 760px;
+  padding: clamp(28px, 3.6vw, 44px) clamp(24px, 3.6vw, 48px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.ideas-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--sage-tint);
+  color: var(--forest);
+}
+
+.ideas-icon .ic { width: 20px; height: 20px; }
+
+.ideas-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ideas-body .ideas-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.4vw, 1.16rem);
+  font-weight: 600;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+
+.ideas-body .ideas-desc {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.ideas-contact {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ideas-contact a {
+  color: var(--forest);
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s ease;
+}
+
+.ideas-contact a:hover {
+  border-bottom-color: var(--sage);
+}
+
 /* ---------- Journal (blog) ---------- */
 .journal {
   padding: clamp(56px, 7vw, 100px) 0;
@@ -1475,6 +1550,7 @@ body.is-switching .site-footer { opacity: 0.35; }
   .app-card { padding: 26px 22px 26px; }
   .why-card { padding: 26px 22px 28px; }
   .support-card { flex-direction: column; gap: 16px; padding: 26px 22px 28px; }
+  .ideas-card { flex-direction: column; gap: 16px; padding: 26px 22px 28px; }
   .contact-card { padding: 4px 20px; }
   .c-row {
     grid-template-columns: 42px minmax(0, 1fr);
