@@ -524,25 +524,36 @@
     var sec = doc.getElementById(id);
     if (sec) sections.push({ el: sec, link: homeLinks[h] });
   }
-  if (sections.length && 'IntersectionObserver' in window) {
-    var navIO = new IntersectionObserver(function (entries) {
-      for (var n = 0; n < entries.length; n++) {
-        var item = null;
-        for (var s = 0; s < sections.length; s++) {
-          if (sections[s].el === entries[n].target) { item = sections[s]; break; }
-        }
-        if (!item) continue;
-        if (entries[n].isIntersecting) {
-          for (var c = 0; c < sections.length; c++) {
-            sections[c].link.classList.remove('is-active');
-            sections[c].link.removeAttribute('aria-current');
-          }
-          item.link.classList.add('is-active');
-          item.link.setAttribute('aria-current', 'true');
-        }
+  function setActiveSection() {
+    var mark = window.scrollY + window.innerHeight * 0.4;
+    var current = null;
+    for (var s = 0; s < sections.length; s++) {
+      var top = sections[s].el.getBoundingClientRect().top + window.scrollY;
+      if (top <= mark) current = sections[s];
+    }
+    for (var c = 0; c < sections.length; c++) {
+      var on = sections[c] === current;
+      if (on) {
+        sections[c].link.classList.add('is-active');
+        sections[c].link.setAttribute('aria-current', 'true');
+      } else {
+        sections[c].link.classList.remove('is-active');
+        sections[c].link.removeAttribute('aria-current');
       }
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    for (var se = 0; se < sections.length; se++) navIO.observe(sections[se].el);
+    }
+  }
+  if (sections.length) {
+    var activeTick = false;
+    window.addEventListener('scroll', function () {
+      if (activeTick) return;
+      activeTick = true;
+      window.requestAnimationFrame(function () {
+        activeTick = false;
+        setActiveSection();
+      });
+    }, { passive: true });
+    window.addEventListener('resize', setActiveSection);
+    setActiveSection();
   }
 
   /* ---------- Init ---------- */
