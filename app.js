@@ -89,7 +89,6 @@
       'contact.blogDesc': '작업 기록과 새로운 소식을 blog.acorntree.co.kr 에서 전합니다.',
       'contact.email': '이메일',
       'contact.phone': '대표 전화',
-      'contact.mobile': '휴대전화',
       'contact.address': '주소',
       'contact.blog': '블로그',
       'contact.addr': '(우) 10364, 경기도 고양시 일산동구 호수로 688, B동 1312호 (장항동, 코오롱레이크폴리스II)',
@@ -111,7 +110,6 @@
       'footer.kAddress': '주소',
       'footer.vAddress': '경기도 고양시 일산동구 호수로 688, B동 1312호(장항동, 코오롱레이크폴리스II)',
       'footer.kTel': '전화',
-      'footer.kMobile': '휴대전화',
       'footer.kEmail': '이메일',
       'footer.privacy': '개인정보처리방침',
 
@@ -201,7 +199,6 @@
       'contact.blogDesc': 'Notes from our work and new updates are posted at blog.acorntree.co.kr.',
       'contact.email': 'Email',
       'contact.phone': 'Office',
-      'contact.mobile': 'Mobile',
       'contact.address': 'Address',
       'contact.blog': 'Blog',
       'contact.addr': 'Lake Polis II, B-1312, Hosuro 688, Ilsandong-gu, Goyang City, Gyeonggi-do, Republic of Korea (Zip 10364)',
@@ -223,7 +220,6 @@
       'footer.kAddress': 'Address',
       'footer.vAddress': 'Lake Polis II, B-1312, Hosuro 688, Ilsandong-gu, Goyang City, Gyeonggi-do, Republic of Korea (Zip 10364)',
       'footer.kTel': 'Tel',
-      'footer.kMobile': 'Mobile',
       'footer.kEmail': 'Email',
       'footer.privacy': 'Privacy Policy',
 
