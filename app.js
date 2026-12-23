@@ -27,6 +27,7 @@
       'nav.about': '회사소개',
       'nav.apps': '앱',
       'nav.business': '사업영역',
+      'nav.support': '후원',
       'nav.contact': '문의',
       'nav.blog': '블로그',
       'nav.menuOpen': '메뉴 열기',
@@ -113,6 +114,21 @@
       'biz.b4k': '업태 · 전문, 과학 및 기술서비스업',
       'biz.b4d': '콘텐츠 마케팅, 퍼포먼스 광고, 제휴 광고 운영으로 온라인 판매를 돕습니다.',
 
+      /* social contribution (rescue dog support) */
+      'support.kicker': 'SOCIAL CONTRIBUTION',
+      'support.title': '유기견 봉사활동 단체 후원',
+      'support.lead': '에이콘트리는 시니어의 일상뿐 아니라 작은 생명도 함께 돌보는 브랜드가 되고자 합니다. 유기견 구조·보호 봉사활동 단체를 선정해, 향후 투명하게 후원 내역을 이곳에 기록·공개할 예정입니다.',
+      'support.c1t': '후원 단체',
+      'support.c1s': '선정 중',
+      'support.c1d': '실제 봉사·보호 활동을 이어 가는 단체 검토 중',
+      'support.c2t': '후원 내역 공개',
+      'support.c2s': '준비 중',
+      'support.c2d': '후원 시작 후 단체명·일자·내역을 투명하게 공개',
+      'support.c3t': '함께하기 · 제휴 문의',
+      'support.c3s': 'acorntree@kakao.com',
+      'support.c3d': '유기견 봉사활동·보호 단체 제휴 문의',
+      'support.note': '후원 단체 선정 및 투명 공개 준비 중입니다. 후원이 시작되면 이곳에 단체명과 내역을 그대로 기록합니다.',
+
       /* contact */
       'contact.kicker': 'CONTACT',
       'contact.title': '문의하기',
@@ -174,6 +190,7 @@
       'nav.about': 'About',
       'nav.apps': 'Apps',
       'nav.business': 'Business',
+      'nav.support': 'Support',
       'nav.contact': 'Contact',
       'nav.blog': 'Blog',
       'nav.menuOpen': 'Open menu',
@@ -259,6 +276,21 @@
       'biz.b4t': 'Digital Marketing',
       'biz.b4k': 'Professional, Scientific & Technical Services',
       'biz.b4d': 'We support online sales through content marketing, performance advertising, and affiliate campaigns.',
+
+      /* social contribution (rescue dog support) */
+      'support.kicker': 'SOCIAL CONTRIBUTION',
+      'support.title': 'Rescue Dog Volunteer Support',
+      'support.lead': 'ACORNTREE wants to be a brand that cares not only for the everyday life of seniors but also for small lives. We are selecting a rescue dog volunteer organization and will record and publish our support here transparently.',
+      'support.c1t': 'Support partner',
+      'support.c1s': 'Selecting',
+      'support.c1d': 'Reviewing organizations that are actively carrying out rescue and protection volunteer work',
+      'support.c2t': 'Support records',
+      'support.c2s': 'In preparation',
+      'support.c2d': 'Once support begins, the organization name, dates and details will be published transparently',
+      'support.c3t': 'Join · Partnership',
+      'support.c3s': 'acorntree@kakao.com',
+      'support.c3d': 'Partnership inquiries from rescue dog volunteer and protection organizations',
+      'support.note': 'We are in preparation for selecting our support partner and disclosing it transparently. Once support begins, the organization name and details will be recorded here just as they are.',
 
       /* contact */
       'contact.kicker': 'CONTACT',

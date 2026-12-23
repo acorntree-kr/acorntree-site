@@ -124,6 +124,18 @@
       <path d="m9.6 12.4 1.8 1.8 3.2-3.4"/>
     </symbol>
 
+    <!-- Support icons -->
+    <symbol id="i-paw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="16" rx="4.6" ry="3.8"/>
+      <circle cx="5.7" cy="11.2" r="1.9"/>
+      <circle cx="9.4" cy="6.9" r="1.9"/>
+      <circle cx="14.6" cy="6.9" r="1.9"/>
+      <circle cx="18.3" cy="11.2" r="1.9"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+    </symbol>
+
     <!-- Contact / UI icons -->
     <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9"/>
@@ -178,6 +190,7 @@
         <a href="#about" data-i18n="nav.about">회사소개</a>
         <a href="#apps" data-i18n="nav.apps">앱</a>
         <a href="#business" data-i18n="nav.business">사업영역</a>
+        <a href="#support" data-i18n="nav.support">후원</a>
         <a href="#contact" data-i18n="nav.contact">문의</a>
         <a href="https://acorntr2.tistory.com/" target="_blank" rel="noopener noreferrer" class="nav-blog">
           <span data-i18n="nav.blog">블로그</span>
@@ -428,12 +441,55 @@
       </div>
     </section>
 
+    <!-- ============ Social Contribution (Rescue Dog Support) ============ -->
+    <section class="section support" id="support" aria-labelledby="support-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker"><span class="kicker-no" aria-hidden="true">05</span><span data-i18n="support.kicker">SOCIAL CONTRIBUTION</span></span>
+          <h2 id="support-title" data-i18n="support.title">유기견 봉사활동 단체 후원</h2>
+          <p class="section-lead" data-i18n="support.lead">에이콘트리는 시니어의 일상뿐 아니라 작은 생명도 함께 돌보는 브랜드가 되고자 합니다. 유기견 구조·보호 봉사활동 단체를 선정해, 향후 투명하게 후원 내역을 이곳에 기록·공개할 예정입니다.</p>
+        </div>
+
+        <ul class="support-grid">
+          <li class="support-card reveal">
+            <div class="support-top">
+              <span class="support-icon" aria-hidden="true"><svg class="ic"><use href="#i-paw"/></svg></span>
+              <span class="support-status"><span class="app-dot" aria-hidden="true"></span><span data-i18n="support.c1s">선정 중</span></span>
+            </div>
+            <h3 data-i18n="support.c1t">후원 단체</h3>
+            <p data-i18n="support.c1d">실제 봉사·보호 활동을 이어 가는 단체 검토 중</p>
+          </li>
+          <li class="support-card reveal">
+            <div class="support-top">
+              <span class="support-icon" aria-hidden="true"><svg class="ic"><use href="#i-heart"/></svg></span>
+              <span class="support-status"><span class="app-dot" aria-hidden="true"></span><span data-i18n="support.c2s">준비 중</span></span>
+            </div>
+            <h3 data-i18n="support.c2t">후원 내역 공개</h3>
+            <p data-i18n="support.c2d">후원 시작 후 단체명·일자·내역을 투명하게 공개</p>
+          </li>
+          <li class="support-card reveal">
+            <div class="support-top">
+              <span class="support-icon" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span>
+              <a class="support-status support-status--mail" href="mailto:acorntree@kakao.com" data-i18n="support.c3s">acorntree@kakao.com</a>
+            </div>
+            <h3 data-i18n="support.c3t">함께하기 · 제휴 문의</h3>
+            <p data-i18n="support.c3d">유기견 봉사활동·보호 단체 제휴 문의</p>
+          </li>
+        </ul>
+
+        <p class="support-note reveal">
+          <svg class="ic" aria-hidden="true"><use href="#i-paw"/></svg>
+          <span data-i18n="support.note">후원 단체 선정 및 투명 공개 준비 중입니다. 후원이 시작되면 이곳에 단체명과 내역을 그대로 기록합니다.</span>
+        </p>
+      </div>
+    </section>
+
     <!-- ============ Journal (Blog) ============ -->
     <section class="section journal" id="journal" aria-labelledby="journal-title">
       <div class="container">
         <div class="journal-grid">
           <div class="section-head reveal">
-            <span class="kicker"><span class="kicker-no" aria-hidden="true">05</span><span data-i18n="journal.kicker">JOURNAL</span></span>
+            <span class="kicker"><span class="kicker-no" aria-hidden="true">06</span><span data-i18n="journal.kicker">JOURNAL</span></span>
             <h2 id="journal-title" data-i18n="journal.title">작업 기록과 소식</h2>
           </div>
 
@@ -453,7 +509,7 @@
         <div class="contact-grid">
           <div class="contact-side reveal">
             <div class="section-head">
-              <span class="kicker"><span class="kicker-no" aria-hidden="true">06</span><span data-i18n="contact.kicker">CONTACT</span></span>
+              <span class="kicker"><span class="kicker-no" aria-hidden="true">07</span><span data-i18n="contact.kicker">CONTACT</span></span>
               <h2 id="contact-title" data-i18n="contact.title">문의하기</h2>
               <p class="section-lead" data-i18n="contact.lead">협업, 제품, 앱에 관한 문의는 이메일이나 전화로 편하게 연락해 주세요.</p>
             </div>
@@ -527,6 +583,7 @@
           <a href="#about" data-i18n="nav.about">회사소개</a>
           <a href="#apps" data-i18n="nav.apps">앱</a>
           <a href="#business" data-i18n="nav.business">사업영역</a>
+          <a href="#support" data-i18n="nav.support">후원</a>
           <a href="#contact" data-i18n="nav.contact">문의</a>
           <a href="https://acorntr2.tistory.com/" target="_blank" rel="noopener noreferrer" data-i18n="nav.blog">블로그</a>
           <a href="privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
