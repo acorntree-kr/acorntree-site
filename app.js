@@ -11,7 +11,7 @@
     ko: {
       /* meta */
       'meta.title': '에이콘트리 (ACORNTREE) — 고령사회 시니어 생활·디지털 도구',
-      'meta.description': '에이콘트리(ACORNTREE)는 고령사회를 위한 시니어 생활·디지털 브랜드입니다. 회원가입 없이 바로 쓰는 쉬운 앱과 믿을 수 있는 생활용품을 만듭니다. 국민연금 1분 계산기·견적서 1분 완성 PDF·축의금·부의금 장부 출시 준비 중.',
+      'meta.description': '에이콘트리(ACORNTREE)는 고령사회를 위한 시니어 생활·디지털 브랜드입니다. 회원가입 없이 바로 쓰는 쉬운 앱과 믿을 수 있는 생활용품을 만듭니다. 국민연금 1분 계산기·견적서 1분 완성 PDF·축의금·부의금 장부·결담 · 명리와 주역 출시 준비 중.',
       'meta.ogTitle': '에이콘트리 (ACORNTREE) — 고령사회 시니어 생활·디지털 도구',
       'meta.ogDescription': '고령사회를 위한 시니어 생활·디지털 브랜드 — 회원가입 없이 바로 쓰는 쉬운 앱과 믿을 수 있는 생활용품. 에이콘트리(ACORNTREE).',
       'meta.privacyTitle': '개인정보처리방침 | 에이콘트리 (ACORNTREE)',
@@ -75,7 +75,7 @@
       /* apps / digital tools */
       'apps.kicker': 'APPS · DIGITAL TOOLS',
       'apps.title': '회원가입 없이 바로 쓰는 디지털 도구',
-      'apps.lead': '직접 기획·개발한 간편한 앱 세 가지를 출시 준비 중입니다. 큰 글씨와 쉬운 화면, 회원가입 없는 사용, 기기 안에서만 남는 기록을 원칙으로 합니다.',
+      'apps.lead': '직접 기획·개발한 간편한 앱 네 가지를 출시 준비 중입니다. 큰 글씨와 쉬운 화면, 회원가입 없는 사용, 기기 안에서만 남는 기록을 원칙으로 합니다.',
       'apps.status': '출시 준비 중 · Google Play',
       'apps.a1t': '국민연금 1분 계산기',
       'apps.a1sub': 'National Pension Calculator',
@@ -95,7 +95,14 @@
       'apps.a3p1': '이름·관계 실시간 검색',
       'apps.a3p2': '한글 안 깨지는 엑셀(CSV) 백업',
       'apps.a3p3': '100% 기기 내 저장',
-      'apps.note': '세 앱 모두 계정 로그인 없이 기기 안에서만 동작하며, 입력한 내용은 기기 밖으로 전송되지 않습니다.',
+      'apps.a4t': '결담 · 명리와 주역',
+      'apps.a4sub': 'Gyeoldam · Saju &amp; I Ching',
+      'apps.a4d': '사주팔자(명리)와 주역의 괘를 함께 읽는 통합 풀이. 오늘의 괘와 나의 기록까지, 로그인 없이 무료로 브라우저·폰에서 바로 이용합니다.',
+      'apps.a4p1': '사주팔자(명리)·주역 괘 통합 풀이',
+      'apps.a4p2': '오늘의 괘와 나의 기록',
+      'apps.a4p3': '로그인 없이 무료 · 브라우저·폰 즉시 이용',
+      'apps.a4cta': '바로 체험하기',
+      'apps.note': '네 앱 모두 계정 로그인 없이 기기 안에서만 동작하며, 입력한 내용은 기기 밖으로 전송되지 않습니다.',
 
       /* business areas */
       'biz.kicker': 'BUSINESS AREAS',
@@ -174,7 +181,7 @@
     en: {
       /* meta */
       'meta.title': 'ACORNTREE — Practical Digital & Everyday Tools for an Aging Society',
-      'meta.description': 'ACORNTREE is a practical digital and everyday brand for an aging society — easy apps you can use without signing up, and dependable everyday goods. National Pension Calculator, Quick Estimate PDF Maker and Gift & Condolence Ledger are coming soon to Google Play.',
+      'meta.description': 'ACORNTREE is a practical digital and everyday brand for an aging society — easy apps you can use without signing up, and dependable everyday goods. National Pension Calculator, Quick Estimate PDF Maker, Gift &amp; Condolence Ledger and Gyeoldam · Saju &amp; I Ching are coming soon to Google Play.',
       'meta.ogTitle': 'ACORNTREE — Practical Digital & Everyday Tools for an Aging Society',
       'meta.ogDescription': 'A practical digital and everyday brand for an aging society — easy apps without sign-up and dependable everyday goods. ACORNTREE.',
       'meta.privacyTitle': 'Privacy Policy | ACORNTREE (에이콘트리)',
@@ -238,7 +245,7 @@
       /* apps / digital tools */
       'apps.kicker': 'APPS · DIGITAL TOOLS',
       'apps.title': 'Digital tools that work without signing up',
-      'apps.lead': 'Three simple apps we design and build ourselves are on the way. Each one is made with big type, an easy screen, no sign-up, and records that stay on your device.',
+      'apps.lead': 'Four simple apps we design and build ourselves are on the way. Each one is made with big type, an easy screen, no sign-up, and records that stay on your device.',
       'apps.status': 'Coming Soon · Google Play',
       'apps.a1t': 'National Pension Calculator',
       'apps.a1sub': '국민연금 1분 계산기',
@@ -258,7 +265,14 @@
       'apps.a3p1': 'Instant search by name or relationship',
       'apps.a3p2': 'Excel (CSV) backup that keeps Korean text intact',
       'apps.a3p3': '100% stored on your device',
-      'apps.note': 'All three apps work on your device without an account, and nothing you enter is sent off your device.',
+      'apps.a4t': 'Gyeoldam · Saju &amp; I Ching',
+      'apps.a4sub': '결담 · 명리와 주역',
+      'apps.a4d': 'An integrated reading that brings together your Saju (four pillars) and an I Ching hexagram. Today’s hexagram and your saved readings — free, no login, right in your browser or phone.',
+      'apps.a4p1': 'Saju (four pillars) &amp; I Ching hexagram reading together',
+      'apps.a4p2': 'Today’s hexagram and your saved readings',
+      'apps.a4p3': 'Free without login · use right away in your browser or phone',
+      'apps.a4cta': 'Try Web App',
+      'apps.note': 'All four apps work on your device without an account, and nothing you enter is sent off your device.',
 
       /* business areas */
       'biz.kicker': 'BUSINESS AREAS',
