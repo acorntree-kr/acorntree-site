@@ -117,17 +117,9 @@
       /* social contribution (rescue dog support) */
       'support.kicker': 'SOCIAL CONTRIBUTION',
       'support.title': '유기견 봉사활동 단체 후원',
-      'support.lead': '에이콘트리는 시니어의 일상뿐 아니라 작은 생명도 함께 돌보는 브랜드가 되고자 합니다. 유기견 구조·보호 봉사활동 단체를 선정해, 향후 투명하게 후원 내역을 이곳에 기록·공개할 예정입니다.',
-      'support.c1t': '후원 단체',
-      'support.c1s': '선정 중',
-      'support.c1d': '실제 봉사·보호 활동을 이어 가는 단체 검토 중',
-      'support.c2t': '후원 내역 공개',
-      'support.c2s': '준비 중',
-      'support.c2d': '후원 시작 후 단체명·일자·내역을 투명하게 공개',
-      'support.c3t': '함께하기 · 제휴 문의',
-      'support.c3s': 'acorntree@kakao.com',
-      'support.c3d': '유기견 봉사활동·보호 단체 제휴 문의',
-      'support.note': '후원 단체 선정 및 투명 공개 준비 중입니다. 후원이 시작되면 이곳에 단체명과 내역을 그대로 기록합니다.',
+      'support.p1': '에이콘트리는 시니어의 일상뿐 아니라 작은 생명도 함께 돌보고 싶습니다.',
+      'support.p2': '아직은 시작 단계라 후원할 유기견 구조·보호 봉사단체를 선정 중입니다. 후원이 시작되면 이곳에 단체명, 날짜, 내역을 담백하게 기록하겠습니다.',
+      'support.inquiry': '유기견 봉사·보호 단체 제휴 문의',
 
       /* contact */
       'contact.kicker': 'CONTACT',
@@ -280,17 +272,9 @@
       /* social contribution (rescue dog support) */
       'support.kicker': 'SOCIAL CONTRIBUTION',
       'support.title': 'Rescue Dog Volunteer Support',
-      'support.lead': 'ACORNTREE wants to be a brand that cares not only for the everyday life of seniors but also for small lives. We are selecting a rescue dog volunteer organization and will record and publish our support here transparently.',
-      'support.c1t': 'Support partner',
-      'support.c1s': 'Selecting',
-      'support.c1d': 'Reviewing organizations that are actively carrying out rescue and protection volunteer work',
-      'support.c2t': 'Support records',
-      'support.c2s': 'In preparation',
-      'support.c2d': 'Once support begins, the organization name, dates and details will be published transparently',
-      'support.c3t': 'Join · Partnership',
-      'support.c3s': 'acorntree@kakao.com',
-      'support.c3d': 'Partnership inquiries from rescue dog volunteer and protection organizations',
-      'support.note': 'We are in preparation for selecting our support partner and disclosing it transparently. Once support begins, the organization name and details will be recorded here just as they are.',
+      'support.p1': 'ACORNTREE hopes to care for small lives alongside the everyday lives of seniors.',
+      'support.p2': 'We are just getting started and currently selecting rescue dog volunteer groups to support. Once support begins, we will record the organization, date, and details plainly right here.',
+      'support.inquiry': 'Volunteer &amp; rescue group inquiries',
 
       /* contact */
       'contact.kicker': 'CONTACT',

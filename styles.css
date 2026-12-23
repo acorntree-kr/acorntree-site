@@ -952,42 +952,26 @@ svg { display: block; }
   border-bottom: 1px solid var(--line-sage);
 }
 
-.support-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
-  align-items: stretch;
+.support .section-head {
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
 
 .support-card {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 28px 28px 30px;
+  align-items: flex-start;
+  gap: clamp(16px, 2vw, 22px);
+  max-width: 760px;
+  padding: clamp(28px, 3.6vw, 44px) clamp(24px, 3.6vw, 48px);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.support-card:hover {
-  border-color: var(--line-sage);
-  box-shadow: var(--shadow-md);
-}
-
-.support-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 8px;
 }
 
 .support-icon {
-  width: 46px;
-  height: 46px;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border-radius: 12px;
@@ -995,62 +979,47 @@ svg { display: block; }
   color: var(--acorn-ink);
 }
 
-.support-icon .ic { width: 23px; height: 23px; }
+.support-icon .ic { width: 20px; height: 20px; }
 
-.support-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--sage-tint);
-  border: 1px solid var(--line-sage);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--forest);
-  white-space: nowrap;
+.support-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
 }
 
-.support-status--mail {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--paper-soft);
-  transition: background-color 0.16s ease, border-color 0.16s ease;
-}
-
-.support-status--mail:hover {
-  background: var(--forest-600);
-  border-color: var(--forest-600);
-}
-
-.support-card h3 {
-  font-size: clamp(1.18rem, 1.6vw, 1.32rem);
+.support-body .support-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.4vw, 1.16rem);
+  font-weight: 600;
+  line-height: 1.62;
   letter-spacing: -0.01em;
-  line-height: 1.4;
+  color: var(--forest);
 }
 
-.support-card p {
-  font-size: 0.97rem;
-  line-height: 1.75;
+.support-body .support-desc {
+  font-size: 0.98rem;
+  line-height: 1.8;
   color: var(--muted);
 }
 
-.support-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: clamp(20px, 2.4vw, 28px);
-  font-size: 0.9rem;
+.support-contact {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.88rem;
   line-height: 1.6;
   color: var(--muted);
 }
 
-.support-note .ic {
-  width: 18px;
-  height: 18px;
-  color: var(--acorn-ink);
-  margin-top: 2px;
+.support-contact a {
+  color: var(--forest);
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s ease;
+}
+
+.support-contact a:hover {
+  border-bottom-color: var(--sage);
 }
 
 /* ---------- Journal (blog) ---------- */
@@ -1491,7 +1460,6 @@ body.is-switching .site-footer { opacity: 0.35; }
   .about-grid { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
   .apps-grid { grid-template-columns: 1fr; }
-  .support-grid { grid-template-columns: 1fr; }
   .journal-grid { grid-template-columns: 1fr; }
   .journal-link { align-items: flex-start; }
   .contact-grid { grid-template-columns: 1fr; }
@@ -1506,7 +1474,7 @@ body.is-switching .site-footer { opacity: 0.35; }
   .biz-card { padding: 26px 22px 28px; }
   .app-card { padding: 26px 22px 26px; }
   .why-card { padding: 26px 22px 28px; }
-  .support-card { padding: 26px 22px 28px; }
+  .support-card { flex-direction: column; gap: 16px; padding: 26px 22px 28px; }
   .contact-card { padding: 4px 20px; }
   .c-row {
     grid-template-columns: 42px minmax(0, 1fr);
