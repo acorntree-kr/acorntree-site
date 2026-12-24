@@ -1,64 +1,68 @@
-# ACORNTREE (에이콘트리) — 공식 홈페이지
+# ACORNTREE (에이콘트리) — 공식 홈페이지 (기업형 다중 페이지 + 쇼핑몰)
 
 `https://acorntree.co.kr` 용 정적 사이트입니다. 빌드 도구·외부 JS 의존성 없이 그대로 배포하면 됩니다.
+스킨: **B. 모던 포레스트 기업형** — 딥 포레스트 `#173A2C` · 세이지 `#EBF2EE` · 화이트, `Noto Serif KR` + `Noto Sans KR`, 상단 고정 GNB + 모바일 햄버거 메뉴, KR/EN 토글.
 
-## 폴더 구조
+## 페이지 구조
 
-| 파일 | 설명 |
-|---|---|
-| `index.html` | 메인 페이지 (히어로 · 회사소개 · 원칙 · 앱 · 사업영역 4개 · 유기견 봉사활동 단체 후원 · 시니어 앱 아이디어 제안 · 블로그 · 문의 · 푸터). 인라인 SVG 스프라이트 포함 |
-| `privacy.html` | 개인정보처리방침 (한국어/영어). 공개 URL: `https://acorntree.co.kr/privacy.html` (앱 스토어 등록 시 정책 URL로 사용) |
-| `styles.css` | 전체 스타일 (반응형: 860px / 700px / 480px 브레이크포인트, `prefers-reduced-motion` 대응) |
-| `app.js` | KR/EN 문구 사전(`DICT`), 언어 토글(localStorage 저장), 모바일 메뉴, 이메일 복사, 스크롤 등장 효과 |
-| `assets/logo.svg` | 에이콘 마크 (64×64 벡터) |
-| `assets/favicon.svg` | 파비콘 |
-| `assets/apple-touch-icon.png` | 180×180 터치 아이콘 |
-| `assets/og-image.png` | 1200×630 소셜 미리보기 이미지 (OG/Twitter) |
-| `robots.txt`, `sitemap.xml` | 검색엔진용 (`https://acorntree.co.kr/`, `/privacy.html`) |
-| `apps/unmyeong/` | 운명선생 · 명리와 주역 웹앱 (정적 SPA, `https://acorntree.co.kr/apps/unmyeong/`). 홈 앱 카드 04의 `바로 체험하기` 링크 대상 |
-| `scripts/make_images.py` | `og-image.png`, `apple-touch-icon.png` 재생성 스크립트 (Pillow) |
+| URL | 파일 | 설명 |
+|---|---|---|
+| `/` | `index.html` | 기업형 메인 — 히어로 · 앱 4종 카드 · 쇼핑몰 4개 카테고리 카드 · 원칙 3가지 · 후원 준비 중 · 문의 · 푸터. 네이버 소유 확인 메타태그(1회) 포함 |
+| `/about/` | `about/index.html` | 회사소개 — 비전 · 고령사회 시니어 원칙 4 · 사업 영역 4종 · 브랜드 히스토리 · 대표 인사 |
+| `/services/` | `services/index.html` | 앱·서비스 4종 목록 + 공통 원칙 |
+| `/services/pension/` | `services/pension/index.html` | 국민연금 1분 계산기 상세 (스크린샷 5장 · 기능 5 · 주의사항 · 출시 준비 중) |
+| `/services/estimate/` | `services/estimate/index.html` | 견적서 1분 완성 PDF 상세 (스크린샷 4장 · 기능 6) |
+| `/services/ledger/` | `services/ledger/index.html` | 축의금·부의금 장부 상세 (스크린샷 3장 · 기능 5) |
+| `/services/unmyeong/` | `services/unmyeong/index.html` | 운명선생 · 명리와 주역 상세 (스크린샷 4장 · 기능 5 · **`/apps/unmyeong/` 웹에서 바로 체험** 링크 · 오락·참고용 명시) |
+| `/shop/` | `shop/index.html` | 에이콘트리 쇼핑몰 — 카테고리 필터 탭(전체·생활위생·시니어 편의·건강·관리·스마트 소품), 카탈로그 그리드, 운영 원칙, 입점·도매 문의 |
+| `/shop/hygiene/` | `shop/hygiene/index.html` | 쇼핑몰 카테고리 — 생활위생 (상품 준비 중) |
+| `/shop/senior/` | `shop/senior/index.html` | 쇼핑몰 카테고리 — 시니어 편의 (상품 준비 중) |
+| `/shop/health/` | `shop/health/index.html` | 쇼핑몰 카테고리 — 건강·관리 (상품 준비 중) |
+| `/shop/smart/` | `shop/smart/index.html` | 쇼핑몰 카테고리 — 스마트 소품 (상품 준비 중) |
+| `/support/` | `support/index.html` | 고객지원 — 연락처 · FAQ 8문항 · 앱 아이디어 제안 · 제휴·입점·도매 문의 · 개인정보처리방침 링크 |
+| `/privacy.html` | `privacy.html` | 개인정보처리방침 (한국어/영어 본문 그대로 유지, 새 GNB·푸터로 교체) |
+| `/apps/unmyeong/` | `apps/unmyeong/` | 운명선생 웹 체험 앱 — **기존 파일 그대로. 절대 수정·삭제하지 말 것** |
+
+## 자산
+
+- `assets/logo.svg` · `assets/favicon.svg` · `assets/apple-touch-icon.png` · `assets/og-image.png`
+- `assets/apps/<app>/01-….webp` — 앱 스크린샷(1080×1920 → 540×960 WebP q82 최적화, 원본은 `downloads/acorntree-<app>-*.png`)
+- `assets/apps/<app>/icon.webp` (160×160) · `feature.jpg` (1024×500, 상세 히어로·og:image)
+- `robots.txt`, `sitemap.xml` (모든 페이지 URL 포함), `CNAME`
+
+## 동작 방식 (`app.js`)
+
+- **KR/EN 토글**: 각 텍스트 요소의 `data-en="English"` 속성 값으로 innerHTML을 바꾸고, `data-en-content` · `data-en-aria-label` · `data-en-alt` 등은 해당 속성을 바꿉니다. 선택 언어는 `localStorage('acorntree.lang')`에 저장됩니다. 한국어 원문은 첫 클릭 때 `data-ko-orig`에 보존됩니다.
+- **개인정보처리방침**: `<article data-lang-block="ko|en">` 두 블록을 언어에 따라 표시/숨김.
+- **모바일 메뉴**: `#menu-toggle` 클릭 → `header.gnb.nav-open` (1000px 이하에서만 표시).
+- **쇼핑몰 필터**: `.filter-tab[data-filter]` 클릭 → `.cat-card[data-cat]` 표시/숨김.
+
+## 문구·자산 수정
+
+- **문구 수정**: HTML을 직접 고치고, 같은 요소의 `data-en` 값도 함께 고칩니다.
+- **색상·간격 토큰**: `styles.css` 맨 위 `:root` 변수.
+- **앱 스크린샷·아이콘·특성 이미지 재생성**: `python3 studio/acorntree-site-build/prepare_assets.py` (downloads/의 원본 → `assets/apps/`)
+- **전체 페이지 재생성**: `python3 studio/acorntree-site-build/build.py` — `studio/acorntree-site-build/`의 `common.py`(head·GNB·푸터·SVG 스프라이트) · `apps.py`(앱 4종) · `shops.py`(쇼핑몰 4종) · `pages.py`(홈·회사소개·고객지원·개인정보처리방침)로 이 폴더의 HTML 14개와 `sitemap.xml`을 만듭니다. 개인정보처리방침 본문은 `studio/acorntree-site-build/privacy-main-original.html`에서 그대로 옮겨옵니다.
+- **검증**: `python3 studio/acorntree-site-build/validate.py` (태그 균형·중복 id·JSON-LD·필수/금지 문자열·내부 링크·sitemap)
+- **로컬 미리보기·스크린샷**: `python3 studio/acorntree-site-build/shot_local.py` (Playwright, 로컬 8123 포트)
 
 ## 로컬 미리보기
 
 ```bash
 cd studio/acorntree-site
 python3 -m http.server 8000
-# 브라우저에서 http://localhost:8000 열기
+# 브라우저에서 http://localhost:8000 열기 (절대경로 /assets/… 를 쓰므로 서버 루트가 이 폴더여야 함)
 ```
 
-## 배포 (정적 호스팅)
+## 배포
 
-빌드 명령이 필요 없습니다. 이 폴더를 그대로 올리면 됩니다.
+- GitHub Pages (`acorntree-kr/acorntree-site`, `main` 브랜치 루트) + 커스텀 도메인 `acorntree.co.kr` (CNAME).
+- `GH_TOKEN`이 만료된 상태라면 GitHub 웹 UI(`https://github.com/acorntree-kr/acorntree-site/upload/main`)로 폴더를 올려 커밋합니다.
+- **절대 조건**: `apps/unmyeong/` 폴더는 덮어쓰기·삭제하지 않습니다. 루트의 `CNAME`·`robots.txt`도 유지합니다.
 
-### Cloudflare Pages (권장 — 폴더 드래그 업로드 가능)
-1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → **Direct Upload**에서 이 폴더 전체 업로드 (또는 Git 저장소 연결: Build command 없음, Output directory `/`).
-2. Custom domains → `acorntree.co.kr` 추가. Cloudflare에서 도메인 네임서버를 관리하면 apex 도메인은 CNAME 평탄화(사용 가능한 경우) 또는 A 레코드로 연결됩니다.
-3. HTTPS 인증서는 자동 발급됩니다.
+## 콘텐츠 기준 (정직성)
 
-### GitHub Pages
-1. 이 폴더 내용을 저장소 루트에 push.
-2. Settings → Pages → Deploy from a branch → `main` / `/ (root)`.
-3. Custom domain에 `acorntree.co.kr` 입력 (저장소에 `CNAME` 파일 생성됨).
-4. DNS: apex 도메인 `A` 레코드 → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, `www` → `CNAME <username>.github.io` (GitHub Pages 공식 문서 기준, 설정 시 대시보드 안내를 한 번 더 확인).
-5. DNS 반영 후 "Enforce HTTPS" 체크.
-
-### 배포 후 확인
-- `https://acorntree.co.kr/` 와 `/privacy.html` 200 응답.
-- `https://acorntree.co.kr/assets/og-image.png` 접근 가능 (OG 이미지 URL이 절대경로).
-- `https://acorntree.co.kr/robots.txt`, `/sitemap.xml` 접근 가능.
-- Google Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출.
-
-## 수정 포인트
-
-- **문구(한/영)**: `app.js` 상단 `DICT.ko` / `DICT.en` (키는 HTML의 `data-i18n`, `data-i18n-attr`과 1:1).
-- **색상·간격 토큰**: `styles.css` 맨 위 `:root` 변수.
-- **로고**: `assets/logo.svg`, `assets/favicon.svg` 와 두 HTML 파일 안의 `<symbol id="acorn-mark">`을 함께 수정.
-- **OG 이미지**: `python3 scripts/make_images.py` 로 재생성 (Pretendard OTF `/workspace/assets/fonts` 사용).
-- **블로그 링크**: `https://blog.acorntree.co.kr/` — `index.html`·`privacy.html`의 헤더/푸터/문의 섹션에 새 탭(`target="_blank" rel="noopener noreferrer"`)으로 연결되어 있음.
-
-## 콘텐츠 기준
-
-- 사업자등록증(2026-12-23) 사실만 표기: 상호 `에이콘트리 (ACORNTREE)`, 대표 `조재형`, 사업자등록번호 `201-24-10640`(일반과세자), 개업일 `2026. 12. 23`, 주소 `경기도 고양시 일산동구 호수로 688, B동 1312호(장항동, 코오롱레이크폴리스II)` / 우편번호 `10364`, 전화 `031-907-1513`, 이메일 `acorntree@kakao.com`.
-- 가공 수치·후기·파트너 로고와 아직 발급되지 않은 통신판매업 신고번호는 의도적으로 넣지 않았습니다.
-- `05 SOCIAL CONTRIBUTION`(`#support`) 후원 섹션은 실제 단체·일자·금액을 지어내지 않고, 흰 카드 한 장에 **"후원할 유기견 구조·보호 봉사단체를 선정 중"** 상태와 제휴 문의(`acorntree@kakao.com`)만 담백하게 적습니다. 실제 후원을 시작하면 단체명·날짜·내역으로 교체하세요.
-- `06 APP IDEAS`(`#ideas`) 아이디어 제안 섹션은 시니어용 앱 아이디어를 `acorntree@kakao.com`으로 받는다는 흰 카드 한 장입니다. 상금 금액·마감일·수상자 같은 사실은 넣지 않았습니다.
+- 가짜 가격·가짜 상품·가짜 결제 버튼·가짜 리뷰·가짜 Google Play 링크를 넣지 않습니다. 앱 4종은 `출시 준비 중 · Google Play`(운명선생은 `웹에서 무료 체험` + `/apps/unmyeong/` 링크), 쇼핑몰 4개 카테고리는 `상품 준비 중`으로만 표기합니다.
+- 공개 연락처는 `031-907-1513`과 `acorntree@kakao.com`만 사용합니다. 사업자 정보(상호·대표·사업자등록번호 201-24-10640·개업일 2026. 12. 23·주소·전화·이메일)는 푸터에 한 번만 표기합니다.
+- 금지 문자열: `010-4600-1513`, `4600`, `1972-04-11`, `비엔에프`, `BNF`, `평생` — HTML/CSS/JS/XML 전체 0건(단, 원본 그대로 보존하는 `apps/unmyeong/lunar.js`의 음력 연도 데이터 `-4600`은 예외).
+- 판매하지 않는 기능(통신판매업 신고·결제 연동·Google Play 출시)은 "준비 중/예정"으로 솔직하게 표기합니다.
