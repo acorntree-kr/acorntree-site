@@ -14,11 +14,11 @@
 | `/services/estimate/` | `services/estimate/index.html` | 견적서 1분 완성 PDF 상세 (스크린샷 4장 · 기능 6) |
 | `/services/ledger/` | `services/ledger/index.html` | 축의금·부의금 장부 상세 (스크린샷 3장 · 기능 5) |
 | `/services/unmyeong/` | `services/unmyeong/index.html` | 운명선생 · 명리와 주역 상세 (스크린샷 4장 · 기능 5 · **`/apps/unmyeong/` 웹에서 바로 체험** 링크 · 오락·참고용 명시) |
-| `/shop/` | `shop/index.html` | 에이콘트리 쇼핑몰 — 카테고리 필터 탭(전체·생활위생·시니어 편의·건강·관리·스마트 소품), 카탈로그 그리드, 운영 원칙, 입점·도매 문의 |
-| `/shop/hygiene/` | `shop/hygiene/index.html` | 쇼핑몰 카테고리 — 생활위생 (상품 준비 중) |
-| `/shop/senior/` | `shop/senior/index.html` | 쇼핑몰 카테고리 — 시니어 편의 (상품 준비 중) |
-| `/shop/health/` | `shop/health/index.html` | 쇼핑몰 카테고리 — 건강·관리 (상품 준비 중) |
-| `/shop/smart/` | `shop/smart/index.html` | 쇼핑몰 카테고리 — 스마트 소품 (상품 준비 중) |
+| `/shop/` | `shop/index.html` | 에이콘트리 쇼핑몰(기업형) — 쇼핑 전용 검색·문의함 바, 메인 배너, 카테고리 퀵 아이콘 4종, 좌측 카테고리/상태 사이드바(모바일: 가로 필터 칩) + 4열 그리드(모바일 2열) 8개 준비 라인업 카드(라인아트 SVG 썸네일 · `출시 준비 중` · `가격 미정 (문의)` · `문의함 담기` · `상세 보기`), 신뢰 배지 4종, 운영 원칙 3, B2B·도매·입고 알림 배너 |
+| `/shop/hygiene/` | `shop/hygiene/index.html` | 생활위생 — 준비 라인업 2종 카드 + 라인업 상세(스펙 아코디언) · 카테고리 안내 · 다른 카테고리 |
+| `/shop/senior/` | `shop/senior/index.html` | 시니어 편의 — 준비 라인업 2종 카드 + 라인업 상세(스펙 아코디언) |
+| `/shop/health/` | `shop/health/index.html` | 건강·관리 — 준비 라인업 2종 카드 + 라인업 상세(스펙 아코디언) |
+| `/shop/smart/` | `shop/smart/index.html` | 스마트 소품 — 준비 라인업 2종 카드 + 라인업 상세(스펙 아코디언) |
 | `/support/` | `support/index.html` | 고객지원 — 연락처 · FAQ 8문항 · 앱 아이디어 제안 · 제휴·입점·도매 문의 · 개인정보처리방침 링크 |
 | `/privacy.html` | `privacy.html` | 개인정보처리방침 (한국어/영어 본문 그대로 유지, 새 GNB·푸터로 교체) |
 | `/apps/unmyeong/` | `apps/unmyeong/` | 운명선생 웹 체험 앱 — **기존 파일 그대로. 절대 수정·삭제하지 말 것** |
@@ -35,7 +35,10 @@
 - **KR/EN 토글**: 각 텍스트 요소의 `data-en="English"` 속성 값으로 innerHTML을 바꾸고, `data-en-content` · `data-en-aria-label` · `data-en-alt` 등은 해당 속성을 바꿉니다. 선택 언어는 `localStorage('acorntree.lang')`에 저장됩니다. 한국어 원문은 첫 클릭 때 `data-ko-orig`에 보존됩니다.
 - **개인정보처리방침**: `<article data-lang-block="ko|en">` 두 블록을 언어에 따라 표시/숨김.
 - **모바일 메뉴**: `#menu-toggle` 클릭 → `header.gnb.nav-open` (1000px 이하에서만 표시).
-- **쇼핑몰 필터**: `.filter-tab[data-filter]` 클릭 → `.cat-card[data-cat]` 표시/숨김.
+- **쇼핑몰 검색·필터**: `#shop-search` 실시간 검색(라인업명·특징·키워드, `data-search`), `[data-cat-filter]`(데스크톱 사이드바 + 모바일 필터 칩), `[data-status-filter]` → `#shop-catalog .prod-card` 표시/숨김. 검색어는 `?q=`로 URL에 반영되며 카테고리 페이지 검색창은 `/shop/?q=`로 이동합니다.
+- **문의함**: `[data-add-item]`으로 담기 → `localStorage('acorntree.shop.inquiry')`에 `[{slug, qty, memo}]` 저장. `#inquiry-open` 드로어에서 수량 ±·수량 메모·삭제·비우기, `#inquiry-send`는 `mailto:acorntree@kakao.com`에 담은 라인업·수량·메모를 채운 입고 알림·대량/기관 견적 문의 링크를 만듭니다.
+- **라인업 상세 드로어**: `/shop/`의 `[data-open-item]` 클릭 → `#item-drawer` 열고 해시 `#item-<slug>` 설정(직접 링크 `/shop/#item-<slug>`로도 열림). 카테고리 페이지에는 `#item-<slug>` 상세 블록과 `<details>` 스펙 아코디언이 정적으로 있습니다.
+- **문의·안내 문구**: 쇼핑몰 문구·라인업 데이터는 `studio/acorntree-site-build/shops.py`의 `ITEMS`/`CATS`에서 나옵니다. 쇼핑 페이지 전용 SVG 스프라이트(아이콘 6종 + 라인아트 썸네일 8종)는 `SHOP_SPRITE`로 쇼핑 페이지에만 들어가므로 다른 페이지는 바뀌지 않습니다.
 
 ## 문구·자산 수정
 
@@ -43,7 +46,8 @@
 - **색상·간격 토큰**: `styles.css` 맨 위 `:root` 변수.
 - **앱 스크린샷·아이콘·특성 이미지 재생성**: `python3 studio/acorntree-site-build/prepare_assets.py` (downloads/의 원본 → `assets/apps/`)
 - **전체 페이지 재생성**: `python3 studio/acorntree-site-build/build.py` — `studio/acorntree-site-build/`의 `common.py`(head·GNB·푸터·SVG 스프라이트) · `apps.py`(앱 4종) · `shops.py`(쇼핑몰 4종) · `pages.py`(홈·회사소개·고객지원·개인정보처리방침)로 이 폴더의 HTML 14개와 `sitemap.xml`을 만듭니다. 개인정보처리방침 본문은 `studio/acorntree-site-build/privacy-main-original.html`에서 그대로 옮겨옵니다.
-- **검증**: `python3 studio/acorntree-site-build/validate.py` (태그 균형·중복 id·JSON-LD·필수/금지 문자열·내부 링크·sitemap)
+- **검증**: `python3 studio/acorntree-site-build/validate.py` (태그 균형·중복 id·JSON-LD·필수/금지 문자열·내부 링크·sitemap·쇼핑몰 구조)
+- **쇼핑몰 전용 점검(Playwright)**: `python3 studio/acorntree-site-build/shop_check.py local` (로컬 8123) / `shop_check.py live` (라이브, 산출물 스크린샷 `downloads/acorntree-shop-mall-desktop.png`·`acorntree-shop-mall-mobile.png`)
 - **로컬 미리보기·스크린샷**: `python3 studio/acorntree-site-build/shot_local.py` (Playwright, 로컬 8123 포트)
 
 ## 로컬 미리보기
@@ -62,7 +66,7 @@ python3 -m http.server 8000
 
 ## 콘텐츠 기준 (정직성)
 
-- 가짜 가격·가짜 상품·가짜 결제 버튼·가짜 리뷰·가짜 Google Play 링크를 넣지 않습니다. 앱 4종은 `출시 준비 중 · Google Play`(운명선생은 `웹에서 무료 체험` + `/apps/unmyeong/` 링크), 쇼핑몰 4개 카테고리는 `상품 준비 중`으로만 표기합니다.
+- 가짜 가격·가짜 상품·가짜 결제 버튼·가짜 리뷰·가짜 Google Play 링크를 넣지 않습니다. 앱 4종은 `출시 준비 중 · Google Play`(운명선생은 `웹에서 무료 체험` + `/apps/unmyeong/` 링크), 홈의 쇼핑몰 4개 카테고리 카드는 `상품 준비 중`, 쇼핑몰 페이지의 8개 준비 라인업은 `출시 준비 중` · `가격 미정 (문의)`로만 표기합니다. 결제는 통신판매업 신고 완료 후 오픈 예정으로만 안내합니다.
 - 공개 연락처는 `031-907-1513`과 `acorntree@kakao.com`만 사용합니다. 사업자 정보(상호·대표·사업자등록번호 201-24-10640·개업일 2026. 12. 23·주소·전화·이메일)는 푸터에 한 번만 표기합니다.
 - 금지 문자열(개인 휴대전화 번호, 생년월일, 회사명 약어, 특정 금지 단어) — HTML/CSS/JS/XML/README 전체 검출 0건. 단, 원본 그대로 보존하는 `apps/unmyeong/lunar.js`의 음력 변환 표에 있는 연도 숫자 하나가 우연히 같은 자릿수를 포함하므로 예외입니다(수정 금지 파일).
 - 판매하지 않는 기능(통신판매업 신고·결제 연동·Google Play 출시)은 "준비 중/예정"으로 솔직하게 표기합니다.
