@@ -45,16 +45,6 @@
       'hero.chip3': '응용 소프트웨어',
       'hero.chip4': '광고 대행',
 
-      /* facts strip */
-      'facts.f1l': '설립',
-      'facts.f1v': '2026. 12. 23',
-      'facts.f2l': '소재지',
-      'facts.f2v': '경기도 고양시 일산동구',
-      'facts.f3l': '사업영역',
-      'facts.f3v': '전자상거래 · 무역 · SW · 광고',
-      'facts.f4l': '사업자등록번호',
-      'facts.f4v': '201-24-10640',
-
       /* about */
       'about.kicker': 'ABOUT US',
       'about.title': '고령사회의 일상을 더 가볍게 만드는 회사',
@@ -214,16 +204,6 @@
       'hero.chip2': 'Trade',
       'hero.chip3': 'Software',
       'hero.chip4': 'Marketing',
-
-      /* facts strip */
-      'facts.f1l': 'Founded',
-      'facts.f1v': 'Dec 23, 2026',
-      'facts.f2l': 'Location',
-      'facts.f2v': 'Ilsandong-gu, Goyang-si',
-      'facts.f3l': 'Business areas',
-      'facts.f3v': 'E-Commerce · Trade · Apps · Marketing',
-      'facts.f4l': 'Business Reg. No.',
-      'facts.f4v': '201-24-10640',
 
       /* about */
       'about.kicker': 'ABOUT US',
