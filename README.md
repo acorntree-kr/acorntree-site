@@ -21,6 +21,11 @@
 | `/shop/smart/` | `shop/smart/index.html` | 스마트 소품 — 준비 라인업 2종 카드 + 라인업 상세(스펙 아코디언) |
 | `/support/` | `support/index.html` | 고객지원 — 연락처 · FAQ 8문항 · 앱 아이디어 제안 · 제휴·입점·도매 문의 · 개인정보처리방침 링크 |
 | `/privacy.html` | `privacy.html` | 개인정보처리방침 (한국어/영어 본문 그대로 유지, 새 GNB·푸터로 교체) |
+| `/blog/` | `blog/index.html` | 공식 기업 블로그 — 카테고리 필터(`전체`·`앱 소식`·`시니어 생활`·`개인정보·보안`·`회사 이야기`) · 글 카드 4개(배지·작성일·읽기 시간) · 공식 안내 · 홈/서비스/고객지원 연결 · `Blog` JSON-LD. 전용 `blog/blog.css`·`blog/blog.js` |
+| `/blog/posts/hello-acorntree/` | `blog/posts/hello-acorntree/index.html` | 첫 글 — 에이콘트리를 시작하며 (회사 이야기, 2026-12-28) · 목차 · `BlogPosting` JSON-LD · KR 본문 + EN 요약 블록 |
+| `/blog/posts/why-free-no-ads-offline/` | `blog/posts/why-free-no-ads-offline/index.html` | 왜 앱 4종은 완전 무료 · 광고 0 · 내 폰 저장인가 (앱 소식) |
+| `/blog/posts/pension-calculator-guide/` | `blog/posts/pension-calculator-guide/index.html` | 국민연금 1분 계산기 활용법 (시니어 생활) |
+| `/blog/posts/local-storage-privacy-guide/` | `blog/posts/local-storage-privacy-guide/index.html` | 내 폰에만 저장해도 안전할까요 (개인정보·보안) |
 | `/apps/unmyeong/` | `apps/unmyeong/` | 운명선생 웹 체험 앱 — **기존 파일 그대로. 절대 수정·삭제하지 말 것** |
 
 ## 자산
@@ -49,6 +54,8 @@
 - **검증**: `python3 studio/acorntree-site-build/validate.py` (태그 균형·중복 id·JSON-LD·필수/금지 문자열·내부 링크·sitemap·쇼핑몰 구조)
 - **쇼핑몰 전용 점검(Playwright)**: `python3 studio/acorntree-site-build/shop_check.py local` (로컬 8123) / `shop_check.py live` (라이브, 산출물 스크린샷 `downloads/acorntree-shop-mall-desktop.png`·`acorntree-shop-mall-mobile.png`)
 - **로컬 미리보기·스크린샷**: `python3 studio/acorntree-site-build/shot_local.py` (Playwright, 로컬 8123 포트)
+- **블로그 재생성**: `python3 studio/acorntree-site-build/blog.py` — `studio/acorntree-site/blog/` 5페이지(`index.html`·4편 글)와 `blog.css`·`blog.js`를 생성하고 `sitemap.xml`에 `/blog/`·글 4편 URL을 추가합니다. 헤더·푸터·SVG 스프라이트는 현재 `index.html`의 것을 그대로 읽어 조립하며, 글 본문은 `blog.py`의 `POSTS`에서 수정합니다.
+- **블로그 검수(Playwright)**: `studio/acorntree-site-build/blog_check.py local` / `blog_check.py live` — 필터·카드 이동·뒤로가기·목차 앵커·KR/EN 블록 전환·모바일 390·내부 링크 전수 확인.
 
 ## 로컬 미리보기
 
