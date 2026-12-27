@@ -1,0 +1,169 @@
+/* =============================================================
+   ACORNTREE 공식 블로그 (/blog/) 전용 스타일
+   - 기존 styles.css 의 토큰·버튼·filter-tab·mini-cats·notice-box 재사용
+   ============================================================= */
+
+/* ---------- 목록 ---------- */
+.blog-sec { padding-top: 56px; }
+.blog-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap; margin-bottom: 20px;
+}
+.blog-result { font-size: 13.5px; font-weight: 700; color: var(--forest); letter-spacing: -.01em; }
+.blog-result b { color: var(--leaf); font-weight: 800; }
+
+.blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.post-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: #fff; border: 1px solid var(--line); border-radius: 20px;
+  padding: 26px 28px 22px; box-shadow: var(--shadow-card);
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.post-card:hover {
+  transform: translateY(-3px); border-color: #C4D6CC;
+  box-shadow: 0 4px 8px rgba(23, 58, 44, .04), 0 26px 40px -28px rgba(23, 58, 44, .45);
+}
+.post-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.post-badge {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 11px;
+  border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: -.01em;
+  background: var(--sage); color: var(--forest); white-space: nowrap;
+}
+.post-badge--company { background: var(--forest); color: #E7F4EC; }
+.post-badge--app { background: #E1EFE7; color: #1E4A38; }
+.post-badge--senior { background: #F3EEE0; color: #6A5620; }
+.post-badge--privacy { background: #E3ECF5; color: #2C4A66; }
+.post-meta { font-size: 12.5px; font-weight: 600; color: var(--muted-2); }
+.post-meta + .post-meta::before { content: "·"; margin-right: 10px; color: #A9BBB1; }
+.post-title {
+  margin-top: 14px; font-family: var(--font-serif); font-size: 22px; font-weight: 700;
+  line-height: 1.4; letter-spacing: -.015em; color: var(--forest);
+}
+.post-title a { display: inline; }
+.post-title a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.post-title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.post-summary { margin-top: 10px; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
+.post-foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; }
+.post-more {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800;
+  color: var(--forest); letter-spacing: -.01em;
+}
+.post-more .ic { width: 15px; height: 15px; color: var(--leaf); }
+.blog-empty {
+  margin-top: 8px; padding: 34px 20px; border: 1px dashed #C4D6CC; border-radius: 16px;
+  background: var(--sage-2); text-align: center; font-size: 14.5px; font-weight: 700; color: var(--muted);
+}
+.blog-note-sec .notice-box li a { color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .blog-grid { grid-template-columns: 1fr; gap: 14px; }
+  .post-card { padding: 22px 20px 18px; border-radius: 18px; }
+  .post-title { font-size: 19.5px; }
+  .post-summary { font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .blog-sec { padding-top: 40px; }
+  .blog-toolbar { align-items: flex-start; }
+}
+
+/* ---------- 글 ---------- */
+.post-hero-pill { margin-bottom: 12px; }
+.post-sec { padding-top: 40px; padding-bottom: 72px; }
+.post-layout { max-width: 840px; margin: 0 auto; }
+.post-topbar { margin-bottom: 14px; }
+.post-bottom-bar { margin-top: 26px; margin-bottom: 0; }
+.post-back {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 13.5px; font-weight: 800; color: var(--forest); letter-spacing: -.01em;
+  box-shadow: var(--shadow-card); transition: border-color .15s, background .15s;
+}
+.post-back:hover { border-color: var(--forest); background: var(--sage-2); }
+
+.post-article {
+  background: #fff; border: 1px solid var(--line); border-radius: 22px;
+  padding: 40px 52px 36px; box-shadow: var(--shadow-card);
+}
+.post-toc {
+  margin-bottom: 30px; padding: 18px 22px 16px;
+  background: var(--sage-2); border: 1px solid var(--line-soft); border-radius: 14px;
+}
+.post-toc strong {
+  display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .16em; color: var(--leaf);
+}
+.post-toc ol { list-style: decimal; padding-left: 20px; display: grid; gap: 5px; }
+.post-toc li { font-size: 14px; line-height: 1.55; color: var(--forest); padding-left: 2px; }
+.post-toc li::marker { color: var(--leaf); font-weight: 700; font-size: 12.5px; }
+.post-toc a { font-weight: 700; color: var(--forest); }
+.post-toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.post-article h2 {
+  margin: 36px 0 12px; font-size: 21px; font-weight: 800; color: var(--forest);
+  letter-spacing: -.02em; line-height: 1.42; scroll-margin-top: 96px;
+}
+.post-article h2:first-of-type { margin-top: 0; }
+.post-article h2::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px;
+  border-radius: 50%; background: var(--leaf); vertical-align: 3px;
+}
+.post-article p { font-size: 16px; line-height: 1.86; color: #2C3E36; }
+.post-article p + p { margin-top: 12px; }
+.post-article ul, .post-article ol {
+  margin: 12px 0 0; padding-left: 22px; display: grid; gap: 7px;
+}
+.post-article ul { list-style: disc; }
+.post-article ol { list-style: decimal; }
+.post-article li { font-size: 15.5px; line-height: 1.78; color: #2C3E36; }
+.post-article li + li { margin-top: 2px; }
+.post-article li::marker { color: var(--leaf); }
+.post-article strong { color: var(--forest); font-weight: 800; }
+.post-article em { font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--muted-2); }
+.post-article a { color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.post-article a:hover { color: var(--leaf); }
+.post-article .post-note { margin: 16px 0 4px; padding: 16px 20px; }
+.post-article .post-note h3 { font-size: 15px; font-weight: 800; color: var(--forest); display: flex; align-items: center; gap: 7px; }
+.post-article .post-note p { font-size: 14.5px; line-height: 1.7; }
+.post-article .post-note ul { margin-top: 6px; }
+
+.post-sign {
+  margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 13.5px; color: var(--muted); line-height: 1.7;
+}
+
+.post-related { margin-top: 30px; }
+.post-related-head { margin-bottom: 14px; align-items: flex-end; }
+.post-related-title { font-size: clamp(20px, 2.4vw, 24px); }
+.post-others { margin-top: 26px; }
+.post-others-title {
+  font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--leaf);
+  margin-bottom: 10px;
+}
+.post-others-list { display: grid; gap: 8px; }
+.post-others-list a {
+  display: flex; align-items: center; gap: 10px; padding: 13px 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  font-size: 14.5px; font-weight: 700; color: var(--forest); line-height: 1.45;
+  box-shadow: var(--shadow-card); transition: border-color .15s, background .15s;
+}
+.post-others-list a:hover { border-color: var(--forest); background: var(--sage-2); }
+.po-cat {
+  flex-shrink: 0; display: inline-flex; align-items: center; height: 23px; padding: 0 9px;
+  border-radius: 999px; background: var(--sage); color: var(--forest);
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .post-article { padding: 26px 20px 24px; border-radius: 18px; }
+  .post-article h2 { font-size: 19px; margin-top: 30px; }
+  .post-article p { font-size: 15.5px; }
+  .post-article li { font-size: 15px; }
+  .post-toc { padding: 15px 16px 13px; }
+  .post-toc li { font-size: 13.5px; }
+  .post-others-list a { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (max-width: 480px) {
+  .post-page-title { font-size: 25px; }
+  .post-article { padding: 22px 16px 20px; }
+  .post-article .post-note { padding: 14px 15px; }
+}
