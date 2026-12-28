@@ -541,7 +541,7 @@
         '</button>' +
         '<a class="btn btn-outline" href="/shop/' + esc(it.cat) + '/#item-' + esc(it.slug) + '"><span>' + esc(t('카테고리 페이지에서 보기', 'View on category page')) + '</span></a>' +
       '</div>' +
-      '<div class="item-more"><h4>' + esc(t('같은 카테고리의 다른 라인업', 'More in this category')) + '</h4><div class="item-more-links">' + more + '</div></div>';
+      (others.length ? '<div class="item-more"><h4>' + esc(t('같은 카테고리의 다른 라인업', 'More in this category')) + '</h4><div class="item-more-links">' + more + '</div></div>' : '');
   }
 
   function paintItemDetail(it) {
