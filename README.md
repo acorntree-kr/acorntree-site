@@ -27,12 +27,17 @@
 | `/blog/posts/pension-calculator-guide/` | `blog/posts/pension-calculator-guide/index.html` | 국민연금 1분 계산기 활용법 (시니어 생활) |
 | `/blog/posts/local-storage-privacy-guide/` | `blog/posts/local-storage-privacy-guide/index.html` | 내 폰에만 저장해도 안전할까요 (개인정보·보안) |
 | `/apps/unmyeong/` | `apps/unmyeong/` | 운명선생 웹 체험 앱 — **기존 파일 그대로. 절대 수정·삭제하지 말 것** |
+| `/apps/` | `apps/index.html` | 앱 허브 — 지금 바로 쓸 수 있는 앱 3종(도담하루·오늘안부·운명선생) + 출시 준비 중인 앱 3종. B. 모던 포레스트 크롬, Pretendard 자체 호스팅(`/apps/fonts/`)이라 외부 요청 0 |
+| `/apps/care/` | `apps/care/index.html` | 돌봄 도구 포털 — 원본 `studio/care-apps/시작하기.html`에서 상대경로(`../fonts/`, `../dodam-haru/`, `../oneul-anbu/`)와 뒤로가기(`../`)만 조정 |
+| `/apps/dodam-haru/` | `apps/dodam-haru/index.html` | 도담하루 — 손주 돌봄 기록 (식사·낮잠·놀이·등하원, 일정 `.ics`, 부모님 공유, 사진 1장 자동 압축 첨부(800px·JPEG 0.72, EXIF 제거)·확대 보기, JSON 백업). 배지 `1년 무료 체험 · 광고 없음`, 문구 `시작일(다운로드일)로부터 1년간 무료 체험 · 이후 유료 전환 예정`. 원본은 `studio/care-apps/dodam-haru/index.html`(뒤로가기 `../care/`만 다름) |
+| `/apps/oneul-anbu/` | `apps/oneul-anbu/index.html` | 오늘안부 — 어르신 안부 연락 (전화·안부 문자, 다음 연락 시간 `.ics`, 최근 7일 기록, JSON 백업). `광고 없음`만 표기(무료·고독사 문구 없음). 원본은 `studio/care-apps/oneul-anbu/index.html`(뒤로가기 `../care/`만 다름) |
 
 ## 자산
 
 - `assets/logo.svg` · `assets/favicon.svg` · `assets/apple-touch-icon.png` · `assets/og-image.png`
 - `assets/apps/<app>/01-….webp` — 앱 스크린샷(1080×1920 → 540×960 WebP q82 최적화, 원본은 `downloads/acorntree-<app>-*.png`)
 - `assets/apps/<app>/icon.webp` (160×160) · `feature.jpg` (1024×500, 상세 히어로·og:image)
+- `apps/fonts/` — Pretendard Regular/Bold WOFF2 + `LICENSE-Pretendard.txt` (SIL OFL, `/apps/` 허브가 사용. 외부 폰트 요청 없음)
 - `robots.txt`, `sitemap.xml` (모든 페이지 URL 포함), `CNAME`
 
 ## 동작 방식 (`app.js`)
