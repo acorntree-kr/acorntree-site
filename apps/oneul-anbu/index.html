@@ -117,6 +117,9 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:42px;backgrou
 .btn-block{width:100%}
 .btn-sm{min-height:46px;font-size:15.5px;padding:0 14px;border-radius:14px}
 .btn-lg{min-height:64px;font-size:20px}
+.btn-kakao{margin-top:10px;background:#FEE500;color:#2B2118;border:1.5px solid #A88A00;box-shadow:0 12px 24px -18px rgba(120,95,0,.5)}
+.btn-kakao:hover{background:#F5DC00}
+.btn-kakao .ic{width:24px;height:24px}
 .row2{display:flex;gap:10px;margin-top:10px}
 .row2 .btn{flex:1;font-size:16px;padding:0 10px;min-height:54px}
 
@@ -258,6 +261,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1E4A38;outline-offset:2p
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.8h3l1.5 4.2-2 1.4a12.5 12.5 0 0 0 5.5 5.5l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 6a2 2 0 0 1 2-2.2Z"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.8 3.4V17H6.5A2.5 2.5 0 0 1 4 14.5v-8Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4.2c-4.6 0-8.3 3-8.3 6.7 0 2 1.1 3.8 2.9 5l-.8 3 3.4-1.8c.9.2 1.8.4 2.8.4 4.6 0 8.3-3 8.3-6.6S16.6 4.2 12 4.2Z"/><path stroke-width="3" d="M8.3 10.9h.01M12 10.9h.01M15.7 10.9h.01"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.7-5"/></symbol>
@@ -340,7 +344,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1E4A38;outline-offset:2p
       <a class="btn btn-terra btn-lg btn-block" id="smsBtn" href="#" style="margin-top:12px">
         <svg class="ic" aria-hidden="true"><use href="#i-msg"></use></svg>문자 보내기
       </a>
+      <button type="button" class="btn btn-kakao btn-lg btn-block" id="kakaoShare">
+        <svg class="ic" aria-hidden="true"><use href="#i-chat"></use></svg>카카오톡으로 보내기
+      </button>
       <p class="fine">문자 앱이 열리면 받는 분과 내용이 미리 채워져 있어요. 내용을 확인한 뒤 보내 주세요.</p>
+      <p class="fine" id="kakaoHint">'카카오톡으로 보내기'를 누르면 공유 창이 열려요. 카카오톡에서 가족을 골라 전송해 주세요.</p>
     </section>
 
     <section class="card" aria-labelledby="schTitle">
@@ -643,6 +651,38 @@ function updateSmsHref(){
   $('smsBtn').href = smsHref(c.phone, text);
 }
 
+/* 카카오톡으로 보내기: Web Share API(로그인·외부 통신 0) → 안 되면 문구를 복사해 붙여넣게 안내 */
+async function copyMsgFallback(text){
+  let ok = false;
+  try{ if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){ await navigator.clipboard.writeText(text); ok = true; } }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+  }
+  return ok;
+}
+async function shareToKakao(){
+  const c = activeContact(); if(!c) return;
+  const msg = $('msgText').value.trim();
+  if(!msg){ toast('먼저 보낼 문구를 골라 적어 주세요'); $('msgText').focus(); return; }
+  if(typeof navigator.share === 'function'){
+    try{
+      await navigator.share({ text: msg });
+      return;
+    }catch(err){
+      if(err && (err.name === 'AbortError' || err.code === 20)) return; /* 사용자가 공유 창을 닫았을 때는 조용히 끝내요 */
+      /* 공유 창을 못 여는 브라우저면 아래 복사로 넘어가요 */
+    }
+  }
+  const ok = await copyMsgFallback(msg);
+  if(ok) toast('문구를 복사했어요. 카카오톡을 열어 붙여넣어 보내 주세요.');
+  else { $('msgText').focus(); $('msgText').select(); toast('문구를 복사하지 못했어요. 보낼 문구를 길게 눌러 복사해 주세요'); }
+}
+
 function renderSchedules(){
   const c = activeContact();
   const now = Date.now();
@@ -935,6 +975,7 @@ function bind(){
     state.draftMsg = $('msgText').value; persist();
     renderMessages(); updateSmsHref();
   });
+  $('kakaoShare').addEventListener('click', shareToKakao);
 
   // schedule form
   $('schForm').addEventListener('submit', e => {
