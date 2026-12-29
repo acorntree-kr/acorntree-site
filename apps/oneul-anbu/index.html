@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF6EE">
 <meta name="color-scheme" content="light">
-<title>오늘안부 — 어르신 안부 연락</title>
-<meta name="description" content="가족·이웃에게 큰 버튼 하나로 전화와 안부 문자를 보내고, 다음 연락 시간과 최근 7일 안부 기록을 챙기는 도구. 무료 · 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.">
+<title>무탈안부 — 어르신 안부를 묻습니다</title>
+<meta name="description" content="어르신 안부를 묻습니다. 가족·이웃에게 큰 버튼 하나로 전화와 안부 문자를 보내고, 다음 연락 시간과 최근 7일 안부 기록을 챙기는 도구. 자동 119 신고 기기가 아니라 가족·이웃과 안부를 주고받는 도구예요. 무료 · 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231E4A38'/%3E%3Cpath d='M20 29.5c-5-3.2-9.2-6.2-9.2-10.6a4.9 4.9 0 0 1 9.2-2.1 4.9 4.9 0 0 1 9.2 2.1c0 4.4-4.2 7.4-9.2 10.6Z' fill='%23F5E7CE'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -278,8 +278,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1E4A38;outline-offset:2p
     <div class="brand">
       <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#1E4A38"/><path d="M20 29.5c-5-3.2-9.2-6.2-9.2-10.6a4.9 4.9 0 0 1 9.2-2.1 4.9 4.9 0 0 1 9.2 2.1c0 4.4-4.2 7.4-9.2 10.6Z" fill="#F5E7CE"/><path d="M16 19.5c.8-1.2 2-1.9 3.4-2.1" stroke="#E29B6B" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
       <div>
-        <h1>오늘안부</h1>
-        <p>어르신 안부 연락</p>
+        <h1>무탈안부</h1>
+        <p>어르신 안부를 묻습니다</p>
       </div>
     </div>
     <button type="button" class="icon-btn" id="openSettings" aria-label="설정과 백업 열기">
@@ -803,7 +803,7 @@ function downloadFile(name, content, mime){
 }
 function exportBackup(){
   const data = {app:'oneul-anbu', version:1, exportedAt:new Date().toISOString(), ...state};
-  downloadFile('오늘안부_백업_' + todayStr() + '.json', JSON.stringify(data, null, 2), 'application/json');
+  downloadFile('무탈안부_백업_' + todayStr() + '.json', JSON.stringify(data, null, 2), 'application/json');
   toast('백업 파일을 저장했어요');
 }
 function importBackupFile(file){
@@ -812,7 +812,7 @@ function importBackupFile(file){
     let obj = null;
     try{ obj = JSON.parse(String(reader.result)); }catch(e){ obj = null; }
     const norm = normalizeState(obj);
-    if(!norm){ toast('불러올 수 없는 파일이에요. 오늘안부 백업 파일인지 확인해 주세요'); return; }
+    if(!norm){ toast('불러올 수 없는 파일이에요. 무탈안부 백업 파일인지 확인해 주세요'); return; }
     askConfirm({title:'백업 불러오기', message:'백업한 기록을 불러올까요? 지금 이 휴대폰에 있는 연락처와 기록은 백업 내용으로 바뀌어요.', okLabel:'불러오기', danger:true}, () => {
       state = norm; pruneSchedules(); persist(); $('msgText').value = state.draftMsg || ''; selectedMsgIdx = -1;
       renderSettings(); render(); toast('백업을 불러왔어요');
@@ -851,12 +851,12 @@ function exportScheduleICS(s){
     'DTSTART:' + toICSUTC(start),
     'DTEND:' + toICSUTC(end),
     'SUMMARY:' + icsEsc(c.name + '님께 ' + word),
-    'DESCRIPTION:' + icsEsc('관계: ' + contactRel(c) + (s.memo ? ' / ' + s.memo : '') + '\n약속한 시간에 연락이 닿지 않으면 가족·이웃이 직접 확인해 주세요.\n— 오늘안부'),
+    'DESCRIPTION:' + icsEsc('관계: ' + contactRel(c) + (s.memo ? ' / ' + s.memo : '') + '\n약속한 시간에 연락이 닿지 않으면 가족·이웃이 직접 확인해 주세요.\n— 무탈안부'),
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + icsEsc(c.name + '님께 ' + (SCH_PHRASE[s.type] || '안부 전할') + ' 시간이에요'),'TRIGGER:-PT0M','END:VALARM',
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + icsEsc('아직 연락 전이라면 ' + c.name + '님께 직접 확인해 주세요'),'TRIGGER:PT20M','END:VALARM',
     'END:VEVENT','END:VCALENDAR'
   ];
-  const fname = '오늘안부_' + c.name + '_' + s.type + '_' + s.time.slice(0, 10).replace(/-/g, '') + '.ics';
+  const fname = '무탈안부_' + c.name + '_' + s.type + '_' + s.time.slice(0, 10).replace(/-/g, '') + '.ics';
   downloadFile(fname, makeICS(lines), 'text/calendar;charset=utf-8');
   toast('캘린더 파일을 저장했어요. 파일을 열어 일정에 추가해 주세요');
 }
