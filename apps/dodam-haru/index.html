@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF6EE">
 <meta name="color-scheme" content="light">
-<title>도담하루 — 손주 돌봄 기록</title>
-<meta name="description" content="손주와 보낸 하루를 버튼 한 번으로 남기고 부모님께 정리해 보내는 손주 돌봄 기록 도구. 무료 · 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.">
+<title>무탈하루 — 손주 하루를 기록합니다</title>
+<meta name="description" content="손주 하루를 기록합니다. 손주와 보낸 하루를 버튼 한 번으로 남기고 부모님께 정리해 보내는 손주 돌봄 기록 도구. 무료 · 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23FBE3C8'/%3E%3Cpath d='M20 31V17.5' stroke='%235F8F73' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M20 19.5c-5.2-.5-8.4-3.2-8.9-7.4 4.7.2 7.9 2.4 8.9 7.4Z' fill='%235F8F73'/%3E%3Cpath d='M20 22.6c4.7-.5 7.7-2.8 8.4-6.8-4.4.2-7.4 2.3-8.4 6.8Z' fill='%238FB597'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -299,8 +299,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
     <div class="brand">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#FBE3C8"/><path d="M20 31V17.5" stroke="#5F8F73" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="M20 19.5c-5.2-.5-8.4-3.2-8.9-7.4 4.7.2 7.9 2.4 8.9 7.4Z" fill="#5F8F73"/><path d="M20 22.6c4.7-.5 7.7-2.8 8.4-6.8-4.4.2-7.4 2.3-8.4 6.8Z" fill="#8FB597"/></svg>
       <div>
-        <h1>도담하루</h1>
-        <p>손주 돌봄 기록</p>
+        <h1>무탈하루</h1>
+        <p>손주 하루를 기록합니다</p>
       </div>
     </div>
     <button type="button" class="icon-btn" id="openSettings" aria-label="설정과 백업 열기">
@@ -852,7 +852,7 @@ function buildSummary(child, ds){
     if(r.memo) line += '\n  ' + r.memo;
     return line;
   });
-  return head + '\n\n' + lines.join('\n') + '\n\n도담하루 · 손주 돌봄 기록';
+  return head + '\n\n' + lines.join('\n') + '\n\n무탈하루 · 손주 하루를 기록합니다';
 }
 
 function smsHref(phone, body){
@@ -982,7 +982,7 @@ function dayPhotoRecords(){
     .sort((a, b) => a.time.localeCompare(b.time) || (a.createdAt || 0) - (b.createdAt || 0));
 }
 function dayPhotoFiles(){
-  return dayPhotoRecords().map((r, i) => dataUrlToFile(r.photo, 'dodamharu-' + viewDate + '-' + (i + 1))).filter(Boolean);
+  return dayPhotoRecords().map((r, i) => dataUrlToFile(r.photo, 'mutalharu-' + viewDate + '-' + (i + 1))).filter(Boolean);
 }
 function isAbortError(err){ return !!err && (err.name === 'AbortError' || err.code === 20); }
 async function sharePhotoToday(){
@@ -1023,7 +1023,7 @@ async function sharePhotoToday(){
 function photoFileName(rec){
   const list = dayPhotoRecords();
   const idx = list.findIndex(r => r.id === rec.id);
-  return 'dodamharu-' + rec.date + '-' + (idx >= 0 ? idx + 1 : 1);
+  return 'mutalharu-' + rec.date + '-' + (idx >= 0 ? idx + 1 : 1);
 }
 function savePhotoRecord(rec, quiet){
   if(!rec || !rec.photo) return false;
@@ -1102,7 +1102,7 @@ function downloadFile(name, content, mime){
 
 function exportBackup(){
   const data = {app:'dodam-haru', version:1, exportedAt:new Date().toISOString(), ...state};
-  downloadFile('도담하루_백업_' + todayStr() + '.json', JSON.stringify(data, null, 2), 'application/json');
+  downloadFile('무탈하루_백업_' + todayStr() + '.json', JSON.stringify(data, null, 2), 'application/json');
   toast('백업 파일을 저장했어요');
 }
 
@@ -1112,7 +1112,7 @@ function importBackupFile(file){
     let obj = null;
     try{ obj = JSON.parse(String(reader.result)); }catch(e){ obj = null; }
     const norm = normalizeState(obj);
-    if(!norm){ toast('불러올 수 없는 파일이에요. 도담하루 백업 파일인지 확인해 주세요'); return; }
+    if(!norm){ toast('불러올 수 없는 파일이에요. 무탈하루 백업 파일인지 확인해 주세요'); return; }
     askConfirm({title:'백업 불러오기', message:'백업한 기록을 불러올까요? 지금 이 휴대폰에 있는 기록은 백업 내용으로 바뀌어요.', okLabel:'불러오기', danger:true}, () => {
       state = norm; pruneSchedules(); viewDate = todayStr(); filter = 'all';
       if(!persist()){ renderSettings(); render(); return; }
@@ -1152,11 +1152,11 @@ function exportScheduleICS(s){
     'DTSTART:' + toICSUTC(start),
     'DTEND:' + toICSUTC(end),
     'SUMMARY:' + icsEsc(cn + ' ' + s.type + ' 시간'),
-    'DESCRIPTION:' + icsEsc('도담하루 돌봄 일정 · ' + cn + ' ' + s.type + (s.memo ? ' · ' + s.memo : '')),
+    'DESCRIPTION:' + icsEsc('무탈하루 돌봄 일정 · ' + cn + ' ' + s.type + (s.memo ? ' · ' + s.memo : '')),
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + icsEsc(cn + ' ' + s.type + ' 시간이에요'),'TRIGGER:-PT0M','END:VALARM',
     'END:VEVENT','END:VCALENDAR'
   ];
-  const fname = '도담하루_' + s.type + '_' + s.time.replace(/[-:T]/g, '').slice(0, 12) + '.ics';
+  const fname = '무탈하루_' + s.type + '_' + s.time.replace(/[-:T]/g, '').slice(0, 12) + '.ics';
   downloadFile(fname, makeICS(lines), 'text/calendar;charset=utf-8');
   toast('캘린더 파일을 저장했어요. 파일을 열어 일정에 추가해 주세요');
 }
