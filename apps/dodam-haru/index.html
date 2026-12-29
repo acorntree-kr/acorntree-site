@@ -158,6 +158,11 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;backgrou
 .share-text{width:100%;border-radius:16px;border:1.5px solid var(--line);background:var(--surface-2);padding:14px;font:inherit;font-size:15px;line-height:1.65;color:var(--ink);resize:none;display:block;min-height:120px;overflow:hidden;outline:none}
 .share-actions{display:flex;gap:10px;margin-top:12px}
 .share-actions .btn{flex:1;padding:0 12px}
+.share-native-wrap{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.share-native{min-height:56px;padding:0 14px;font-size:17.5px}
+.share-count{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.24);font-size:13px;font-weight:700;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.share-save{min-height:48px;padding:0 14px;font-size:15px}
+.share-save .ic{width:18px;height:18px}
 .fine{margin:10px 2px 0;font-size:13px;color:#8A7D6F;line-height:1.55}
 
 /* welcome */
@@ -224,7 +229,10 @@ dialog.photo-viewer::backdrop{background:#14110E}
 .photo-viewer img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .pv-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
 .pv-close .ic{width:24px;height:24px;stroke-width:2.4}
-.pv-cap{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:14px;color:#EDE4D6;padding:0 18px}
+.pv-cap{position:fixed;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:14px;color:#EDE4D6;padding:0 18px}
+.pv-save{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:0 20px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:#1F1A15;font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.pv-save .ic{width:19px;height:19px}
+.pv-save:active{transform:translateX(-50%) scale(.96)}
 
 /* confirm dialog */
 dialog.confirm{width:calc(100% - 40px);max-width:360px;margin:auto;padding:22px 20px 18px;border:0;border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px -20px rgba(40,30,20,.5)}
@@ -283,6 +291,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.5V4"/><path d="M7.8 8.2 12 4l4.2 4.2"/><path d="M5.5 12.5V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-5.5"/></symbol>
 </svg>
 
 <div class="app">
@@ -407,6 +416,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
       <div class="card-head"><h2 id="shareTitle">부모님께 오늘 하루 공유</h2></div>
       <p class="card-desc" id="shareDesc">오늘 남긴 기록을 부모님이 읽기 좋은 글로 정리했어요.</p>
       <textarea class="share-text" id="shareText" readonly aria-label="오늘 하루 요약 글"></textarea>
+      <div class="share-native-wrap">
+        <button type="button" class="btn btn-primary btn-block share-native" id="nativeShare">
+          <svg class="ic" aria-hidden="true"><use href="#i-share"></use></svg><span>사진+글 함께 공유</span><span class="share-count" id="nativeShareCount" hidden></span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-block share-save" id="savePhotoBtn" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="savePhotoLabel">사진 저장</span>
+        </button>
+      </div>
       <div class="share-actions">
         <button type="button" class="btn btn-primary" id="copyShare">
           <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>복사하기
@@ -415,7 +432,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
           <svg class="ic" aria-hidden="true"><use href="#i-msg"></use></svg>문자로 보내기
         </a>
       </div>
-      <p class="fine" id="sharePhotoHint">사진은 문자나 카카오톡에서 따로 골라 함께 보내 주세요.</p>
+      <p class="fine" id="sharePhotoHint">사진을 넣은 기록이 있으면 '사진+글 함께 공유'로 사진까지 함께 보낼 수 있어요.</p>
       <p class="fine" id="shareHint"></p>
     </section>
 
@@ -579,6 +596,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
     <svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg>
   </button>
   <p class="pv-cap" id="photoViewerCap"></p>
+  <button type="button" class="pv-save" id="photoViewerSave" aria-label="사진 저장">
+    <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="photoViewerSaveLabel">사진 저장</span>
+  </button>
 </dialog>
 
 <!-- Confirm dialog -->
@@ -678,6 +698,8 @@ let pendingPhoto = null;
 let editingChildId = null;
 let confirmAction = null;
 let toastTimer = null;
+let photoViewerRecId = null;
+let pvSaveTimer = null;
 
 function activeChild(){ return state.children.find(c => c.id === state.activeChildId) || null; }
 function childLabel(c){ return c ? (c.nickname || c.name) : ''; }
@@ -847,6 +869,15 @@ function renderShare(){
   const phone = String(child.parentPhone || '').trim();
   $('smsShare').href = smsHref(phone, text);
   $('shareHint').textContent = phone ? ('문자로 보내기를 누르면 등록한 부모님 번호(' + phone + ')로 문자 앱이 열려요.') : '문자로 보내기를 누르면 문자 앱이 열려요. 받는 분을 골라 주세요.';
+  const photoCount = dayPhotoRecords().length;
+  $('sharePhotoHint').textContent = photoCount > 0
+    ? (viewDate === todayStr() ? '오늘' : '이 날') + ' 사진 ' + photoCount + '장이 있어요. \'사진+글 함께 공유\'를 누르면 카카오톡·문자 앱에 사진과 글이 함께 넘어가요.'
+    : '사진을 넣은 기록이 있으면 \'사진+글 함께 공유\'로 사진까지 함께 보낼 수 있어요.';
+  const cnt = $('nativeShareCount');
+  cnt.hidden = photoCount === 0;
+  cnt.textContent = photoCount ? '사진 ' + photoCount + '장' : '';
+  $('savePhotoBtn').hidden = photoCount === 0;
+  $('savePhotoLabel').textContent = photoCount > 1 ? '사진 ' + photoCount + '장 저장' : '사진 저장';
 }
 
 /* ---------- reminders (in-app banner) ---------- */
@@ -924,9 +955,88 @@ function openPhotoViewer(id){
   const rec = state.records.find(r => r.id === id); if(!rec || !rec.photo) return;
   const cat = CATS[rec.type];
   const detail = [rec.detail, rec.extra].filter(Boolean).join(' · ');
+  photoViewerRecId = rec.id;
+  $('photoViewerSaveLabel').textContent = '사진 저장';
   $('photoViewerImg').src = rec.photo;
   $('photoViewerCap').textContent = rec.time + ' ' + cat.label + (detail ? ' · ' + detail : '');
   $('photoViewer').showModal();
+}
+
+/* ---------- share photo (Web Share API Level 2: files + text) ---------- */
+const PHOTO_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+function dataUrlToFile(dataUrl, baseName){
+  const m = /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(String(dataUrl || ''));
+  if(!m) return null;
+  let mime = m[1].toLowerCase();
+  if(mime === 'image/jpg') mime = 'image/jpeg';
+  let bin;
+  try{ bin = atob(m[2]); }catch(e){ return null; }
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const ext = PHOTO_EXT[mime] || 'jpg';
+  try{ return new File([bytes], baseName + '.' + ext, {type: mime}); }catch(e){ return null; }
+}
+function dayPhotoRecords(){
+  const child = activeChild(); if(!child) return [];
+  return state.records.filter(r => r.childId === child.id && r.date === viewDate && r.photo)
+    .sort((a, b) => a.time.localeCompare(b.time) || (a.createdAt || 0) - (b.createdAt || 0));
+}
+function dayPhotoFiles(){
+  return dayPhotoRecords().map((r, i) => dataUrlToFile(r.photo, 'dodamharu-' + viewDate + '-' + (i + 1))).filter(Boolean);
+}
+function isAbortError(err){ return !!err && (err.name === 'AbortError' || err.code === 20); }
+async function sharePhotoToday(){
+  const child = activeChild(); if(!child) return;
+  const text = buildSummary(child, viewDate);
+  const files = dayPhotoFiles();
+  const title = child.name + ' 오늘 기록';
+  if(typeof navigator.share !== 'function'){
+    toast('이 브라우저에서는 직접 공유를 지원하지 않아요. 복사하기나 사진 저장을 이용해 주세요.');
+    return;
+  }
+  let canShareFiles = false;
+  if(files.length > 0 && typeof navigator.canShare === 'function'){
+    try{ canShareFiles = !!navigator.canShare({files}); }catch(e){ canShareFiles = false; }
+  }
+  if(canShareFiles){
+    try{
+      await navigator.share({title, text, files});
+      toast('사진 ' + files.length + '장과 글을 함께 공유했어요');
+      return;
+    }catch(err){
+      if(isAbortError(err)) return;
+      if(!(err && (err.name === 'TypeError' || err.name === 'NotSupportedError'))){
+        toast('공유 창을 열지 못했어요. 복사하기나 사진 저장을 이용해 주세요');
+        return;
+      }
+      /* 이 브라우저가 사진 공유를 못 여는 경우에는 아래 글 공유로 넘어가요 */
+    }
+  }
+  try{
+    await navigator.share({title, text});
+    if(files.length > 0) toast('이 브라우저는 글만 함께 보낼 수 있어요. 사진은 사진 저장으로 받아 첨부해 주세요');
+  }catch(err){
+    if(isAbortError(err)) return;
+    toast('공유 창을 열지 못했어요. 복사하기나 사진 저장을 이용해 주세요');
+  }
+}
+function photoFileName(rec){
+  const list = dayPhotoRecords();
+  const idx = list.findIndex(r => r.id === rec.id);
+  return 'dodamharu-' + rec.date + '-' + (idx >= 0 ? idx + 1 : 1);
+}
+function savePhotoRecord(rec, quiet){
+  if(!rec || !rec.photo) return false;
+  const f = dataUrlToFile(rec.photo, photoFileName(rec));
+  if(!f){ if(!quiet) toast('사진을 저장하지 못했어요. 다시 시도해 주세요'); return false; }
+  downloadFile(f.name, f, f.type);
+  return true;
+}
+function saveDayPhotos(){
+  const recs = dayPhotoRecords();
+  if(!recs.length){ toast('저장할 사진이 없어요'); return; }
+  recs.forEach((r, i) => { setTimeout(() => savePhotoRecord(r, true), i * 350); });
+  toast(recs.length > 1 ? '사진 ' + recs.length + '장을 저장하고 있어요. 내려받은 사진을 확인해 주세요' : '사진을 저장했어요');
 }
 
 /* ---------- record dialog ---------- */
@@ -1150,6 +1260,13 @@ function bind(){
   $('recPhotoRemove').addEventListener('click', () => { pendingPhoto = null; renderPhotoField(); });
   $('photoViewerClose').addEventListener('click', () => $('photoViewer').close());
   $('photoViewer').addEventListener('click', e => { if(e.target === $('photoViewer')) $('photoViewer').close(); });
+  $('photoViewerSave').addEventListener('click', () => {
+    const rec = state.records.find(r => r.id === photoViewerRecId);
+    const lbl = $('photoViewerSaveLabel');
+    clearTimeout(pvSaveTimer);
+    lbl.textContent = (rec && savePhotoRecord(rec, true)) ? '저장했어요' : '저장하지 못했어요';
+    pvSaveTimer = setTimeout(() => { lbl.textContent = '사진 저장'; }, 1800);
+  });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('photoViewer').open){ e.preventDefault(); $('photoViewer').close(); } });
 
   // record dialog chips
@@ -1238,6 +1355,10 @@ function bind(){
     const child = activeChild(); if(!child) return;
     $('smsShare').href = smsHref(child.parentPhone, buildSummary(child, viewDate));
   });
+
+  // share photo + text (Web Share API Level 2) and photo save fallback
+  $('nativeShare').addEventListener('click', sharePhotoToday);
+  $('savePhotoBtn').addEventListener('click', saveDayPhotos);
 
   // settings
   $('addChildBtn').addEventListener('click', () => openChildDialog(null));
