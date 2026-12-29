@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E6">
+<meta name="color-scheme" content="light">
+<title>돌봄 도구 — 도담하루 · 오늘안부 | 에이콘트리 (ACORNTREE)</title>
+<meta name="description" content="도담하루(손주 돌봄 기록)와 오늘안부(어르신 안부 연락). 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장되는 가족 돌봄 도구.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%231E4A38'/%3E%3Cg transform='rotate(-38 32 32)' fill='%23fff'%3E%3Cpath d='M18.5 30.5C18.5 21 24.8 16 32 16s13.5 5 13.5 14.5Q32 32.4 18.5 30.5Z'/%3E%3Cpath d='M31.5 17C31 14 29.2 12.3 26.5 11.3' fill='none' stroke='%23fff' stroke-width='2.9' stroke-linecap='round'/%3E%3Cpath d='M20.5 33.6Q32 32.2 43.5 33.6C43.5 43.4 38.8 51 32 54.4 25.2 51 20.5 43.4 20.5 33.6Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#F9F3E8; --surface:#FFFFFF; --ink:#27221C; --muted:#6E6357; --line:#EEE2D0;
+  --forest:#1E4A38; --forest-deep:#173A2C; --sage:#5F8F73; --terracotta:#B4613F;
+  --radius:26px; --shadow:0 1px 2px rgba(90,64,40,.04),0 18px 40px -28px rgba(90,64,40,.45);
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(70% 46% at 88% -6%,rgba(244,201,160,.42),transparent 70%),
+  radial-gradient(60% 40% at -8% 8%,rgba(168,203,180,.42),transparent 70%),
+  linear-gradient(180deg,#FBF6EC 0%,#F6EEE1 100%);}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:22px 20px 44px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--forest);font-weight:700;font-size:15px;letter-spacing:.01em}
+.brand svg{width:34px;height:34px;flex:none}
+.hero{padding:34px 2px 22px}
+.kicker{margin:0 0 10px;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(30,74,56,.08);color:var(--forest);font-size:13px;font-weight:700;letter-spacing:.02em}
+h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.3;letter-spacing:-.02em;font-weight:700;color:#221D17}
+.lead{margin:14px 0 0;color:var(--muted);font-size:17px;line-height:1.65}
+.apps{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+@media(min-width:760px){.apps{grid-template-columns:1fr 1fr;gap:22px}}
+.app-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid rgba(238,226,208,.9);border-radius:var(--radius);padding:26px 24px 22px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .22s ease;position:relative;overflow:hidden}
+.app-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.app-card:hover{transform:translateY(-3px);box-shadow:0 2px 3px rgba(90,64,40,.05),0 26px 46px -28px rgba(90,64,40,.5)}
+.app-card:active{transform:scale(.985)}
+.app-card:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.app-icon{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;flex:none}
+.app-dodam .app-icon{background:#FBE7D5}
+.app-anbu .app-icon{background:#1E4A38}
+.badge{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.01em}
+.badge-quiet{background:#EEF3EF;color:#3D5E4D;border:1px solid #DCE8E0}
+.badge-free{background:#FBE7D5;color:#8F4B1F;border:1px solid #F3D3B9}
+.app-dodam h2,.app-anbu h2{margin:0;font-size:27px;line-height:1.25;letter-spacing:-.02em}
+.app-dodam h2{color:#3B2E22}
+.app-anbu h2{color:#163528}
+.tag{margin:3px 0 0;font-size:15px;font-weight:700}
+.app-dodam .tag{color:#B06A3A}
+.app-anbu .tag{color:#3F6E59}
+.desc{margin:12px 0 0;color:#4D443A;font-size:16px;line-height:1.65}
+.points{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.points li{position:relative;padding-left:24px;font-size:15px;color:#433A31;line-height:1.5}
+.points li::before{content:"";position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%}
+.app-dodam .points li::before{background:#E19565}
+.app-anbu .points li::before{background:#3F7C60}
+.go{margin-top:22px;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:0 18px 0 20px;border-radius:18px;font-size:17px;font-weight:700;transition:background .18s ease,color .18s ease}
+.app-dodam .go{background:#3F6B55;color:#fff}
+.app-anbu .go{background:#1E4A38;color:#fff}
+.go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.note{margin-top:22px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(238,226,208,.9);color:#4D443A;font-size:14.5px;line-height:1.65}
+.note strong{display:block;color:#2B2620;font-size:15px;margin-bottom:2px}
+.note p{margin:0}
+.foot{margin-top:26px;text-align:center;color:#8A7D6F;font-size:13px;line-height:1.7}
+.foot .fb{display:inline-flex;align-items:center;gap:7px;color:#3E5A4B;font-weight:700;font-size:13.5px}
+.foot .fb svg{width:22px;height:22px}
+.foot .foot-back{margin:9px 0 0}
+.foot .foot-back a{display:inline-flex;align-items:center;gap:5px;color:#1E4A38;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="brand" href="../" aria-label="에이콘트리 앱 전체 보기">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6A54"/><stop offset=".55" stop-color="#234E3D"/><stop offset="1" stop-color="#16392B"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ag)"/><g transform="rotate(-38 32 32)" fill="#fff"><path d="M18.5 30.5C18.5 21 24.8 16 32 16s13.5 5 13.5 14.5Q32 32.4 18.5 30.5Z"/><path d="M31.5 17C31 14 29.2 12.3 26.5 11.3" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round"/><path d="M20.5 33.6Q32 32.2 43.5 33.6C43.5 43.4 38.8 51 32 54.4 25.2 51 20.5 43.4 20.5 33.6Z"/></g></svg>
+    <span>에이콘트리 (ACORNTREE)</span>
+  </a>
+
+  <section class="hero">
+    <span class="kicker">가족을 위한 돌봄 도구</span>
+    <h1>오늘도 편안하게,<br>가족을 위한 작은 돌봄 도구</h1>
+    <p class="lead">광고 없음 · 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.<br>필요한 도구를 골라 바로 시작해 보세요.</p>
+    <p class="lead" style="margin-top:8px;font-size:15px">도담하루는 시작일(다운로드일)로부터 1년간 무료 체험 · 이후 유료 전환 예정이에요.</p>
+  </section>
+
+  <nav class="apps" aria-label="돌봄 도구 선택">
+    <a class="app-card app-dodam" href="../dodam-haru/">
+      <div class="app-top">
+        <span class="app-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="48" height="48"><circle cx="20" cy="20" r="18" fill="#FBE3C8"/><path d="M20 31V17.5" stroke="#5F8F73" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="M20 19.5c-5.2-.5-8.4-3.2-8.9-7.4 4.7.2 7.9 2.4 8.9 7.4Z" fill="#5F8F73"/><path d="M20 22.6c4.7-.5 7.7-2.8 8.4-6.8-4.4.2-7.4 2.3-8.4 6.8Z" fill="#8FB597"/></svg>
+        </span>
+        <span class="badge badge-free">1년 무료 체험 · 광고 없음</span>
+      </div>
+      <h2>도담하루</h2>
+      <p class="tag">손주 돌봄 기록</p>
+      <p class="desc">식사·낮잠·놀이·등하원을 버튼 한 번으로 남기고, 부모님께 오늘 하루를 정리해 보내요. 가족·조부모님은 물론 유치원·학원에서도 가볍게 써 볼 수 있어요.</p>
+      <ul class="points">
+        <li>버튼 한 번으로 돌봄 기록</li>
+        <li>부모님께 오늘 하루 요약 문자</li>
+        <li>다음 일정 캘린더 알림</li>
+      </ul>
+      <span class="go">도담하루 열기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="app-card app-anbu" href="../oneul-anbu/">
+      <div class="app-top">
+        <span class="app-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="48" height="48"><rect width="40" height="40" rx="13" fill="#1E4A38"/><path d="M20 29.5c-5-3.2-9.2-6.2-9.2-10.6a4.9 4.9 0 0 1 9.2-2.1 4.9 4.9 0 0 1 9.2 2.1c0 4.4-4.2 7.4-9.2 10.6Z" fill="#F5E7CE"/><path d="M16 19.5c.8-1.2 2-1.9 3.4-2.1" stroke="#E29B6B" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <span class="badge badge-quiet">광고 없음</span>
+      </div>
+      <h2>오늘안부</h2>
+      <p class="tag">어르신 안부 연락</p>
+      <p class="desc">가족·이웃에게 안부 문자와 전화를 큰 버튼 하나로. 다음 연락 시간도 잊지 않게 챙겨요.</p>
+      <ul class="points">
+        <li>큰 버튼 하나로 전화·안부 문자</li>
+        <li>다음 연락 시간 캘린더에 저장</li>
+        <li>최근 7일 안부 기록 한눈에</li>
+      </ul>
+      <span class="go">오늘안부 열기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+  </nav>
+
+  <section class="note" aria-label="안심 안내">
+    <strong>안심하고 쓰세요</strong>
+    <p>두 도구 모두 회원가입이 없어요. 입력한 내용은 내 휴대폰 안에만 저장되고, 다른 곳으로 보내지 않아요.</p>
+    <p style="margin-top:6px">도담하루는 시작일(다운로드일)로부터 1년간 무료 체험 · 이후 유료 전환 예정 · 광고 없음 · 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.</p>
+  </section>
+
+  <footer class="foot">
+    <span class="fb">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#1E4A38"/><g transform="rotate(-38 32 32)" fill="#fff"><path d="M18.5 30.5C18.5 21 24.8 16 32 16s13.5 5 13.5 14.5Q32 32.4 18.5 30.5Z"/><path d="M31.5 17C31 14 29.2 12.3 26.5 11.3" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round"/><path d="M20.5 33.6Q32 32.2 43.5 33.6C43.5 43.4 38.8 51 32 54.4 25.2 51 20.5 43.4 20.5 33.6Z"/></g></svg>
+      에이콘트리 (ACORNTREE)
+    </span>
+    <p class="foot-back"><a href="../">← 앱 전체 보기</a></p>
+  </footer>
+</main>
+</body>
+</html>
