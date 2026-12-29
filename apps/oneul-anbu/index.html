@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FAF6EE">
 <meta name="color-scheme" content="light">
 <title>오늘안부 — 어르신 안부 연락</title>
-<meta name="description" content="가족·이웃에게 큰 버튼 하나로 전화와 안부 문자를 보내고, 다음 연락 시간과 최근 7일 안부 기록을 챙기는 도구. 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.">
+<meta name="description" content="가족·이웃에게 큰 버튼 하나로 전화와 안부 문자를 보내고, 다음 연락 시간과 최근 7일 안부 기록을 챙기는 도구. 무료 · 광고 없음, 회원가입 없이 내 휴대폰에만 안전하게 저장돼요.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231E4A38'/%3E%3Cpath d='M20 29.5c-5-3.2-9.2-6.2-9.2-10.6a4.9 4.9 0 0 1 9.2-2.1 4.9 4.9 0 0 1 9.2 2.1c0 4.4-4.2 7.4-9.2 10.6Z' fill='%23F5E7CE'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Pretendard";src:url("../fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -303,7 +303,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1E4A38;outline-offset:2p
     <p>자주 연락할 분을 한 분 등록해 두면,<br>전화와 안부 문자를 큰 버튼 하나로 보낼 수 있어요.</p>
     <button type="button" class="btn btn-primary btn-lg btn-block" id="welcomeAdd">연락처 등록하기</button>
     <button type="button" class="btn btn-ghost btn-block" id="welcomeDemo">예시로 먼저 둘러보기</button>
-    <p class="fine">광고 없음 · 회원가입 없이 내 휴대폰에만 저장돼요.</p>
+    <p class="fine">무료 · 광고 없음 · 회원가입 없이 내 휴대폰에만 저장돼요.</p>
   </section>
 
   <!-- Main -->
@@ -401,7 +401,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1E4A38;outline-offset:2p
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#1E4A38"/><g transform="rotate(-38 32 32)" fill="#fff"><path d="M18.5 30.5C18.5 21 24.8 16 32 16s13.5 5 13.5 14.5Q32 32.4 18.5 30.5Z"/><path d="M31.5 17C31 14 29.2 12.3 26.5 11.3" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round"/><path d="M20.5 33.6Q32 32.2 43.5 33.6C43.5 43.4 38.8 51 32 54.4 25.2 51 20.5 43.4 20.5 33.6Z"/></g></svg>
         에이콘트리 (ACORNTREE)
       </span></p>
-      <p style="margin:6px 0 0">광고 없음 · 회원가입 없이 이 휴대폰에만 안전하게 저장돼요.</p>
+      <p style="margin:6px 0 0">무료 · 광고 없음 · 회원가입 없이 이 휴대폰에만 안전하게 저장돼요.</p>
       <a class="foot-link" href="../care/">다른 돌봄 도구 보기</a>
     </footer>
   </main>
@@ -484,7 +484,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1E4A38;outline-offset:2p
           <button type="button" class="btn btn-danger-soft" id="resetBtn">모든 기록 지우기</button>
         </div>
       </section>
-      <p class="fine" style="margin-top:18px">광고 없음 · 회원가입 없이 이 휴대폰에만 안전하게 저장돼요.</p>
+      <p class="fine" style="margin-top:18px">무료 · 광고 없음 · 회원가입 없이 이 휴대폰에만 안전하게 저장돼요.</p>
     </div>
     <div class="sheet-actions">
       <button type="button" class="btn btn-primary btn-block" data-close>닫기</button>
@@ -514,9 +514,9 @@ const WD = ['일','월','화','수','목','금','토'];
 const DEFAULT_MSGS = [
   '오늘 하루 잘 보내셨어요? 밥은 잘 드셨어요?',
   '안부 여쭤봐요. 오늘 몸은 좀 어떠세요?',
-  '날씨가 추워요. 따뜻하게 입고 계세요?',
+  '잘 계시죠? 혹시 필요한 거 있으시면 말씀해 주세요.',
   '조금 있다가 전화드릴게요. 편하게 계세요.',
-  '보고 싶어요. 시간 될 때 연락 주세요.'
+  '불편한 데 있으시면 참지 마시고 바로 전화 주세요.'
 ];
 const SCH_PHRASE = {'전화':'전화드릴', '문자':'안부 문자 보낼', '방문':'방문할'};
 const SCH_ICS_WORD = {'전화':'전화 안부 연락', '문자':'안부 문자', '방문':'안부 방문'};
