@@ -159,11 +159,15 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;backgrou
 .share-actions{display:flex;gap:10px;margin-top:12px}
 .share-actions .btn{flex:1;padding:0 12px}
 .share-native-wrap{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.share-native{min-height:56px;padding:0 10px;gap:6px;font-size:16px}
+.share-native{min-height:56px;padding:6px 10px;gap:4px 6px;font-size:16px;flex-wrap:wrap}
 .share-native .ic{width:19px;height:19px}
-.share-count{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.24);font-size:12px;font-weight:700;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.share-count{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.24);font-size:11.5px;font-weight:700;line-height:1.25;letter-spacing:0;white-space:nowrap}
 .share-save{min-height:48px;padding:0 14px;font-size:15px}
 .share-save .ic{width:18px;height:18px}
+.card-prev{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.card-prev-btn{display:block;padding:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#FFFBF5;cursor:zoom-in;max-width:76%;box-shadow:0 8px 20px -14px rgba(90,64,40,.5);line-height:0}
+.card-prev-btn img{display:block;max-width:100%;max-height:300px;width:auto;height:auto}
+.card-prev-cap{margin:0;font-size:12.5px;color:var(--muted-2);font-weight:700;text-align:center}
 .fine{margin:10px 2px 0;font-size:13px;color:#8A7D6F;line-height:1.55}
 
 /* welcome */
@@ -220,10 +224,21 @@ dialog.sheet::backdrop{background:rgba(44,37,30,.42);backdrop-filter:blur(2px)}
 .tl-thumb{flex:none;width:58px;height:58px;margin:11px 2px 0 0;padding:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#fff;cursor:pointer}
 .tl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .tl-thumb:active{transform:scale(.96)}
+.tl-thumb{position:relative}
+.tl-thumb-count{position:absolute;right:4px;bottom:4px;padding:1px 6px;border-radius:999px;background:rgba(44,37,30,.74);color:#fff;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:0}
 .photo-pick{width:100%}
-.photo-preview{display:flex;align-items:center;gap:12px;margin-top:2px}
-.photo-preview img{width:84px;height:84px;border-radius:16px;object-fit:cover;border:1.5px solid var(--line);background:#fff;flex:none}
-.photo-preview .btn{flex:none}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
+.photo-cell{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#fff;display:block}
+.photo-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-cell-rm{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(44,37,30,.74);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.photo-cell-rm .ic{width:15px;height:15px;stroke-width:2.6}
+.photo-more{margin-top:8px;width:100%}
+.pv-count{position:fixed;top:calc(22px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#EDE4D6;font-size:14px;font-weight:700}
+.pv-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;z-index:5}
+.pv-nav .ic{width:24px;height:24px;stroke-width:2.4}
+.pv-nav:disabled{opacity:.22;cursor:default}
+.pv-prev{left:10px}
+.pv-next{right:10px}
 dialog.photo-viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#14110E;color:#fff}
 dialog.photo-viewer[open]{display:flex;align-items:center;justify-content:center}
 dialog.photo-viewer::backdrop{background:#14110E}
@@ -417,23 +432,32 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
       <div class="card-head"><h2 id="shareTitle">부모님께 오늘 하루 공유</h2></div>
       <p class="card-desc" id="shareDesc">오늘 남긴 기록을 부모님이 읽기 좋은 글로 정리했어요.</p>
       <textarea class="share-text" id="shareText" readonly aria-label="오늘 하루 요약 글"></textarea>
+      <div class="card-prev" id="cardPreview">
+        <button type="button" class="card-prev-btn" id="cardPreviewBtn" aria-label="요약 카드 미리보기 크게 보기" hidden>
+          <img id="cardPreviewImg" alt="요약 카드 미리보기">
+        </button>
+        <p class="card-prev-cap" id="cardPreviewCap" hidden>요약 카드 미리보기 · 눌러서 크게 보기</p>
+      </div>
       <div class="share-native-wrap">
         <button type="button" class="btn btn-primary btn-block share-native" id="nativeShare">
-          <svg class="ic" aria-hidden="true"><use href="#i-share"></use></svg><span id="nativeShareLabel">카톡·문자로 공유</span><span class="share-count" id="nativeShareCount" hidden></span>
+          <svg class="ic" aria-hidden="true"><use href="#i-share"></use></svg><span id="nativeShareLabel">요약 카드 공유 (카톡·문자)</span><span class="share-count" id="nativeShareCount" hidden></span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-block share-save" id="saveCardBtn">
+          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="saveCardLabel">카드 저장</span>
         </button>
         <button type="button" class="btn btn-ghost btn-block share-save" id="savePhotoBtn" hidden>
-          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="savePhotoLabel">사진 저장</span>
+          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="savePhotoLabel">사진 원본 저장</span>
         </button>
       </div>
       <div class="share-actions">
         <button type="button" class="btn btn-primary" id="copyShare">
-          <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>복사하기
+          <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>글 복사
         </button>
         <a class="btn btn-soft" id="smsShare" href="#">
-          <svg class="ic" aria-hidden="true"><use href="#i-msg"></use></svg>문자로 보내기
+          <svg class="ic" aria-hidden="true"><use href="#i-msg"></use></svg>글만 문자로
         </a>
       </div>
-      <p class="fine" id="sharePhotoHint">'카톡·문자로 공유'를 누르면 카카오톡이나 문자 앱을 골라 오늘 하루 글을 보낼 수 있어요. 사진을 넣은 기록이 있으면 사진도 함께 보내요.</p>
+      <p class="fine" id="sharePhotoHint">오늘 하루 기록을 깔끔한 1장 카드로 만들었어요. 카톡·문자나 앨범 저장으로 바로 보낼 수 있어요.</p>
       <p class="fine" id="shareHint"></p>
     </section>
 
@@ -483,18 +507,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
         <input class="input" id="recMemo" type="text" maxlength="60" placeholder="짧게 적어 두세요" autocomplete="off">
       </label>
       <div class="field">
-        <span>사진 <em>(선택 · 1장)</em></span>
-        <input type="file" id="recPhotoInput" accept="image/*" hidden>
+        <span>사진 <em>(선택 · 최대 4장)</em></span>
+        <input type="file" id="recPhotoInput" accept="image/*" multiple hidden>
         <div id="recPhotoEmpty">
           <button type="button" class="btn btn-soft btn-sm photo-pick" id="recPhotoPick">
-            <svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg>사진 넣기 (선택 · 1장)
+            <svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg>사진 넣기 (선택 · 최대 4장)
           </button>
         </div>
-        <div class="photo-preview" id="recPhotoPreview" hidden>
-          <img id="recPhotoImg" alt="넣은 사진 미리보기">
-          <button type="button" class="btn btn-danger-soft btn-sm" id="recPhotoRemove">사진 지우기</button>
-        </div>
-        <small>사진은 800px 이내로 줄여 이 휴대폰에만 저장하고, 위치 정보는 지워요.</small>
+        <div class="photo-grid" id="recPhotoGrid" hidden></div>
+        <button type="button" class="btn btn-soft btn-sm photo-more" id="recPhotoMore" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>사진 더 추가
+        </button>
+        <small>사진은 720px 이내로 줄여 이 휴대폰에만 저장하고, 위치 정보는 지워요. 기록 하나에 최대 4장까지 넣을 수 있어요.</small>
       </div>
     </div>
     <div class="sheet-actions">
@@ -596,9 +620,28 @@ button:focus-visible,a:focus-visible{outline:3px solid #3F6B55;outline-offset:2p
   <button type="button" class="pv-close" id="photoViewerClose" aria-label="사진 닫기">
     <svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg>
   </button>
+  <p class="pv-count" id="photoViewerCount" hidden></p>
+  <button type="button" class="pv-nav pv-prev" id="photoViewerPrev" aria-label="이전 사진" hidden>
+    <svg class="ic" aria-hidden="true"><use href="#i-left"></use></svg>
+  </button>
+  <button type="button" class="pv-nav pv-next" id="photoViewerNext" aria-label="다음 사진" hidden>
+    <svg class="ic" aria-hidden="true"><use href="#i-right"></use></svg>
+  </button>
   <p class="pv-cap" id="photoViewerCap"></p>
   <button type="button" class="pv-save" id="photoViewerSave" aria-label="사진 저장">
     <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="photoViewerSaveLabel">사진 저장</span>
+  </button>
+</dialog>
+
+<!-- Summary card viewer -->
+<dialog id="cardViewer" class="photo-viewer" aria-label="요약 카드 크게 보기">
+  <img id="cardViewerImg" alt="요약 카드 미리보기">
+  <button type="button" class="pv-close" id="cardViewerClose" aria-label="요약 카드 닫기">
+    <svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg>
+  </button>
+  <p class="pv-cap" id="cardViewerCap">요약 카드 미리보기</p>
+  <button type="button" class="pv-save" id="cardViewerSave" aria-label="카드 이미지 저장">
+    <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg><span id="cardViewerSaveLabel">카드 이미지 저장</span>
   </button>
 </dialog>
 
@@ -660,12 +703,18 @@ function normalizeState(obj){
     memo: String(c.memo || '').slice(0, 120), parentPhone: String(c.parentPhone || '').trim().slice(0, 20)
   }));
   const ids = new Set(children.map(c => c.id));
-  const records = obj.records.filter(r => r && typeof r === 'object' && ids.has(String(r.childId)) && CATS[r.type] && /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') && /^\d{2}:\d{2}$/.test(r.time || '')).map(r => ({
-    id: String(r.id || uid()), childId: String(r.childId), date: r.date, time: r.time, type: r.type,
-    detail: String(r.detail || '').slice(0, 40), extra: String(r.extra || '').slice(0, 40), memo: String(r.memo || '').slice(0, 120),
-    photo: (typeof r.photo === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(r.photo) && r.photo.length <= 900000) ? r.photo : '',
-    createdAt: Number(r.createdAt) || Date.now()
-  }));
+  const cleanPhoto = p => (typeof p === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(p) && p.length <= 900000) ? p : '';
+  const records = obj.records.filter(r => r && typeof r === 'object' && ids.has(String(r.childId)) && CATS[r.type] && /^\d{4}-\d{2}-\d{2}$/.test(r.date || '') && /^\d{2}:\d{2}$/.test(r.time || '')).map(r => {
+    /* 예전 기록(r.photo 한 장)과 새 기록(r.photos 최대 4장) 모두 그대로 읽어요 */
+    const srcPhotos = Array.isArray(r.photos) ? r.photos : (r.photo ? [r.photo] : []);
+    const photos = srcPhotos.map(cleanPhoto).filter(Boolean).slice(0, 4);
+    return {
+      id: String(r.id || uid()), childId: String(r.childId), date: r.date, time: r.time, type: r.type,
+      detail: String(r.detail || '').slice(0, 40), extra: String(r.extra || '').slice(0, 40), memo: String(r.memo || '').slice(0, 120),
+      photo: photos[0] || '', photos,
+      createdAt: Number(r.createdAt) || Date.now()
+    };
+  });
   const schedules = Array.isArray(obj.schedules) ? obj.schedules.filter(s => s && typeof s === 'object' && ids.has(String(s.childId)) && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s.time || '')).map(s => ({
     id: String(s.id || uid()), childId: String(s.childId), type: String(s.type || '기타').slice(0, 12), memo: String(s.memo || '').slice(0, 50), time: s.time
   })) : [];
@@ -695,11 +744,11 @@ let state = freshState();
 let viewDate = todayStr();
 let filter = 'all';
 let editingRecordId = null, dlgType = 'meal';
-let pendingPhoto = null;
+let pendingPhotos = [];
 let editingChildId = null;
 let confirmAction = null;
 let toastTimer = null;
-let photoViewerRecId = null;
+let photoViewerRecId = null, photoViewerList = [], photoViewerIdx = 0;
 let pvSaveTimer = null;
 
 function activeChild(){ return state.children.find(c => c.id === state.activeChildId) || null; }
@@ -767,6 +816,10 @@ function renderDay(){
 function recordItemHtml(r){
   const cat = CATS[r.type];
   const detail = [r.detail, r.extra].filter(Boolean).join(' · ');
+  const photos = recordPhotos(r);
+  const thumb = photos.length
+    ? `<button type="button" class="tl-thumb" data-photo="${esc(r.id)}" aria-label="${esc(r.time + ' ' + cat.label + ' 사진 ' + photos.length + '장 크게 보기')}"><img src="${esc(photos[0])}" alt="">${photos.length > 1 ? `<span class="tl-thumb-count">${photos.length}장</span>` : ''}</button>`
+    : '';
   return `<li class="tl-item cat-${r.type}">
     <button type="button" class="tl-open" data-edit="${esc(r.id)}" aria-label="${esc(r.time + ' ' + cat.label + ' 기록 고치기')}">
       <span class="tl-time">${esc(r.time)}</span>
@@ -778,7 +831,7 @@ function recordItemHtml(r){
       </span>
       <svg class="ic tl-pencil" aria-hidden="true"><use href="#i-pencil"></use></svg>
     </button>
-    ${r.photo ? `<button type="button" class="tl-thumb" data-photo="${esc(r.id)}" aria-label="${esc(r.time + ' ' + cat.label + ' 사진 크게 보기')}"><img src="${esc(r.photo)}" alt=""></button>` : ''}
+    ${thumb}
   </li>`;
 }
 
@@ -849,7 +902,8 @@ function buildSummary(child, ds){
     if(r.detail) parts.push(r.detail);
     if(r.extra) parts.push(r.extra);
     let line = '· ' + r.time + ' ' + parts[0] + (parts.length > 1 ? ' — ' + parts.slice(1).join(' · ') : '');
-    if(r.photo) line += ' (사진 첨부됨)';
+    const pc = recordPhotos(r).length;
+    if(pc) line += pc > 1 ? ' (사진 ' + pc + '장 첨부됨)' : ' (사진 첨부됨)';
     if(r.memo) line += '\n  ' + r.memo;
     return line;
   });
@@ -869,18 +923,21 @@ function renderShare(){
   ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, 420) + 'px';
   const phone = String(child.parentPhone || '').trim();
   $('smsShare').href = smsHref(phone, text);
-  $('shareHint').textContent = phone ? ('문자로 보내기를 누르면 등록한 부모님 번호(' + phone + ')로 문자 앱이 열려요.') : '문자로 보내기를 누르면 문자 앱이 열려요. 받는 분을 골라 주세요.';
-  const photoCount = dayPhotoRecords().length;
+  $('shareHint').textContent = phone
+    ? "'글만 문자로'를 누르면 등록한 부모님 번호(" + phone + ")로 글이 담긴 문자 앱이 열려요. 사진은 위의 요약 카드로 보내 주세요."
+    : "'글만 문자로'를 누르면 글이 담긴 문자 앱이 열려요. 받는 분을 골라 주세요. 사진은 위의 요약 카드로 보내 주세요.";
+  const photoCount = dayAllPhotos().length;
   const isToday = viewDate === todayStr();
-  $('nativeShareLabel').textContent = photoCount > 0 ? '카톡·문자로 사진+글 공유' : '카톡·문자로 공유';
-  $('sharePhotoHint').textContent = photoCount > 0
-    ? (isToday ? '오늘' : '이 날') + ' 사진 ' + photoCount + '장이 있어요. \'카톡·문자로 사진+글 공유\'를 누르면 카카오톡이나 문자 앱을 골라 사진과 글을 함께 보낼 수 있어요.'
-    : '\'카톡·문자로 공유\'를 누르면 카카오톡이나 문자 앱을 골라 ' + (isToday ? '오늘 하루 글' : '이 날의 기록 글') + '을 보낼 수 있어요. 사진을 넣은 기록이 있으면 사진도 함께 보내요.';
+  $('nativeShareLabel').textContent = '요약 카드 공유 (카톡·문자)';
   const cnt = $('nativeShareCount');
   cnt.hidden = photoCount === 0;
-  cnt.textContent = photoCount ? '사진 ' + photoCount + '장' : '';
+  cnt.textContent = photoCount ? '사진 ' + photoCount + '장 포함' : '';
   $('savePhotoBtn').hidden = photoCount === 0;
-  $('savePhotoLabel').textContent = photoCount > 1 ? '사진 ' + photoCount + '장 저장' : '사진 저장';
+  $('savePhotoLabel').textContent = photoCount ? '원본 사진 ' + photoCount + '장 저장' : '사진 저장';
+  $('sharePhotoHint').textContent = photoCount > 0
+    ? (isToday ? '오늘' : '이 날') + ' 글과 사진을 1장 카드로 합쳐서 보내요. 카톡·문자 어디서든 사진과 글이 빠지지 않고 한 번에 같이 가요.'
+    : (isToday ? '오늘' : '이 날') + ' 하루 기록을 깔끔한 1장 카드로 만들었어요. 카톡·문자나 앨범 저장으로 바로 보낼 수 있어요.';
+  queueCardPreview();
 }
 
 /* ---------- reminders (in-app banner) ---------- */
@@ -922,7 +979,7 @@ function tickReminders(){
 }
 
 /* ---------- photo (offline, auto-compressed) ---------- */
-const PHOTO_MAX = 800, PHOTO_Q = 0.72;
+const PHOTO_MAX = 720, PHOTO_Q = 0.68, PHOTO_MAX_PER_REC = 4;
 function compressPhoto(file){
   return new Promise((resolve, reject) => {
     if(!file || (file.type && !/^image\//i.test(file.type))){ reject(new Error('not-image')); return; }
@@ -949,23 +1006,46 @@ function compressPhoto(file){
   });
 }
 function renderPhotoField(){
-  const has = !!pendingPhoto;
-  $('recPhotoEmpty').hidden = has;
-  $('recPhotoPreview').hidden = !has;
-  if(has){ $('recPhotoImg').src = pendingPhoto; } else { $('recPhotoImg').removeAttribute('src'); }
+  const n = pendingPhotos.length;
+  $('recPhotoEmpty').hidden = n > 0;
+  const grid = $('recPhotoGrid');
+  grid.hidden = n === 0;
+  grid.innerHTML = pendingPhotos.map((p, i) => `<span class="photo-cell"><img src="${p}" alt="넣은 사진 ${i + 1}"><button type="button" class="photo-cell-rm" data-rm-photo="${i}" aria-label="사진 ${i + 1} 지우기"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></span>`).join('');
+  $('recPhotoMore').hidden = n === 0 || n >= PHOTO_MAX_PER_REC;
 }
-function openPhotoViewer(id){
-  const rec = state.records.find(r => r.id === id); if(!rec || !rec.photo) return;
+function renderPhotoViewer(){
+  const rec = state.records.find(r => r.id === photoViewerRecId); if(!rec) return;
+  const list = photoViewerList;
+  const cur = list[photoViewerIdx] || '';
   const cat = CATS[rec.type];
   const detail = [rec.detail, rec.extra].filter(Boolean).join(' · ');
-  photoViewerRecId = rec.id;
-  $('photoViewerSaveLabel').textContent = '사진 저장';
-  $('photoViewerImg').src = rec.photo;
+  $('photoViewerImg').src = cur;
   $('photoViewerCap').textContent = rec.time + ' ' + cat.label + (detail ? ' · ' + detail : '');
+  const multi = list.length > 1;
+  const prev = $('photoViewerPrev'), next = $('photoViewerNext'), cnt = $('photoViewerCount');
+  prev.hidden = !multi; next.hidden = !multi; cnt.hidden = !multi;
+  prev.disabled = photoViewerIdx <= 0;
+  next.disabled = photoViewerIdx >= list.length - 1;
+  cnt.textContent = (photoViewerIdx + 1) + ' / ' + list.length;
+  $('photoViewerSaveLabel').textContent = '사진 저장';
+}
+function stepPhotoViewer(d){
+  if(photoViewerList.length < 2) return;
+  const n = photoViewerIdx + d;
+  if(n < 0 || n >= photoViewerList.length) return;
+  photoViewerIdx = n;
+  renderPhotoViewer();
+}
+function openPhotoViewer(id, idx){
+  const rec = state.records.find(r => r.id === id); if(!rec) return;
+  const list = recordPhotos(rec); if(!list.length) return;
+  photoViewerRecId = rec.id; photoViewerList = list;
+  photoViewerIdx = Math.max(0, Math.min(list.length - 1, Number(idx) || 0));
+  renderPhotoViewer();
   $('photoViewer').showModal();
 }
 
-/* ---------- share photo (Web Share API Level 2: files + text) ---------- */
+/* ---------- share card (offline canvas: 글 + 사진 → 1장 요약 카드) ---------- */
 const PHOTO_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 function dataUrlToFile(dataUrl, baseName){
   const m = /^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i.exec(String(dataUrl || ''));
@@ -979,13 +1059,19 @@ function dataUrlToFile(dataUrl, baseName){
   const ext = PHOTO_EXT[mime] || 'jpg';
   try{ return new File([bytes], baseName + '.' + ext, {type: mime}); }catch(e){ return null; }
 }
-function dayPhotoRecords(){
-  const child = activeChild(); if(!child) return [];
-  return state.records.filter(r => r.childId === child.id && r.date === viewDate && r.photo)
-    .sort((a, b) => a.time.localeCompare(b.time) || (a.createdAt || 0) - (b.createdAt || 0));
+function recordPhotos(r){
+  /* r.photos(최대 4장) 우선, 예전 기록은 r.photo 한 장을 그대로 써요 */
+  if(!r) return [];
+  const arr = Array.isArray(r.photos) ? r.photos : (r.photo ? [r.photo] : []);
+  return arr.filter(p => typeof p === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(p)).slice(0, PHOTO_MAX_PER_REC);
 }
-function dayPhotoFiles(){
-  return dayPhotoRecords().map((r, i) => dataUrlToFile(r.photo, 'mutalharu-' + viewDate + '-' + (i + 1))).filter(Boolean);
+function dayAllPhotos(){
+  const child = activeChild(); if(!child) return [];
+  const recs = state.records.filter(r => r.childId === child.id && r.date === viewDate)
+    .sort((a, b) => a.time.localeCompare(b.time) || (a.createdAt || 0) - (b.createdAt || 0));
+  const out = [];
+  recs.forEach(r => recordPhotos(r).forEach((p, i) => out.push({ recId: r.id, idx: i, photo: p })));
+  return out;
 }
 function isAbortError(err){ return !!err && (err.name === 'AbortError' || err.code === 20); }
 async function copySummaryFallback(text){
@@ -994,68 +1080,391 @@ async function copySummaryFallback(text){
   if(!ok){ try{ const ta = $('shareText'); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); }catch(err){ ok = false; } }
   return ok;
 }
-async function sharePhotoToday(){
-  const child = activeChild(); if(!child) return;
-  const text = buildSummary(child, viewDate);
-  const files = dayPhotoFiles();
-  const title = child.name + ' 오늘 기록';
-  if(typeof navigator.share === 'function'){
-    let canShareFiles = false;
-    if(files.length > 0 && typeof navigator.canShare === 'function'){
-      try{ canShareFiles = !!navigator.canShare({files}); }catch(e){ canShareFiles = false; }
+
+/* 1장 요약 카드: 외부 폰트·외부 이미지·CDN 없이 이미 받아 둔 Pretendard(또는 시스템 글꼴)로 캔버스에 직접 그려요 */
+const CARD_W = 1080;
+const CARD_CATS = {
+  meal:   {label:'식사',   color:'#E08A54', bg:'#FCE8D9', ink:'#93481B'},
+  nap:    {label:'낮잠',   color:'#6D9EC1', bg:'#DEEBF5', ink:'#2F6288'},
+  play:   {label:'놀이',   color:'#6E9C7E', bg:'#DFEEDD', ink:'#3B6A50'},
+  pickup: {label:'등하원', color:'#9583C2', bg:'#EAE3F6', ink:'#5F4B93'}
+};
+const CARD_FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+function cardFont(weight, size){ return weight + ' ' + size + 'px ' + CARD_FONT; }
+function cardRoundRect(ctx, x, y, w, h, r){
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function cardWrap(ctx, text, maxWidth){
+  const out = [];
+  String(text == null ? '' : text).split(/\r?\n/).forEach(par => {
+    const words = par.trim().split(/\s+/).filter(Boolean);
+    if(!words.length){ out.push(''); return; }
+    let line = '';
+    const flush = () => { if(line){ out.push(line); line = ''; } };
+    words.forEach(word => {
+      const cand = line ? line + ' ' + word : word;
+      if(ctx.measureText(cand).width <= maxWidth){ line = cand; return; }
+      if(line) flush();
+      if(ctx.measureText(word).width <= maxWidth){ line = word; return; }
+      let chunk = '';
+      Array.from(word).forEach(ch => {
+        if(chunk && ctx.measureText(chunk + ch).width > maxWidth){ out.push(chunk); chunk = ''; }
+        chunk += ch;
+      });
+      line = chunk;
+    });
+    flush();
+  });
+  return out.length ? out : [''];
+}
+function cardLoadImage(src){
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+function cardDrawLogo(ctx, cx, cy, r){
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#FBE3C8'; ctx.fill();
+  ctx.strokeStyle = '#5F8F73'; ctx.lineWidth = r * 0.14; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(cx, cy + r * 0.55); ctx.lineTo(cx, cy - r * 0.22); ctx.stroke();
+  ctx.fillStyle = '#5F8F73';
+  ctx.beginPath(); ctx.ellipse(cx - r * 0.28, cy - r * 0.04, r * 0.36, r * 0.2, -0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#8FB597';
+  ctx.beginPath(); ctx.ellipse(cx + r * 0.3, cy + r * 0.02, r * 0.36, r * 0.2, 0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function cardDrawPhoto(ctx, img, x, y, w, h, r){
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if(!iw || !ih) return;
+  ctx.save();
+  cardRoundRect(ctx, x, y, w, h, r); ctx.clip();
+  const scale = Math.max(w / iw, h / ih);
+  const sw = w / scale, sh = h / scale;
+  ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+function canvasToBlob(cv, type, q){
+  return new Promise(resolve => {
+    if(typeof cv.toBlob !== 'function'){ resolve(null); return; }
+    try{ cv.toBlob(b => resolve(b || null), type, q); }catch(e){ resolve(null); }
+  });
+}
+
+async function buildSummaryCardCanvas(){
+  const child = activeChild(); if(!child) return null;
+  try{
+    if(document.fonts && document.fonts.ready){
+      await document.fonts.ready;
+      if(typeof document.fonts.load === 'function'){
+        await Promise.all([
+          document.fonts.load('400 40px "Pretendard"', '한글'),
+          document.fonts.load('700 40px "Pretendard"', '한글')
+        ]);
+      }
     }
-    if(canShareFiles){
+  }catch(e){}
+  const recs = state.records.filter(r => r.childId === child.id && r.date === viewDate)
+    .sort((a, b) => a.time.localeCompare(b.time) || (a.createdAt || 0) - (b.createdAt || 0));
+  const loaded = [];
+  for(const p of dayAllPhotos()){
+    const im = await cardLoadImage(p.photo);
+    if(im && (im.naturalWidth || im.width)) loaded.push(im);
+  }
+  const MAXP = 6;
+  const images = loaded.slice(0, MAXP);
+  const extraPhotos = Math.max(0, loaded.length - MAXP);
+  const isToday = viewDate === todayStr();
+  const d = parseDate(viewDate);
+  const dateText = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+  const titleText = childLabel(child) + '의 ' + (isToday ? '오늘 하루' : '하루');
+  const W = CARD_W, EDGE = 40, PAD = 70, X = 110, CW = 860, R = 48;
+  const mc = document.createElement('canvas').getContext('2d');
+  const ops = [];
+  const add = fn => ops.push(fn);
+  let y = EDGE + PAD;
+
+  /* 머리말: 무탈하루 로고 + 이름 + 날짜 (그리는 위치는 지금 값으로 고정해 둬요) */
+  const logoR = 40;
+  const headTop = y;
+  add(ctx => cardDrawLogo(ctx, X + logoR, headTop + logoR, logoR));
+  add(ctx => { ctx.font = cardFont(700, 54); ctx.fillStyle = '#2C251E'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('무탈하루', X + logoR * 2 + 22, headTop + logoR + 2); });
+  const dateFont = cardFont(700, 34);
+  mc.font = dateFont;
+  const dateW = Math.ceil(mc.measureText(dateText).width);
+  const pillH = 68, pillW = dateW + 52;
+  add(ctx => {
+    cardRoundRect(ctx, X + CW - pillW, headTop + logoR - pillH / 2, pillW, pillH, pillH / 2);
+    ctx.fillStyle = '#E3EFE7'; ctx.fill();
+    ctx.font = dateFont; ctx.fillStyle = '#3B6A50'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(dateText, X + CW - pillW / 2, headTop + logoR + 2);
+  });
+  y += logoR * 2 + 34;
+
+  mc.font = cardFont(700, 68);
+  const titleLines = cardWrap(mc, titleText, CW);
+  const titleTop = y;
+  titleLines.forEach((ln, i) => add(ctx => { ctx.font = cardFont(700, 68); ctx.fillStyle = '#2C251E'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(ln, X, titleTop + i * 90); }));
+  y += titleLines.length * 90 + 8;
+
+  y += 26;
+  const div1Y = y;
+  add(ctx => { ctx.fillStyle = '#F0E4D4'; cardRoundRect(ctx, X, div1Y, CW, 3, 1.5); ctx.fill(); });
+  y += 3 + 40;
+
+  function sectionHead(label, sub, yy){
+    add(ctx => { cardRoundRect(ctx, X, yy + 6, 10, 40, 5); ctx.fillStyle = '#E19565'; ctx.fill(); });
+    add(ctx => { ctx.font = cardFont(700, 42); ctx.fillStyle = '#2C251E'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(label, X + 26, yy); });
+    if(sub) add(ctx => { ctx.font = cardFont(700, 30); ctx.fillStyle = '#8A7D6F'; ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText(sub, X + CW, yy + 10); });
+    return yy + 60;
+  }
+
+  /* 기록 타임라인 */
+  y = sectionHead(isToday ? '오늘의 기록' : '이 날의 기록', recs.length ? recs.length + '개' : '', y);
+  const TIME_W = 180, DOT_W = 44;
+  const BODY_X = X + TIME_W + DOT_W, BODY_W = X + CW - BODY_X;
+  if(!recs.length){
+    y += 8;
+    const emptyY = y;
+    add(ctx => { ctx.font = cardFont(400, 40); ctx.fillStyle = '#8A7D6F'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('아직 남긴 기록이 없어요.', X + CW / 2, emptyY); });
+    y += 56;
+  } else {
+    const chipFont = cardFont(700, 30), chipH = 52;
+    const timeFont = cardFont(700, 32), detFont = cardFont(700, 42), memoFont = cardFont(400, 36);
+    recs.forEach((r, idx) => {
+      const cat = CARD_CATS[r.type] || CARD_CATS.play;
+      const rowTop = y;
+      const detailText = [r.detail, r.extra].filter(Boolean).join(' · ');
+      mc.font = chipFont;
+      const chipW = Math.ceil(mc.measureText(cat.label).width) + 40;
+      const midY = rowTop + chipH / 2 + 1;
+      add(ctx => { ctx.font = timeFont; ctx.fillStyle = '#8A7D6F'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(fmtHM(r.time), X, midY); });
+      const dotX = X + TIME_W + 16;
+      add(ctx => {
+        ctx.beginPath(); ctx.arc(dotX, rowTop + chipH / 2, 19, 0, Math.PI * 2); ctx.fillStyle = cat.bg; ctx.fill();
+        ctx.beginPath(); ctx.arc(dotX, rowTop + chipH / 2, 10, 0, Math.PI * 2); ctx.fillStyle = cat.color; ctx.fill();
+      });
+      add(ctx => { cardRoundRect(ctx, BODY_X, rowTop, chipW, chipH, chipH / 2); ctx.fillStyle = cat.bg; ctx.fill(); ctx.font = chipFont; ctx.fillStyle = cat.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(cat.label, BODY_X + chipW / 2, midY); });
+      let blockH = chipH;
+      if(detailText){
+        mc.font = detFont;
+        const dlines = cardWrap(mc, detailText, BODY_W - chipW - 18);
+        dlines.forEach((ln, i) => add(ctx => { ctx.font = detFont; ctx.fillStyle = '#2C251E'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(ln, BODY_X + chipW + 18, midY + i * 54); }));
+        blockH = Math.max(chipH, dlines.length * 54);
+      }
+      let memoH = 0;
+      if(r.memo){
+        mc.font = memoFont;
+        const mlines = cardWrap(mc, r.memo, BODY_W);
+        const mt = rowTop + blockH + 10;
+        mlines.forEach((ln, i) => add(ctx => { ctx.font = memoFont; ctx.fillStyle = '#6E6357'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(ln, BODY_X, mt + i * 48); }));
+        memoH = 10 + mlines.length * 48;
+      }
+      y = rowTop + blockH + memoH + 32;
+      const sepY = y - 16;
+      if(idx < recs.length - 1) add(ctx => { ctx.fillStyle = '#F5EEE4'; cardRoundRect(ctx, BODY_X, sepY, BODY_W, 2, 1); ctx.fill(); });
+    });
+  }
+
+  /* 사진: 1장은 크게, 2장 이상은 2열 격자(가운데 크롭) */
+  if(images.length){
+    y += 26;
+    y = sectionHead(isToday ? '오늘의 사진' : '이 날의 사진', loaded.length + '장', y);
+    const n = images.length;
+    if(n === 1){
+      const img = images[0], h = 600, yy = y;
+      add(ctx => cardDrawPhoto(ctx, img, X, yy, CW, h, 36));
+      y += h;
+    } else {
+      const gap = 20, cell = Math.floor((CW - gap) / 2);
+      let i = 0;
+      while(i < n){
+        const lastOdd = (i === n - 1) && (n % 2 === 1);
+        if(lastOdd){
+          const img = images[i], yy = y;
+          add(ctx => cardDrawPhoto(ctx, img, X, yy, CW, cell, 30));
+          y += cell; i += 1;
+        } else {
+          const im1 = images[i], im2 = images[i + 1], yy = y;
+          add(ctx => cardDrawPhoto(ctx, im1, X, yy, cell, cell, 30));
+          add(ctx => cardDrawPhoto(ctx, im2, X + cell + gap, yy, cell, cell, 30));
+          if(extraPhotos && i + 1 === n - 1){
+            add(ctx => {
+              cardRoundRect(ctx, X + cell + gap, yy, cell, cell, 30); ctx.fillStyle = 'rgba(44,37,30,.52)'; ctx.fill();
+              ctx.font = cardFont(700, 72); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('+' + extraPhotos, X + cell + gap + cell / 2, yy + cell / 2 + 2);
+            });
+          }
+          y += cell + gap; i += 2;
+        }
+      }
+      y -= gap;
+    }
+  }
+
+  /* 꼬리말 */
+  y += 44;
+  const footDivY = y;
+  add(ctx => { ctx.fillStyle = '#F0E4D4'; cardRoundRect(ctx, X, footDivY, CW, 3, 1.5); ctx.fill(); });
+  y += 3 + 30;
+  const footY = y;
+  add(ctx => { ctx.font = cardFont(700, 34); ctx.fillStyle = '#8A7D6F'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('무탈하루 · 손주 하루를 기록합니다', X + CW / 2, footY); });
+  y += 46;
+
+  const H = Math.round(y + PAD + EDGE);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#FFFBF5'; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.shadowColor = 'rgba(90,64,40,.14)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+  cardRoundRect(ctx, EDGE, EDGE, W - EDGE * 2, H - EDGE * 2, R); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.restore();
+  cardRoundRect(ctx, EDGE + 1.5, EDGE + 1.5, W - EDGE * 2 - 3, H - EDGE * 2 - 3, R - 1.5);
+  ctx.strokeStyle = '#F0E4D4'; ctx.lineWidth = 3; ctx.stroke();
+  ops.forEach(fn => fn(ctx));
+  return cv;
+}
+
+/* 카드 결과물(이미지 파일) 캐시: 기록이 바뀌면 다시 만들어요 */
+let cardArtifact = null, cardBuilding = null, cardPreviewTimer = null, cardSeq = 0;
+function cardStateKey(){
+  const child = activeChild(); if(!child) return '';
+  const recs = state.records.filter(r => r.childId === child.id && r.date === viewDate)
+    .sort((a, b) => a.time.localeCompare(b.time) || (a.createdAt || 0) - (b.createdAt || 0));
+  return JSON.stringify([child.id, childLabel(child), viewDate,
+    recs.map(r => [r.id, r.time, r.type, r.detail, r.extra, r.memo, recordPhotos(r).map(p => p.length + ':' + p.slice(-64))])]);
+}
+function makeCardPreviewUrl(cv){
+  try{
+    const pw = 420, ph = Math.max(1, Math.round(cv.height * pw / cv.width));
+    const pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
+    const px = pc.getContext('2d');
+    px.imageSmoothingEnabled = true; px.imageSmoothingQuality = 'high';
+    px.drawImage(cv, 0, 0, pw, ph);
+    return pc.toDataURL('image/jpeg', 0.82);
+  }catch(e){ return ''; }
+}
+function ensureCardArtifact(){
+  const key = cardStateKey();
+  if(cardArtifact && cardArtifact.key === key) return Promise.resolve(cardArtifact);
+  if(cardBuilding && cardBuilding.key === key) return cardBuilding.promise;
+  const promise = (async () => {
+    let cv = null;
+    try{ cv = await buildSummaryCardCanvas(); }catch(e){ cv = null; }
+    if(!cv) return null;
+    const blob = await canvasToBlob(cv, 'image/jpeg', 0.92);
+    if(!blob) return null;
+    let objUrl = '';
+    try{ objUrl = URL.createObjectURL(blob); }catch(e){ objUrl = ''; }
+    const art = { key, canvas: cv, blob, mime: 'image/jpeg', fileName: 'mutalharu-card-' + viewDate + '.jpg', objUrl, previewUrl: makeCardPreviewUrl(cv) };
+    if(cardArtifact && cardArtifact.objUrl && cardArtifact.objUrl !== objUrl){ try{ URL.revokeObjectURL(cardArtifact.objUrl); }catch(e){} }
+    cardArtifact = art;
+    return art;
+  })();
+  cardBuilding = { key, promise };
+  promise.then(() => { if(cardBuilding && cardBuilding.promise === promise) cardBuilding = null; },
+               () => { if(cardBuilding && cardBuilding.promise === promise) cardBuilding = null; });
+  return promise;
+}
+async function getCardArtifact(){
+  for(let i = 0; i < 3; i++){
+    const key = cardStateKey();
+    if(!key) return null;
+    const art = await ensureCardArtifact();
+    if(art && art.key === cardStateKey()) return art;
+  }
+  return null;
+}
+function queueCardPreview(){
+  clearTimeout(cardPreviewTimer);
+  cardPreviewTimer = setTimeout(refreshCardPreview, 80);
+}
+async function refreshCardPreview(){
+  const child = activeChild(); if(!child) return;
+  const seq = ++cardSeq;
+  const art = await getCardArtifact();
+  if(seq !== cardSeq) return;
+  const btn = $('cardPreviewBtn'), cap = $('cardPreviewCap'), img = $('cardPreviewImg');
+  if(!art || !art.previewUrl){ btn.hidden = true; cap.hidden = true; return; }
+  img.src = art.previewUrl;
+  btn.hidden = false; cap.hidden = false;
+}
+function downloadCardArtifact(art){
+  downloadFile(art.fileName, art.blob, art.mime);
+}
+
+async function shareCardToday(){
+  const child = activeChild(); if(!child) return;
+  const btn = $('nativeShare');
+  if(btn.dataset.busy === '1') return;
+  btn.dataset.busy = '1'; btn.setAttribute('aria-busy', 'true');
+  try{
+    const art = await getCardArtifact();
+    if(!art){ toast('요약 카드를 만들지 못했어요. 잠시 후 다시 시도해 주세요'); return; }
+    const file = new File([art.blob], art.fileName, {type: art.mime});
+    let can = false;
+    if(typeof navigator.share === 'function' && typeof navigator.canShare === 'function'){
+      try{ can = !!navigator.canShare({ files: [file] }); }catch(e){ can = false; }
+    }
+    if(can){
       try{
-        await navigator.share({title, text, files});
-        toast('사진 ' + files.length + '장과 글을 함께 공유했어요');
+        /* files만 단독 전달: title/text를 같이 넘기면 안드로이드 카톡에서 사진이 빠지는 경우가 있어요 */
+        await navigator.share({ files: [file] });
+        toast('요약 카드를 공유했어요');
         return;
       }catch(err){
         if(isAbortError(err)) return;
-        if(!(err && (err.name === 'TypeError' || err.name === 'NotSupportedError'))){
-          const ok = await copySummaryFallback(text);
-          if(ok) toast('공유 창을 열지 못해 문구를 복사했어요. 카카오톡을 열어 붙여넣어 보내 주세요.');
-          else toast('공유 창을 열지 못했어요. 복사하기나 사진 저장을 이용해 주세요');
-          return;
-        }
-        /* 이 브라우저가 사진 공유를 못 여는 경우에는 아래 글 공유로 넘어가요 */
+        /* 공유 창을 못 여는 환경이면 아래에서 카드 이미지를 저장해 안내해요 */
       }
     }
-    try{
-      await navigator.share({text});
-      if(files.length > 0) toast('이 브라우저는 글만 함께 보낼 수 있어요. 사진은 사진 저장으로 받아 첨부해 주세요');
-      return;
-    }catch(err){
-      if(isAbortError(err)) return;
-    }
-  }
-  /* 공유 창을 못 여는 브라우저(PC·구형 웹뷰)에서는 글을 복사해 카카오톡에 붙여넣게 안내해요 */
-  const ok = await copySummaryFallback(text);
-  if(ok){
-    toast(files.length > 0
-      ? '글을 복사했어요. 카카오톡을 열어 붙여넣고, 사진은 사진 저장으로 받아 첨부해 주세요.'
-      : '문구를 복사했어요. 카카오톡을 열어 붙여넣어 보내 주세요.');
-  } else {
-    const ta = $('shareText'); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-    toast('글을 선택했어요. 길게 눌러 복사해 주세요');
+    /* PC·구형 웹뷰·인앱 브라우저·공유 실패: 카드 이미지를 저장하고 카톡·문자에 붙여 보내게 해요 */
+    downloadCardArtifact(art);
+    toast('요약 카드 이미지를 저장했어요. 카톡이나 문자에 이 사진 1장을 붙여 보내 주세요.');
+    try{ copySummaryFallback(buildSummary(child, viewDate)).catch(() => {}); }catch(e){}
+  } finally {
+    btn.dataset.busy = ''; btn.removeAttribute('aria-busy');
   }
 }
-function photoFileName(rec){
-  const list = dayPhotoRecords();
-  const idx = list.findIndex(r => r.id === rec.id);
-  return 'mutalharu-' + rec.date + '-' + (idx >= 0 ? idx + 1 : 1);
+async function saveCardImage(quiet){
+  const child = activeChild(); if(!child) return false;
+  const art = await getCardArtifact();
+  if(!art){ if(!quiet) toast('요약 카드를 만들지 못했어요. 잠시 후 다시 시도해 주세요'); return false; }
+  downloadCardArtifact(art);
+  if(!quiet) toast('요약 카드 이미지를 저장했어요');
+  return true;
 }
-function savePhotoRecord(rec, quiet){
-  if(!rec || !rec.photo) return false;
-  const f = dataUrlToFile(rec.photo, photoFileName(rec));
+async function openCardViewer(){
+  const art = await getCardArtifact(); if(!art) return;
+  $('cardViewerImg').src = art.objUrl || art.previewUrl || '';
+  $('cardViewerSaveLabel').textContent = '카드 이미지 저장';
+  $('cardViewer').showModal();
+}
+
+function savePhotoAt(recId, idx, quiet){
+  const rec = state.records.find(r => r.id === recId); if(!rec) return false;
+  const list = recordPhotos(rec);
+  const data = list[idx]; if(!data) return false;
+  const day = dayAllPhotos();
+  const pos = day.findIndex(p => p.recId === recId && p.idx === idx);
+  const f = dataUrlToFile(data, 'mutalharu-' + rec.date + '-' + (pos >= 0 ? pos + 1 : idx + 1));
   if(!f){ if(!quiet) toast('사진을 저장하지 못했어요. 다시 시도해 주세요'); return false; }
   downloadFile(f.name, f, f.type);
   return true;
 }
 function saveDayPhotos(){
-  const recs = dayPhotoRecords();
-  if(!recs.length){ toast('저장할 사진이 없어요'); return; }
-  recs.forEach((r, i) => { setTimeout(() => savePhotoRecord(r, true), i * 350); });
-  toast(recs.length > 1 ? '사진 ' + recs.length + '장을 저장하고 있어요. 내려받은 사진을 확인해 주세요' : '사진을 저장했어요');
+  const list = dayAllPhotos();
+  if(!list.length){ toast('저장할 사진이 없어요'); return; }
+  list.forEach((p, i) => { setTimeout(() => savePhotoAt(p.recId, p.idx, true), i * 350); });
+  toast(list.length > 1 ? '사진 ' + list.length + '장을 저장하고 있어요. 내려받은 사진을 확인해 주세요' : '사진을 저장했어요');
 }
 
 /* ---------- record dialog ---------- */
@@ -1078,7 +1487,7 @@ function openRecordDialog(type, rec){
   renderChipGroup($('recDetailChips'), cat.details, rec ? rec.detail : '');
   renderChipGroup($('recExtraChips'), cat.extras, rec ? rec.extra : '');
   $('recMemo').value = rec ? (rec.memo || '') : '';
-  pendingPhoto = (rec && rec.photo) ? rec.photo : null;
+  pendingPhotos = rec ? recordPhotos(rec).slice() : [];
   renderPhotoField();
   $('recDelete').hidden = !rec;
   $('recSave').textContent = rec ? '수정 저장' : '기록 저장';
@@ -1264,29 +1673,66 @@ function bind(){
     openRecordDialog(rec.type, rec);
   });
 
-  // record photo
+  // record photo (기록 하나에 최대 4장)
   $('recPhotoPick').addEventListener('click', () => { $('recPhotoInput').value = ''; $('recPhotoInput').click(); });
+  $('recPhotoMore').addEventListener('click', () => { $('recPhotoInput').value = ''; $('recPhotoInput').click(); });
   $('recPhotoInput').addEventListener('change', async e => {
-    const f = e.target.files && e.target.files[0]; if(!f) return;
-    const pick = $('recPhotoPick'); pick.disabled = true;
+    const files = Array.from(e.target.files || []); if(!files.length) return;
+    const room = Math.max(0, PHOTO_MAX_PER_REC - pendingPhotos.length);
+    const take = files.slice(0, room);
+    const over = files.length > take.length;
+    if(!take.length){ if(over) toast('기록 하나에 사진은 최대 4장까지 넣을 수 있어요'); try{ $('recPhotoInput').value = ''; }catch(_e){} return; }
+    const pick = $('recPhotoPick'), more = $('recPhotoMore');
+    pick.disabled = true; more.disabled = true;
+    let added = 0, failed = 0;
     try{
-      pendingPhoto = await compressPhoto(f);
+      for(const f of take){
+        try{ pendingPhotos.push(await compressPhoto(f)); added++; }
+        catch(err){ failed++; }
+      }
       renderPhotoField();
-      toast('사진을 넣었어요');
-    }catch(err){ toast('이 사진은 넣을 수 없어요. 다른 사진을 골라 주세요'); }
-    finally{ pick.disabled = false; try{ $('recPhotoInput').value = ''; }catch(_e){} }
+      if(added) toast(added > 1 ? '사진 ' + added + '장을 넣었어요' : '사진을 넣었어요');
+      else if(failed) toast('이 사진은 넣을 수 없어요. 다른 사진을 골라 주세요');
+      if(over) toast('기록 하나에 사진은 최대 4장까지 넣을 수 있어요');
+    } finally {
+      pick.disabled = false; more.disabled = false;
+      try{ $('recPhotoInput').value = ''; }catch(_e){}
+    }
   });
-  $('recPhotoRemove').addEventListener('click', () => { pendingPhoto = null; renderPhotoField(); });
+  $('recPhotoGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-rm-photo]'); if(!b) return;
+    const i = Number(b.dataset.rmPhoto);
+    if(i >= 0 && i < pendingPhotos.length){ pendingPhotos.splice(i, 1); renderPhotoField(); }
+  });
   $('photoViewerClose').addEventListener('click', () => $('photoViewer').close());
   $('photoViewer').addEventListener('click', e => { if(e.target === $('photoViewer')) $('photoViewer').close(); });
+  $('photoViewerPrev').addEventListener('click', () => stepPhotoViewer(-1));
+  $('photoViewerNext').addEventListener('click', () => stepPhotoViewer(1));
   $('photoViewerSave').addEventListener('click', () => {
-    const rec = state.records.find(r => r.id === photoViewerRecId);
     const lbl = $('photoViewerSaveLabel');
     clearTimeout(pvSaveTimer);
-    lbl.textContent = (rec && savePhotoRecord(rec, true)) ? '저장했어요' : '저장하지 못했어요';
+    const ok = savePhotoAt(photoViewerRecId, photoViewerIdx, true);
+    lbl.textContent = ok ? '저장했어요' : '저장하지 못했어요';
     pvSaveTimer = setTimeout(() => { lbl.textContent = '사진 저장'; }, 1800);
   });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('photoViewer').open){ e.preventDefault(); $('photoViewer').close(); } });
+  $('cardPreviewBtn').addEventListener('click', openCardViewer);
+  $('cardViewerClose').addEventListener('click', () => $('cardViewer').close());
+  $('cardViewer').addEventListener('click', e => { if(e.target === $('cardViewer')) $('cardViewer').close(); });
+  $('cardViewerSave').addEventListener('click', async () => {
+    const lbl = $('cardViewerSaveLabel');
+    clearTimeout(pvSaveTimer);
+    const ok = await saveCardImage(true);
+    lbl.textContent = ok ? '저장했어요' : '저장하지 못했어요';
+    pvSaveTimer = setTimeout(() => { lbl.textContent = '카드 이미지 저장'; }, 1800);
+  });
+  document.addEventListener('keydown', e => {
+    if($('photoViewer').open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
+      e.preventDefault(); stepPhotoViewer(e.key === 'ArrowLeft' ? -1 : 1); return;
+    }
+    if(e.key !== 'Escape') return;
+    if($('photoViewer').open){ e.preventDefault(); $('photoViewer').close(); }
+    else if($('cardViewer').open){ e.preventDefault(); $('cardViewer').close(); }
+  });
 
   // record dialog chips
   [$('recDetailChips'), $('recExtraChips')].forEach(box => {
@@ -1308,7 +1754,8 @@ function bind(){
     const rec = {
       id: editingRecordId || uid(), childId: child.id, date: viewDate, time, type: dlgType,
       detail: selectedChip($('recDetailChips')), extra: selectedChip($('recExtraChips')),
-      memo: $('recMemo').value.trim().slice(0, 60), photo: pendingPhoto || '', createdAt: prev ? prev.createdAt : Date.now()
+      memo: $('recMemo').value.trim().slice(0, 60), photo: pendingPhotos[0] || '', photos: pendingPhotos.slice(),
+      createdAt: prev ? prev.createdAt : Date.now()
     };
     if(prev){ const i = state.records.findIndex(r => r.id === editingRecordId); if(i >= 0) state.records[i] = rec; else state.records.push(rec); }
     else { state.records.push(rec); if(filter !== 'all' && filter !== dlgType) filter = 'all'; }
@@ -1375,8 +1822,9 @@ function bind(){
     $('smsShare').href = smsHref(child.parentPhone, buildSummary(child, viewDate));
   });
 
-  // share photo + text (Web Share API Level 2) and photo save fallback
-  $('nativeShare').addEventListener('click', sharePhotoToday);
+  // share 1장 요약 카드 (이미지 파일만 Web Share) + 카드 저장 + 사진 원본 저장
+  $('nativeShare').addEventListener('click', shareCardToday);
+  $('saveCardBtn').addEventListener('click', () => { saveCardImage(false); });
   $('savePhotoBtn').addEventListener('click', saveDayPhotos);
 
   // settings
