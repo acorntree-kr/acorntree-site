@@ -7,9 +7,9 @@
 
 | URL | 파일 | 설명 |
 |---|---|---|
-| `/` | `index.html` | 기업형 메인 — 히어로 · 앱 4종 카드 · 쇼핑몰 4개 카테고리 카드 · 원칙 3가지 · 후원 준비 중 · 문의 · 푸터. 네이버 소유 확인 메타태그(1회) 포함 |
+| `/` | `index.html` | 기업형 메인 — 히어로 · 앱 5종 카드 · 쇼핑몰 4개 카테고리 카드 · 원칙 3가지 · 후원 준비 중 · 문의 · 푸터. 네이버 소유 확인 메타태그(1회) 포함 |
 | `/about/` | `about/index.html` | 회사소개 — 비전 · 고령사회 시니어 원칙 4 · 사업 영역 4종 · 브랜드 히스토리 · 대표 인사 |
-| `/services/` | `services/index.html` | 앱·서비스 4종 목록 + 공통 원칙 |
+| `/services/` | `services/index.html` | 앱·서비스 5종 목록 + 공통 원칙 |
 | `/services/pension/` | `services/pension/index.html` | 국민연금 1분 계산기 상세 (스크린샷 5장 · 기능 5 · 주의사항 · 출시 준비 중) |
 | `/services/estimate/` | `services/estimate/index.html` | 견적서 1분 완성 PDF 상세 (스크린샷 4장 · 기능 6) |
 | `/services/ledger/` | `services/ledger/index.html` | 축의금·부의금 장부 상세 (스크린샷 3장 · 기능 5) |
@@ -27,10 +27,9 @@
 | `/blog/posts/pension-calculator-guide/` | `blog/posts/pension-calculator-guide/index.html` | 국민연금 1분 계산기 활용법 (시니어 생활) |
 | `/blog/posts/local-storage-privacy-guide/` | `blog/posts/local-storage-privacy-guide/index.html` | 내 폰에만 저장해도 안전할까요 (개인정보·보안) |
 | `/apps/unmyeong/` | `apps/unmyeong/` | 운명선생 웹 체험 앱 — **기존 파일 그대로. 절대 수정·삭제하지 말 것** |
-| `/apps/` | `apps/index.html` | 앱 허브 — 지금 바로 쓸 수 있는 앱 3종(무탈하루·무탈안부·운명선생) + 출시 준비 중인 앱 3종. B. 모던 포레스트 크롬, Pretendard 자체 호스팅(`/apps/fonts/`)이라 외부 요청 0 |
-| `/apps/care/` | `apps/care/index.html` | 돌봄 도구 포털 — 원본 `studio/care-apps/시작하기.html`에서 상대경로(`../fonts/`, `../dodam-haru/`, `../oneul-anbu/`)와 뒤로가기(`../`)만 조정 |
+| `/apps/` | `apps/index.html` | 앱 허브 — 지금 바로 쓸 수 있는 앱 2종(무탈하루·운명선생) + 출시 준비 중인 앱 3종. 모두 5종. B. 모던 포레스트 크롬, Pretendard 자체 호스팅(`/apps/fonts/`)이라 외부 요청 0 |
+| `/apps/care/` | `apps/care/index.html` | 돌봄 도구 안내 — **무탈하루** 단독 소개 페이지. 원본 `studio/care-apps/시작하기.html`에서 상대경로(`../fonts/`, `../dodam-haru/`)와 뒤로가기(`../`)를 맞추고, 2026-12-31 돌봄 앱 2종 소개에서 무탈하루 단독 안내로 정리 |
 | `/apps/dodam-haru/` | `apps/dodam-haru/index.html` | **무탈하루** (`손주 하루를 기록합니다`) — 손주 돌봄 기록 (식사·낮잠·놀이·등하원, 일정 `.ics`, 부모님 공유 — 글+사진을 1장 요약 카드(1080px JPEG)로 합성해 `요약 카드 공유 (카톡·문자)`·`카드 저장`·`글 복사`·`글만 문자로`, 한 기록에 사진 최대 4장 자동 압축 첨부(720px·JPEG 0.68, EXIF 제거)·썸네일 미리보기·개별 삭제·사진 더 추가, 타임라인 N장 배지, 확대 보기(이전/다음·개별 저장), `원본 사진 N장 저장`, JSON 백업). 공유 버튼은 카카오 노랑·말풍선 아이콘 없이 에이콘트리 숲색(`btn-primary`) + 범용 공유 아이콘(`#i-share`)이고, 공유 창은 Web Share API로 이미지 파일만 넘기고 안 되면 카드 이미지를 저장해 안내합니다. 배지 `무료 · 광고 없음`. URL 슬러그 `dodam-haru`는 기존 공유 링크 보호를 위해 유지(리네임 이력: 도담하루 → 무탈하루, 2026-12-29). 원본은 `studio/care-apps/dodam-haru/index.html`(뒤로가기 `../care/`만 다름) |
-| `/apps/oneul-anbu/` | `apps/oneul-anbu/index.html` | **무탈안부** (`어르신 안부를 묻습니다`) — 어르신 안부 연락 (전화·안부 문자, 공유 버튼 `공유하기 (카톡·문자)` — 흰 바탕 + 숲색 `#1E4A38` 테두리·글자, 범용 공유 아이콘 `#i-share`, Web Share API로 공유 창을 열고 안 되면 문구를 복사, 다음 연락 시간 `.ics`, 최근 7일 기록, JSON 백업). 배지 `무료 · 광고 없음`(고독사·유료 문구 없음). URL 슬러그 `oneul-anbu`는 기존 공유 링크 보호를 위해 유지(리네임 이력: 오늘안부 → 무탈안부, 2026-12-29). 원본은 `studio/care-apps/oneul-anbu/index.html`(뒤로가기 `../care/`만 다름) |
 
 ## 자산
 
@@ -78,7 +77,7 @@ python3 -m http.server 8000
 
 ## 콘텐츠 기준 (정직성)
 
-- 가짜 가격·가짜 상품·가짜 결제 버튼·가짜 리뷰·가짜 Google Play 링크를 넣지 않습니다. 앱 4종은 `출시 준비 중 · Google Play`(운명선생은 `웹에서 무료 체험` + `/apps/unmyeong/` 링크), 홈의 쇼핑몰 4개 카테고리 카드는 `상품 준비 중`, 쇼핑몰 페이지의 6개 준비 라인업은 `출시 준비 중` · `가격 미정 (문의)`로만 표기합니다. 결제는 통신판매업 신고 완료 후 오픈 예정으로만 안내합니다.
+- 가짜 가격·가짜 상품·가짜 결제 버튼·가짜 리뷰·가짜 Google Play 링크를 넣지 않습니다. 앱 5종 중 무탈하루·운명선생은 지금 웹에서 바로 쓸 수 있고(운명선생은 `웹에서 무료 체험` + `/apps/unmyeong/` 링크), 나머지 3종은 `출시 준비 중 · Google Play`, 홈의 쇼핑몰 4개 카테고리 카드는 `상품 준비 중`, 쇼핑몰 페이지의 6개 준비 라인업은 `출시 준비 중` · `가격 미정 (문의)`로만 표기합니다. 결제는 통신판매업 신고 완료 후 오픈 예정으로만 안내합니다.
 - 공개 연락처는 `031-907-1513`과 `acorntree@kakao.com`만 사용합니다. 사업자 정보(상호·대표·사업자등록번호 201-24-10640·개업일 2026. 12. 23·주소·전화·이메일)는 푸터에 한 번만 표기합니다.
 - 금지 문자열(개인 휴대전화 번호, 생년월일, 회사명 약어, 특정 금지 단어) — HTML/CSS/JS/XML/README 전체 검출 0건. 단, 원본 그대로 보존하는 `apps/unmyeong/lunar.js`의 음력 변환 표에 있는 연도 숫자 하나가 우연히 같은 자릿수를 포함하므로 예외입니다(수정 금지 파일).
 - 판매하지 않는 기능(통신판매업 신고·결제 연동·Google Play 출시)은 "준비 중/예정"으로 솔직하게 표기합니다.
