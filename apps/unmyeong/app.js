@@ -436,7 +436,11 @@ function showCalendar(){
 function showJournal(){
   const {records,problem}=loadJournal();
   const rows=records.map(v=>'<div class="history-row"><a class="history-open" href="#result/'+encodeURIComponent(v.id)+'"><span>'+esc(new Date(Date.parse(v.created)+9*3600000).toISOString().slice(0,10))+' · '+esc(readingFromLines(v.lines).primary.name)+'</span><b>'+esc(v.question)+'</b></a><button class="danger" data-remove="'+esc(v.id)+'">삭제</button></div>').join('');
-  id('journal-view').innerHTML='<div class="page-heading"><div><h1>나의 기록</h1><p>이 브라우저에 저장한 질문과 풀이를 다시 읽어 보세요.</p></div><a class="secondary" href="#read">통합 풀이 하기</a></div><div class="panel history-list">'+(rows||'<div class="empty">'+icon('bookmark')+'<h2>'+(problem?'기록을 읽을 수 없어요':'아직 저장한 풀이가 없어요')+'</h2><p>'+(problem?'브라우저의 저장 공간 설정을 확인해 주세요.':'풀이 결과에서 ‘기록 저장’을 누르면 이곳에 모입니다.')+'</p><a class="primary" href="#read">나의 통합 풀이 시작</a></div>')+'</div><p id="journal-status" role="status"></p>';
+  const backupPanel='<section class="panel backup-panel" aria-labelledby="backup-title"><div class="backup-text"><h2 id="backup-title">기기 백업</h2><p>기기를 바꾸거나 기록을 안전하게 보관할 때 사용해요. 백업 파일에는 이 기기에 저장된 나의 기록과 마지막 생년월일 정보가 담겨요.</p></div><div class="backup-actions"><button type="button" class="secondary" id="backup-save">백업 저장</button><button type="button" class="secondary" id="backup-load">백업 불러오기</button></div></section>';
+  id('journal-view').innerHTML='<div class="page-heading"><div><h1>나의 기록</h1><p>이 브라우저에 저장한 질문과 풀이를 다시 읽어 보세요.</p></div><a class="secondary" href="#read">통합 풀이 하기</a></div>'+backupPanel+'<div class="panel history-list">'+(rows||'<div class="empty">'+icon('bookmark')+'<h2>'+(problem?'기록을 읽을 수 없어요':'아직 저장한 풀이가 없어요')+'</h2><p>'+(problem?'브라우저의 저장 공간 설정을 확인해 주세요.':'풀이 결과에서 ‘기록 저장’을 누르면 이곳에 모입니다.')+'</p><a class="primary" href="#read">나의 통합 풀이 시작</a></div>')+'</div><p id="journal-status" role="status"></p>';
+  const backupSaveBtn=id('backup-save'),backupLoadBtn=id('backup-load');
+  if(backupSaveBtn)backupSaveBtn.onclick=saveBackup;
+  if(backupLoadBtn)backupLoadBtn.onclick=()=>id('backup-file').click();
   id('journal-view').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
     if(b.dataset.armed!=='1'){
       id('journal-view').querySelectorAll('[data-remove]').forEach(other=>{if(other!==b){other.dataset.armed='';other.textContent='삭제'}});
@@ -447,6 +451,151 @@ function showJournal(){
     catch{id('journal-status').textContent='기록을 삭제할 수 없습니다. 브라우저 설정을 확인해 주세요.'}
   });
 }
+
+/* ---------- 기기 백업 (저장 · 불러오기) ---------- */
+const BACKUP_APP='gyeoldam-unmyeong',BACKUP_VERSION=1;
+let pendingBackup=null,backupAction=null;
+function backupDownloadFile(name,text){
+  try{
+    const blob=new Blob([text],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=name;a.style.display='none';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>{try{URL.revokeObjectURL(url)}catch{}},4000);
+    return true;
+  }catch{return false}
+}
+function storedProfileRaw(){
+  try{
+    const value=JSON.parse(localStorage.getItem(profileKey)||'null');
+    if(value && typeof value==='object' && typeof value.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value.date))return value;
+  }catch{}
+  return null;
+}
+function saveBackup(){
+  let records;
+  try{records=readStored()}catch{
+    id('journal-status').textContent='저장된 기록을 읽을 수 없어 백업 파일을 만들지 못했습니다.';
+    return;
+  }
+  const data={app:BACKUP_APP,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),profile:storedProfileRaw(),records};
+  const ok=backupDownloadFile('운명선생_백업_'+todayKST()+'.json',JSON.stringify(data,null,2));
+  id('journal-status').textContent=ok?'백업 파일을 저장했어요':'백업 파일을 만들지 못했습니다.';
+  if(ok){const b=id('backup-save');if(b){b.textContent='저장했어요';setTimeout(()=>{const again=id('backup-save');if(again)again.textContent='백업 저장'},1800)}}
+}
+function validateBackup(obj){
+  if(!obj || typeof obj!=='object' || Array.isArray(obj))return {ok:false,reason:'broken'};
+  if(obj.app!==BACKUP_APP)return {ok:false,reason:typeof obj.app==='string'?'other':'broken'};
+  if(obj.version!==BACKUP_VERSION)return {ok:false,reason:'broken'};
+  if(!Array.isArray(obj.records))return {ok:false,reason:'broken'};
+  let profile=null;
+  if(obj.profile!==null && obj.profile!==undefined){
+    const p=obj.profile;
+    if(typeof p!=='object' || Array.isArray(p))return {ok:false,reason:'broken'};
+    if(typeof p.date!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.date))return {ok:false,reason:'broken'};
+    if(p.time!==null && p.time!==undefined && !(typeof p.time==='string' && /^\d{2}:\d{2}$/.test(p.time)))return {ok:false,reason:'broken'};
+    profile={date:p.date,time:typeof p.time==='string'?p.time:null,birthInput:typeof p.birthInput==='string'?p.birthInput:p.date,lunar:!!p.lunar,leap:!!p.leap};
+  }
+  const records=[],seen=new Set();
+  for(const r of obj.records){
+    if(!r || typeof r!=='object' || Array.isArray(r))return {ok:false,reason:'broken'};
+    const rid=typeof r.id==='string'?r.id:'';
+    if(!/^[A-Za-z0-9_-]{1,80}$/.test(rid) || seen.has(rid))return {ok:false,reason:'broken'};
+    if(typeof r.created!=='string' || !Number.isFinite(Date.parse(r.created)))return {ok:false,reason:'broken'};
+    if(typeof r.date!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date))return {ok:false,reason:'broken'};
+    if(typeof r.question!=='string' || !r.question.trim())return {ok:false,reason:'broken'};
+    if(r.time!==null && r.time!==undefined && !(typeof r.time==='string' && /^\d{2}:\d{2}$/.test(r.time)))return {ok:false,reason:'broken'};
+    if(!Array.isArray(r.lines) || r.lines.length!==6 || !r.lines.every(v=>Number.isInteger(v)&&v>=6&&v<=9))return {ok:false,reason:'broken'};
+    seen.add(rid);
+    records.push({id:rid,created:r.created,date:r.date,time:typeof r.time==='string'?r.time:null,birthInput:typeof r.birthInput==='string'?r.birthInput:r.date,lunar:!!r.lunar,leap:!!r.leap,question:r.question,lines:r.lines.slice()});
+  }
+  return {ok:true,profile,records};
+}
+function snapshotUnmyeongStorage(){
+  const snap=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k===storeKey||k===profileKey)snap.push([k,localStorage.getItem(k)])}}catch{}
+  return snap;
+}
+function restoreUnmyeongStorage(snap){
+  try{
+    localStorage.removeItem(storeKey);localStorage.removeItem(profileKey);
+    for(const [k,v] of snap)localStorage.setItem(k,v);
+  }catch{}
+}
+function applyBackup(data){
+  const snap=snapshotUnmyeongStorage();
+  try{
+    localStorage.setItem(storeKey,JSON.stringify(data.records));
+    if(data.profile)localStorage.setItem(profileKey,JSON.stringify(data.profile));
+    else localStorage.removeItem(profileKey);
+  }catch{
+    restoreUnmyeongStorage(snap);
+    return false;
+  }
+  memory.clear();
+  return true;
+}
+function openBackupDialog({title,message,okLabel='확인',cancelLabel='',onOk=null,danger=false}){
+  id('backup-dialog-title').textContent=title;
+  id('backup-dialog-msg').textContent=message;
+  const ok=id('backup-dialog-ok'),cancel=id('backup-dialog-cancel');
+  ok.textContent=okLabel;
+  ok.className=danger?'danger-solid':'primary';
+  cancel.hidden=!cancelLabel;
+  cancel.textContent=cancelLabel||'취소';
+  backupAction=onOk;
+  const d=id('backup-dialog');
+  if(!d.open)d.showModal();
+  try{(cancelLabel?cancel:ok).focus()}catch{}
+}
+function closeBackupDialog(){
+  backupAction=null;pendingBackup=null;
+  const d=id('backup-dialog');
+  if(d.open)d.close();
+}
+function handleBackupFile(file){
+  if(!file)return;
+  const input=id('backup-file');
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let obj=null;
+    try{obj=JSON.parse(String(reader.result))}catch{obj=null}
+    const v=validateBackup(obj);
+    if(!v.ok){
+      openBackupDialog({title:'알려 드려요',message:v.reason==='other'?'다른 앱의 백업 파일이에요. 운명선생에서 저장한 백업 파일을 골라 주세요.':'불러올 수 없는 파일이에요. 운명선생에서 저장한 백업 파일인지 확인해 주세요.',okLabel:'확인'});
+      if(input)input.value='';
+      return;
+    }
+    pendingBackup=v;
+    openBackupDialog({title:'백업 불러오기',message:'지금 이 기기에 있는 기록이 백업 내용으로 바뀌어요. 나의 기록 '+v.records.length+'건을 백업 파일 내용으로 바꿀까요?',okLabel:'불러오기',cancelLabel:'취소',danger:true,onOk:()=>{
+      const data=pendingBackup;pendingBackup=null;
+      if(!data)return;
+      const ok=applyBackup(data);
+      showJournal();
+      id('journal-status').textContent=ok?'백업을 불러왔어요':'저장 공간이 부족해 불러오지 못했어요. 기존 기록은 그대로 있어요.';
+    }});
+    if(input)input.value='';
+  };
+  reader.onerror=()=>{openBackupDialog({title:'알려 드려요',message:'파일을 읽지 못했어요. 다시 한 번 골라 주세요.',okLabel:'확인'})};
+  reader.readAsText(file);
+}
+id('backup-dialog-ok').onclick=()=>{
+  const fn=backupAction;
+  backupAction=null;
+  const d=id('backup-dialog');if(d.open)d.close();
+  if(fn)fn();
+};
+id('backup-dialog-cancel').onclick=closeBackupDialog;
+id('backup-dialog-close').onclick=closeBackupDialog;
+id('backup-dialog').addEventListener('click',e=>{if(e.target===id('backup-dialog'))closeBackupDialog()});
+id('backup-dialog').addEventListener('cancel',()=>{backupAction=null;pendingBackup=null});
+id('backup-file').addEventListener('change',()=>{
+  const input=id('backup-file');
+  const file=input.files && input.files[0];
+  if(file)handleBackupFile(file);
+});
+
 function route(moveFocus=false){
   const hash=location.hash.slice(1);
   let view='reading';

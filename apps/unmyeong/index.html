@@ -71,8 +71,14 @@
 <section><h3>두 결과를 함께 읽어요</h3><p>일간이 상징하는 태도와 본괘의 주제를 연결한 질문을 제공합니다. 전통의 상징을 일상에 적용해 보는 운명선생의 성찰용 해석입니다. 홈의 ‘오늘의 괘’는 날짜마다 정해진 한 괘를 소개합니다.</p></section>
 <details><summary>달력과 시간 계산 기준</summary><p>1900년부터 오늘까지의 한국 양력·음력을 지원합니다. 음력은 평달과 윤달을 구분해 양력으로 변환합니다. 연주는 입춘, 월주는 열두 절입을 기준으로 나누며 절입 시각은 태양 황경으로 추정합니다.</p><p>출생 시각은 고정 한국 표준시(UTC+9), 날짜 경계는 자정으로 계산합니다. 출생지 경도, 과거 표준시와 서머타임은 보정하지 않습니다. 절입 경계 부근에는 가능한 두 연·월주를 함께 표시합니다. 오행 수는 겉에 드러난 천간·지지만 셉니다.</p>
 <p class="sources"><a href="https://astro.kasi.re.kr/kor/life/post/calendarData" target="_blank" rel="noopener">한국천문연구원 월력요항</a> · <a href="./LICENSE-lunar.txt" target="_blank" rel="noopener">음력 자료 이용 조건</a></p></details>
-<details><summary>기록은 어디에 저장되나요?</summary><p>입력과 풀이는 이 브라우저에서 처리됩니다. 결과에서 ‘기록 저장’을 누른 풀이만 이 기기의 브라우저에 보관됩니다. ‘나의 기록’에서 다시 읽거나 삭제할 수 있습니다. 마지막으로 입력한 생년월일·시간은 ‘좋은 날’ 달력에 자동으로 불러오기 위해 이 기기에만 따로 저장되며, 달력 화면에서 바꾸면 새 값으로 갱신됩니다.</p></details>
+<details><summary>기록은 어디에 저장되나요?</summary><p>입력과 풀이는 이 브라우저에서 처리됩니다. 결과에서 ‘기록 저장’을 누른 풀이만 이 기기의 브라우저에 보관됩니다. ‘나의 기록’에서 다시 읽거나 삭제할 수 있습니다. 마지막으로 입력한 생년월일·시간은 ‘좋은 날’ 달력에 자동으로 불러오기 위해 이 기기에만 따로 저장되며, 달력 화면에서 바꾸면 새 값으로 갱신됩니다. 기기를 바꿀 때는 ‘나의 기록’ 화면의 백업 저장·백업 불러오기로 기록과 생년월일 정보를 옮길 수 있습니다.</p></details>
 </article></dialog>
+<dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+<article><div class="dialog-heading"><h2 id="backup-dialog-title">백업 불러오기</h2><button type="button" id="backup-dialog-close" aria-label="닫기"><i data-icon="close"></i></button></div>
+<p id="backup-dialog-msg"></p>
+<div class="dialog-actions"><button type="button" id="backup-dialog-cancel" class="secondary">취소</button><button type="button" id="backup-dialog-ok" class="primary">불러오기</button></div>
+</article></dialog>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
 <p id="announce" class="sr" role="status"></p>
 <script type="module" src="app.js"></script>
 </body></html>
